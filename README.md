@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#english"><b>English</b></a> · <a href="#deutsch"><b>Deutsch</b></a> · <a href="(https://andre-dev27.github.io/Work-Time/)"><b>Open the app / App öffnen</b></a>
+    <a href="#english"><b>English</b></a> · <a href="#deutsch"><b>Deutsch</b></a> · <a href="https://andre-dev27.github.io/Work-Time/"><b>Open the app / App öffnen</b></a>
 </p>
 
 ---
