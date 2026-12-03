@@ -367,8 +367,8 @@ button.item:active{background:var(--press);transition:none}
 
 
 /* ---------- v2.1: Abstand oben, Sprachwahl, Tab-Lupe ---------- */
-:root{--sat:calc(env(safe-area-inset-top) + 12px);--lensbg:rgba(255,255,255,.13);--lensshadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.06),0 0 0 .5px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5)}
-[data-theme=light]{--lensbg:rgba(255,255,255,.6);--lensshadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(0,0,0,.07),0 10px 26px rgba(0,0,0,.18)}
+:root{--sat:calc(env(safe-area-inset-top) + 12px);--lensbg:rgba(255,255,255,.13);--lensshadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.18)}
+[data-theme=light]{--lensbg:rgba(255,255,255,.6);--lensshadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.08)}
 .ob1{padding-top:30px}
 .item.lg{min-height:56px}
 .dayt{font-size:14px;letter-spacing:-.3px;display:grid;place-items:center;padding:0;text-align:center}
@@ -380,7 +380,8 @@ button.item:active{background:var(--press);transition:none}
 @keyframes obIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 .tabbar .in{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tab-pill{will-change:transform;transition:transform .68s var(--ease-bouncy),background .3s,box-shadow .3s}
-.tabbar .in.lens .tab-pill{transform:translateX(var(--x,0px)) scale(1.14,1.22);background:var(--lensbg);box-shadow:var(--lensshadow);transition:transform .18s var(--ease-smooth),background .25s,box-shadow .25s}
+.tabbar .in.lens .tab-pill{background:var(--lensbg);box-shadow:var(--lensshadow)}
+.tabbar .in.lens .tab{transition:color .1s}
 .tabbar .in.lens .tab.on:not(.hov){color:var(--label);font-weight:500}
 .tabbar .in.lens .tab.on:not(.hov) .o{display:block}.tabbar .in.lens .tab.on:not(.hov) .f{display:none}
 .tabbar .in.lens .tab.hov{color:var(--blue);font-weight:600}
@@ -700,7 +701,7 @@ const TX = {
 "export":["Exportieren", "Export", "Exporter", "Esporta", "Exportar", "Exporteren", "Eksportér", "Exportar", "Eksportuj", "Dışa aktar", "Экспорт", "导出"],
 "csv_month":["CSV für diesen Monat", "CSV for this month", "CSV de ce mois", "CSV di questo mese", "CSV de este mes", "CSV voor deze maand", "CSV for denne måned", "CSV deste mês", "CSV za ten miesiąc", "Bu ay için CSV", "CSV за этот месяц", "本月 CSV"],
 "csv_all":["CSV mit allen Einträgen", "CSV with all entries", "CSV de toutes les entrées", "CSV con tutte le registrazioni", "CSV con todos los registros", "CSV met alle registraties", "CSV med alle registreringer", "CSV com todos os registros", "CSV ze wszystkimi wpisami", "Tüm kayıtlarla CSV", "CSV со всеми записями", "全部记录 CSV"],
-"export_text":["PDF: Im Druckfenster oben auf Teilen tippen bzw. „Als PDF sichern“. CSV öffnet sich in Excel oder Numbers.", "PDF: in the print dialog tap Share or “Save as PDF”. CSV opens in Excel or Numbers.", "PDF : dans la fenêtre d’impression, touchez Partager ou « Enregistrer en PDF ». Le CSV s’ouvre dans Excel ou Numbers.", "PDF: nella finestra di stampa tocca Condividi o «Salva come PDF». Il CSV si apre in Excel o Numbers.", "PDF: en el diálogo de impresión toca Compartir o «Guardar como PDF». El CSV se abre en Excel o Numbers.", "Pdf: tik in het printvenster op Deel of ‘Bewaar als pdf’. CSV opent in Excel of Numbers.", "PDF: tryk på Del eller “Gem som PDF” i udskriftsvinduet. CSV åbner i Excel eller Numbers.", "PDF: na janela de impressão toque em Compartilhar ou “Salvar como PDF”. O CSV abre no Excel ou Numbers.", "PDF: w oknie drukowania stuknij Udostępnij lub „Zapisz jako PDF”. CSV otworzysz w Excelu lub Numbers.", "PDF: yazdırma penceresinde Paylaş’a veya “PDF olarak kaydet”e dokun. CSV, Excel veya Numbers’ta açılır.", "PDF: в окне печати нажми «Поделиться» или «Сохранить как PDF». CSV открывается в Excel или Numbers.", "PDF：在打印窗口点“共享”或“存储为 PDF”。CSV 可在 Excel 或 Numbers 中打开。"],
+"export_text":["PDF: Im Teilen-Menü kannst du den Stundenzettel in Dateien sichern, per Mail oder WhatsApp senden oder drucken. CSV öffnet sich in Excel oder Numbers.", "PDF: from the share menu you can save the timesheet to Files, send it by mail or WhatsApp, or print it. CSV opens in Excel or Numbers.", "PDF : depuis le menu de partage, enregistrez la feuille de temps dans Fichiers, envoyez-la par e-mail ou WhatsApp, ou imprimez-la. Le CSV s’ouvre dans Excel ou Numbers.", "PDF: dal menu Condividi puoi salvare il foglio ore in File, inviarlo via e-mail o WhatsApp oppure stamparlo. Il CSV si apre in Excel o Numbers.", "PDF: desde el menú Compartir puedes guardar la hoja de horas en Archivos, enviarla por correo o WhatsApp, o imprimirla. El CSV se abre en Excel o Numbers.", "Pdf: via het deelmenu kun je de urenstaat in Bestanden bewaren, per mail of WhatsApp versturen of afdrukken. CSV opent in Excel of Numbers.", "PDF: fra delemenuen kan du gemme timesedlen i Filer, sende den via mail eller WhatsApp eller udskrive den. CSV åbner i Excel eller Numbers.", "PDF: no menu Compartilhar você pode salvar a folha de horas em Arquivos, enviar por e-mail ou WhatsApp ou imprimir. O CSV abre no Excel ou Numbers.", "PDF: z menu udostępniania zapiszesz kartę czasu pracy w Plikach, wyślesz ją mailem lub przez WhatsApp albo wydrukujesz. CSV otworzysz w Excelu lub Numbers.", "PDF: Paylaş menüsünden puantajı Dosyalar’a kaydedebilir, e-posta veya WhatsApp ile gönderebilir ya da yazdırabilirsin. CSV, Excel veya Numbers’ta açılır.", "PDF: через меню «Поделиться» табель можно сохранить в «Файлы», отправить по почте или в WhatsApp либо распечатать. CSV открывается в Excel или Numbers.", "PDF：可通过共享菜单将工时表存储到“文件”、通过邮件或 WhatsApp 发送，或直接打印。CSV 可在 Excel 或 Numbers 中打开。"],
 "weekday":["Wochentag", "Weekday", "Jour", "Giorno", "Día", "Weekdag", "Ugedag", "Dia da semana", "Dzień tygodnia", "Gün", "День недели", "星期"],
 "pause_min_h":["Pause (min)", "Break (min)", "Pause (min)", "Pausa (min)", "Pausa (min)", "Pauze (min)", "Pause (min)", "Pausa (min)", "Przerwa (min)", "Mola (dk)", "Перерыв (мин)", "休息（分钟）"],
 "net":["Netto", "Net", "Net", "Netto", "Neto", "Netto", "Netto", "Líquido", "Netto", "Net", "Чистое", "净时"],
@@ -2065,7 +2066,7 @@ function openExport() {
       </div>
       <div class="gf">${tx('export_text')}</div>`,
     onMount: sh => {
-      $('#xPdf', sh).onclick = () => printMonth($('#xMonth', sh).value);
+      $('#xPdf', sh).onclick = () => exportPdf($('#xMonth', sh).value);
       $('#xCsv', sh).onclick = () => { const ym = $('#xMonth', sh).value; shareFile(`WorkTime_${fileName()}_${ym}.csv`, 'text/csv;charset=utf-8', csv(P().entries.filter(e => e.date.startsWith(ym)))); };
       $('#xCsvAll', sh).onclick = () => shareFile(`WorkTime_${fileName()}_all.csv`, 'text/csv;charset=utf-8', csv(P().entries));
     },
@@ -2083,10 +2084,12 @@ function csv(entries) {
   });
   return '﻿' + rows.map(r => r.map(q).join(SEP)).join('\r\n');
 }
-function printMonth(ym) {
+/* Stundenzettel als echte PDF-Datei (funktioniert auch in der Home-Bildschirm-App) */
+const PDF_FONT = 'system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif';
+function monthData(ym) {
   const p = P(), s = p.settings, ix = idx(), today = todayStr();
   const [y, m] = ym.split('-').map(Number), n = new Date(y, m, 0).getDate();
-  let rows = '', vac = 0, sick = 0;
+  const rows = []; let vac = 0, sick = 0;
   const T = { ist: 0, soll: 0, diff: 0 };
   for (let d = 1; d <= n; d++) {
     const ds = `${ym}-${pad(d)}`, list = ix.get(ds) || [], sum = daySummary(ds, list, s, today), wd = parseYmd(ds).getDay();
@@ -2099,16 +2102,125 @@ function printMonth(ym) {
     const pz = timed.reduce((a, e) => a + pauseOf(e, s), 0);
     const notes = list.map(e => e.note).filter(Boolean).join('; ');
     const show = sum.has || sum.missing;
-    rows += `<tr class="${s.soll[wd] && !hol ? '' : 'we'}"><td>${WD[wd]}</td><td>${fmtShort(ds)}</td><td>${esc(types)}</td><td>${timed.map(e => e.start).join('<br>')}</td><td>${timed.map(e => e.end).join('<br>')}</td><td class="r">${timed.length ? tx('min_n', { m: pz }) : ''}</td><td class="r">${sum.has ? fmtDur(sum.ist) : ''}</td><td class="r">${show && sum.soll ? fmtDur(sum.soll) : ''}</td><td class="r">${show ? fmtDur(sum.diff, true) : ''}</td><td class="nt">${esc(notes)}</td></tr>`;
+    rows.push({ we: !(s.soll[wd] && !hol), diff: show ? Math.round(sum.diff) : 0,
+      cells: [WD[wd], fmtShort(ds), types, timed.map(e => e.start), timed.map(e => e.end), timed.length ? tx('min_n', { m: pz }) : '', sum.has ? fmtDur(sum.ist) : '', show && sum.soll ? fmtDur(sum.soll) : '', show ? fmtDur(sum.diff, true) : '', notes] });
   }
-  const me = `${ym}-${pad(n)}`;
-  const saldo = s.startBalance + rangeStats(firstDate(), minStr(me, today)).diff;
-  $('#print').innerHTML = `<div class="ph">${logoSvg()}<div><h1>${tx('timesheet')} ${fmtMY(y, m)}</h1><div class="pm">${esc(p.name || 'Work Time')} · ${tx('created', { d: fmtDE(today) })}</div></div></div>
-    <table><thead><tr><th>${tx('day')}</th><th>${tx('date')}</th><th>${tx('kind')}</th><th>${tx('start')}</th><th>${tx('end')}</th><th class="r">${tx('pause')}</th><th class="r">${tx('actual')}</th><th class="r">${tx('soll')}</th><th class="r">${tx('diff')}</th><th>${tx('note')}</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="psum"><div>${tx('actual_total')}<br><b>${fmtDur(T.ist)}</b></div><div>${tx('target_total')}<br><b>${fmtDur(T.soll)}</b></div><div>${tx('diff_month')}<br><b>${fmtDur(T.diff, true)}</b></div><div>${tx('ot_balance')}<br><b>${fmtDur(saldo, true)}</b></div><div>${tx('t_vacation')}<br><b>${daysTxt(vac)}</b></div><div>${tx('t_sick')}<br><b>${daysTxt(sick)}</b></div></div>
-    <div class="sig"><div>${tx('sig_emp')}</div><div>${tx('sig_mgr')}</div></div>
-    <div class="pf">${tx('made_with')}</div>`;
-  window.print();
+  const saldo = s.startBalance + rangeStats(firstDate(), minStr(`${ym}-${pad(n)}`, today)).diff;
+  return { p, y, m, rows, T, vac, sick, saldo, today };
+}
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function drawLogo(c, x, y, sz) {
+  c.save(); c.translate(x, y); c.scale(sz / 1254, sz / 1254);
+  rrect(c, 0, 0, 1254, 1254, 279); c.fillStyle = '#000'; c.fill();
+  c.lineCap = 'round'; c.lineWidth = 56;
+  c.strokeStyle = '#2A2A2A'; c.beginPath(); c.arc(627, 627, 268, 0, Math.PI * 2); c.stroke();
+  const g = c.createLinearGradient(882, 428, 382, 868); g.addColorStop(0, '#2A85FE'); g.addColorStop(1, '#7AC6FD');
+  c.strokeStyle = g; c.beginPath(); c.arc(627, 627, 268, -Math.PI / 2, Math.PI); c.stroke();
+  c.strokeStyle = '#fff'; c.lineWidth = 52; c.beginPath(); c.moveTo(627, 627); c.lineTo(529.4, 532.3); c.moveTo(627, 627); c.lineTo(748.7, 479.8); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(627, 627, 44, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#2884FC'; c.beginPath(); c.arc(627, 627, 21.5, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+function sheetPages(ym) {
+  const D = monthData(ym), W = 595.28, H = 841.89, S = 2.5, M = 36, IW = W - 2 * M;
+  const font = (sz, wt = 400) => `${wt} ${sz}px ${PDF_FONT}`;
+  const COLS = [30, 40, 92, 40, 40, 46, 40, 40, 44, 0], FIX = COLS.reduce((a, b) => a + b, 0);
+  const RIGHT = [0, 0, 0, 0, 0, 1, 1, 1, 1, 0];
+  const HEAD = [tx('day'), tx('date'), tx('kind'), tx('start'), tx('end'), tx('pause'), tx('actual'), tx('soll'), tx('diff'), tx('note')];
+  const pages = []; let c, y;
+  const fit = (t, w) => { t = String(t ?? ''); if (c.measureText(t).width <= w) return t; while (t && c.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+  const newPage = () => {
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+    c = cv.getContext('2d'); c.scale(S, S); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'alphabetic';
+    pages.push(cv); y = M;
+  };
+  const cellsRow = (vals, rowY, style) => {
+    let x = M;
+    COLS.forEach((w0, i) => {
+      const w = w0 || IW - FIX, arr = Array.isArray(vals[i]) ? vals[i] : [vals[i]];
+      style(i); c.textAlign = RIGHT[i] ? 'right' : 'left';
+      arr.forEach((t, j) => c.fillText(fit(t, w - 8), RIGHT[i] ? x + w - 4 : x + 4, rowY + j * 10.5));
+      x += w;
+    });
+  };
+  const head = () => {
+    rrect(c, M, y, IW, 20, 5); c.fillStyle = '#f2f2f7'; c.fill();
+    cellsRow(HEAD, y + 13.4, () => { c.font = font(7.5, 600); c.fillStyle = '#6e6e73'; });
+    y += 22;
+  };
+  newPage();
+  drawLogo(c, M, y, 42);
+  c.textAlign = 'left'; c.fillStyle = '#000'; c.font = font(17, 700);
+  c.fillText(fit(`${tx('timesheet')} ${fmtMY(D.y, D.m)}`, IW - 56), M + 54, y + 19);
+  c.font = font(9.5); c.fillStyle = '#6e6e73';
+  c.fillText(fit(`${D.p.name || 'Work Time'} · ${tx('created', { d: fmtDE(D.today) })}`, IW - 56), M + 54, y + 34);
+  y += 60;
+  head();
+  for (const r of D.rows) {
+    const h = 7 + Math.max(1, r.cells[3].length) * 10.5;
+    if (y + h > H - M - 24) { newPage(); head(); }
+    if (r.we) { c.fillStyle = '#f7f7f9'; c.fillRect(M, y, IW, h); }
+    c.strokeStyle = '#e5e5ea'; c.lineWidth = .5; c.beginPath(); c.moveTo(M, y + h); c.lineTo(W - M, y + h); c.stroke();
+    cellsRow(r.cells, y + 12.4, i => {
+      c.font = font(8.5, i === 6 ? 600 : 400);
+      c.fillStyle = i === 8 && r.diff ? (r.diff > 0 ? '#248a3d' : '#d70015') : (r.we && i < 3 ? '#8e8e93' : '#1c1c1e');
+    });
+    y += h;
+  }
+  if (y + 14 + 46 + 52 + 16 > H - 34) newPage(); else y += 14;
+  const SUM = [[tx('actual_total'), fmtDur(D.T.ist)], [tx('target_total'), fmtDur(D.T.soll)], [tx('diff_month'), fmtDur(D.T.diff, true)], [tx('ot_balance'), fmtDur(D.saldo, true)], [tx('t_vacation'), daysTxt(D.vac)], [tx('t_sick'), daysTxt(D.sick)]];
+  const bw = (IW - 5 * 8) / 6;
+  SUM.forEach(([l, v], i) => {
+    const x = M + i * (bw + 8);
+    rrect(c, x, y, bw, 46, 8); c.fillStyle = '#f2f2f7'; c.fill();
+    c.textAlign = 'left'; c.fillStyle = '#6e6e73'; let fs = 7.5; c.font = font(fs, 500); while (fs > 5.6 && c.measureText(l).width > bw - 14) { fs -= .3; c.font = font(fs, 500); } c.fillText(fit(l, bw - 14), x + 7, y + 16);
+    c.font = font(13, 700); c.fillStyle = '#000'; c.fillText(fit(v, bw - 14), x + 7, y + 36);
+  });
+  y += 46 + 52;
+  const sw = (IW - 30) / 2;
+  [tx('sig_emp'), tx('sig_mgr')].forEach((l, i) => {
+    const x = M + i * (sw + 30);
+    c.strokeStyle = '#3a3a3c'; c.lineWidth = .7; c.beginPath(); c.moveTo(x, y); c.lineTo(x + sw, y); c.stroke();
+    c.textAlign = 'left'; c.font = font(8); c.fillStyle = '#6e6e73'; c.fillText(fit(l, sw), x, y + 13);
+  });
+  pages.forEach((cv, i) => {
+    const g = cv.getContext('2d'); g.font = font(7.5); g.fillStyle = '#aeaeb2'; g.textAlign = 'center';
+    g.fillText(tx('made_with') + (pages.length > 1 ? ` · ${i + 1}/${pages.length}` : ''), W / 2, H - 20);
+  });
+  return pages;
+}
+function makePdf(canvases) {
+  const W = 595.28, H = 841.89, enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const imgs = canvases.map(cv => {
+    const bin = atob(cv.toDataURL('image/jpeg', .92).split(',')[1]), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return { u, w: cv.width, h: cv.height };
+  });
+  const n = imgs.length, total = 2 + 3 * n;
+  const obj = (id, body) => { offs[id] = len; push(`${id} 0 obj\n`); body(); push('\nendobj\n'); };
+  push('%PDF-1.4\n%âãÏÓ\n');
+  obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => push(`<< /Type /Pages /Kids [${imgs.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] /Count ${n} >>`));
+  imgs.forEach((im, i) => {
+    const pid = 3 + 3 * i, cid = pid + 1, iid = pid + 2, cs = `q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;
+    obj(pid, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >>`));
+    obj(cid, () => push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+    obj(iid, () => { push(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u.length} >>\nstream\n`); push(im.u); push('\nendstream'); });
+  });
+  const xref = len;
+  let t = `xref\n0 ${total + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= total; i++) t += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  push(t + `trailer\n<< /Size ${total + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  const out = new Uint8Array(len); let o = 0;
+  for (const b of parts) { out.set(b, o); o += b.length; }
+  return out;
+}
+function exportPdf(ym) {
+  let pdf;
+  try { pdf = makePdf(sheetPages(ym)); } catch (e) { console.warn(e); toast(tx('file_err')); return; }
+  shareFile(`WorkTime_${fileName()}_${ym}.pdf`, 'application/pdf', pdf);
 }
 $('#importFile').addEventListener('change', async ev => {
   const file = ev.target.files[0]; ev.target.value = '';
@@ -2272,46 +2384,63 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ac
 window.addEventListener('storage', ev => { if (ev.key === STORE_KEY) { DB = load(); IDX = null; actKey = ''; render(); } });
 
 
-/* Tab-Leiste: gedrückt halten und ziehen */
+/* Tab-Leiste: gedrückt halten und ziehen (Glas-Blase folgt dem Finger, Feder-Animation per rAF) */
 (function tabLens() {
   const bar = $('.tabbar .in'); if (!bar || !window.PointerEvent) return;
-  const tabs = $$('.tab', bar);
-  let pid = null, x0 = 0, lastX = 0, holdT = 0, on = false, hov = -1, sup = false, supT = 0;
-  const geo = () => { const r = bar.getBoundingClientRect(); return { r, w: (r.width - 8) / 4 }; };
-  const idxAt = x => { const { r, w } = geo(); return Math.max(0, Math.min(3, Math.floor((x - r.left - 4) / w))); };
-  const place = x => {
-    const { r, w } = geo();
-    bar.style.setProperty('--x', Math.max(-6, Math.min(r.width - 8 - w + 6, x - r.left - 4 - w / 2)) + 'px');
-    const i = idxAt(x);
-    if (i !== hov) { hov = i; tabs.forEach((b, k) => b.classList.toggle('hov', k === i)); }
+  const pill = $('.tab-pill', bar), tabs = $$('.tab', bar);
+  let pid = null, x0 = 0, fx = 0, holdT = 0, on = false, hov = -1, sup = false, supT = 0;
+  let raf = 0, last = 0, left = 0, w = 0;
+  let x = 0, v = 0, tx = 0, s = 1, ts = 1, stiff = 900, damp = 0;
+  const geo = () => { const r = bar.getBoundingClientRect(); left = r.left + (r.width - bar.clientWidth) / 2; w = (bar.clientWidth - 8) / 4; };
+  const rub = d => 26 * (1 - Math.exp(-d / 70));
+  const target = () => { const r = fx - left - 4 - w / 2, hi = 3 * w; return r < 0 ? -rub(-r) : r > hi ? hi + rub(r - hi) : r; };
+  const idxOf = px => Math.max(0, Math.min(3, Math.round(px / w)));
+  const setHov = i => { if (i !== hov) { hov = i; tabs.forEach((b, k) => b.classList.toggle('hov', k === i)); } };
+  const frame = now => {
+    const dt = Math.min(.05, Math.max(.001, (now - (last || now - 16.7)) / 1000)); last = now;
+    if (on) tx = target();
+    for (let r = dt, h; r > 1e-6; r -= h) { h = Math.min(r, 1 / 240); v += (stiff * (tx - x) - damp * v) * h; x += v * h; }
+    if (!isFinite(x) || !isFinite(v)) { x = tx; v = 0; }
+    s += (ts - s) * (1 - Math.pow(.001, dt * 2.2));
+    pill.style.transform = `translateX(${x.toFixed(2)}px) scale(${(1 + (s - 1) * 1).toFixed(4)},${(1 + (s - 1) * 1.55).toFixed(4)})`;
+    if (on) setHov(idxOf(x));
+    if (on || Math.abs(tx - x) > .25 || Math.abs(v) > 4 || Math.abs(ts - s) > .002) { raf = requestAnimationFrame(frame); return; }
+    raf = 0; last = 0;
+    pill.style.transform = ''; pill.style.transition = '';
   };
+  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+  const spring = (k, zeta) => { stiff = k; damp = 2 * Math.sqrt(k) * zeta; };
   const start = () => {
     if (on || pid == null) return;
+    geo();
+    if (!raf || !isFinite(x)) { x = TABS.indexOf(curTab) * w; v = 0; s = 1; }
     on = true; sup = true; clearTimeout(supT);
-    bar.style.setProperty('--x', TABS.indexOf(curTab) * geo().w + 'px');
+    ts = 1.14; spring(1100, .86);
+    pill.style.transition = 'background .25s, box-shadow .25s';
     bar.classList.add('lens');
     try { bar.setPointerCapture(pid); } catch (e) {}
-    requestAnimationFrame(() => { if (on) place(lastX); });
+    run();
   };
   const finish = cancel => {
     clearTimeout(holdT); pid = null;
     if (!on) return;
     on = false;
-    const i = cancel ? TABS.indexOf(curTab) : idxAt(lastX);
+    const i = cancel ? TABS.indexOf(curTab) : idxOf(target());
+    tx = i * w; ts = 1; spring(520, .62);
     bar.classList.remove('lens'); tabs.forEach(b => b.classList.remove('hov')); hov = -1;
+    run();
     if (TABS[i] !== curTab) setTab(TABS[i]);
     supT = setTimeout(() => { sup = false; }, 450);
   };
   bar.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    pid = e.pointerId; x0 = lastX = e.clientX; on = false;
-    clearTimeout(holdT); holdT = setTimeout(start, 260);
+    pid = e.pointerId; x0 = fx = e.clientX; on = false;
+    clearTimeout(holdT); holdT = setTimeout(start, 240);
   });
   bar.addEventListener('pointermove', e => {
     if (e.pointerId !== pid) return;
-    lastX = e.clientX;
-    if (!on) { if (Math.abs(lastX - x0) > 12) { clearTimeout(holdT); start(); } return; }
-    place(lastX);
+    fx = e.clientX;
+    if (!on && Math.abs(fx - x0) > 10) { clearTimeout(holdT); start(); }
   });
   bar.addEventListener('pointerup', e => { if (e.pointerId === pid) finish(false); });
   bar.addEventListener('pointercancel', e => { if (e.pointerId === pid) finish(true); });
