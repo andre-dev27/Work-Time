@@ -1,7 +1,7 @@
 // Work Time – Service Worker (offline nutzbar)
 // Die App-Seite wird immer zuerst frisch aus dem Netz geladen (damit Updates sofort ankommen)
 // und nur ohne Internet aus dem Zwischenspeicher genommen.
-const CACHE = 'worktime-v1';
+const CACHE = 'worktime-v2';
 const ASSETS = [
   './',
   './index.html',

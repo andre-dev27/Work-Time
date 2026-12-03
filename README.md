@@ -12,17 +12,19 @@ Kein Konto, keine Werbung, kein Abo. Alle Daten bleiben auf deinem Gerät.
 
 ## Funktionen
 
-- **Stempeluhr**: Ein- und Ausstempeln mit einem Tipp, Pausen starten und beenden, Live-Timer und Anzeige, wann dein Soll erreicht ist
-- **Überstunden**: Woche, Monat, Jahr und Gesamt, zum Wischen in der ersten Karte
+- **Stempeluhr**: Ein- und Ausstempeln mit einem Tipp, Pausen starten und beenden, Live-Ring und Anzeige, wann dein Soll erreicht ist
+- **12 Sprachen**: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Niederländisch, Dänisch, Portugiesisch, Polnisch, Türkisch, Russisch und Chinesisch. Beim ersten Start wählbar, später unter **Einstellungen → Sprache**. „Automatisch“ folgt der Sprache des iPhones
+- **Überstunden**: Woche, Monat, Jahr und Gesamt
 - **Automatische Pause** wie im Arbeitszeitgesetz (über 6 Std. 30 min, über 9 Std. 45 min), Grenzen frei einstellbar, alternativ feste oder keine Pause
 - **Einträge**: Arbeit, Schule, Urlaub (auch halbe Tage), Krank, Feiertag, Zeitausgleich; Urlaub und Krankheit auch als Zeitraum
 - **Gesetzliche Feiertage** für alle 16 Bundesländer, automatisch frei und beim Urlaub übersprungen
 - **Sollzeit pro Wochentag**, Startsaldo für Überstunden aus einer anderen App
 - **Urlaubskonto**: Anspruch, genommen, geplant, Resturlaub und Übertrag aus dem Vorjahr
-- **Statistik**: die letzten 8 Wochen als Diagramm, Monatsübersicht, Ø Beginn, Ø Feierabend, Ø Arbeitszeit
+- **Statistik**: Wochen- und Monatsdiagramm, Monatstabelle, Ø Beginn, Ø Feierabend, Ø Arbeitszeit
 - **Export**: Stundenzettel als PDF (mit Unterschriftszeile), CSV für Excel/Numbers
 - **Backup**: alle Daten als Datei sichern und auf einem neuen Handy wieder laden
 - **Mehrere Profile**, z. B. für einen zweiten Job oder eine weitere Person
+- **Bedienung wie bei iOS**: schwebende Tab-Leiste (gedrückt halten und ziehen zum schnellen Wechseln), Wisch-zurück vom linken Rand, Sheets zum Runterwischen
 - Dunkles und helles Design, läuft offline, auf iPhone, Android, Tablet und PC
 
 ## Auf GitHub Pages veröffentlichen
@@ -40,19 +42,19 @@ Kein Konto, keine Werbung, kein Abo. Alle Daten bleiben auf deinem Gerät.
 2. Unten auf **Teilen** tippen und **„Zum Home-Bildschirm“** wählen.
 3. Ab jetzt Work Time immer über das neue App-Symbol öffnen.
 
-> Die App auf dem Home-Bildschirm hat auf dem iPhone ihren eigenen Speicher, getrennt von Safari. Benutze deshalb immer dieselbe (am besten die installierte App). Daten kannst du jederzeit über **Menü → Export & Backup** übertragen.
+> Die App auf dem Home-Bildschirm hat auf dem iPhone ihren eigenen Speicher, getrennt von Safari. Benutze deshalb immer dieselbe (am besten die installierte App). Daten kannst du jederzeit über **Einstellungen → Backup speichern** übertragen.
 
 Auf Android: Adresse in Chrome öffnen, Menü (⋮) → **App installieren** bzw. **Zum Startbildschirm hinzufügen**.
 
 ## Updates
 
-Für ein Update einfach die neue `index.html` im Repository hochladen (die alte ersetzen). Deine Einträge bleiben dabei erhalten, weil sie auf dem Gerät gespeichert sind und nicht in der Datei. GitHub braucht manchmal ein paar Minuten, bis die neue Version ankommt; danach die App einmal schließen und neu öffnen.
+Für ein Update einfach die neuen Dateien im Repository hochladen (die alten ersetzen). Bei kleinen Updates reicht `index.html`. Deine Einträge bleiben dabei erhalten, weil sie auf dem Gerät gespeichert sind und nicht in der Datei. GitHub braucht manchmal ein paar Minuten, bis die neue Version ankommt; danach die App einmal schließen und neu öffnen.
 
 ## So wird gerechnet
 
 - **Netto** = Ende − Beginn − Pause
 - **Pause automatisch**: über 6 Std. Anwesenheit 30 min, über 9 Std. 45 min. Machst du beim Stempeln eine längere Pause, zählt deine echte Pause.
-- **Differenz pro Tag** = Netto − Soll des Wochentags. Tage ohne Eintrag zählen nicht (optional einschaltbar unter Einstellungen).
+- **Differenz pro Tag** = Netto − Soll des Wochentags. Tage ohne Eintrag zählen nicht (optional einschaltbar unter Einstellungen → Überstunden).
 - **Urlaub, Krank, Feiertag und Schule ohne Uhrzeit** werden mit dem Soll des Tages angerechnet, Differenz 0.
 - **Zeitausgleich** zieht das Soll des Tages vom Überstundenkonto ab.
 - **An gesetzlichen Feiertagen** ist das Soll 0, jede gearbeitete Minute zählt als Überstunde.

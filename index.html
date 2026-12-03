@@ -59,12 +59,12 @@ button svg,.ic svg{display:block}
 
 /* ---------- Startbildschirm ---------- */
 #splash{position:fixed;inset:0;z-index:300;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s}
-[data-theme=light] #splash{background:#fff;color:#000}
+
 #splash.hide{opacity:0;visibility:hidden}
-.sp-logo{width:90px;height:90px;animation:spIn .9s var(--ease-smooth) both;transition:transform .5s var(--ease-smooth)}
+.sp-logo{width:112px;height:112px;animation:spIn .9s var(--ease-smooth) both;transition:transform .5s var(--ease-smooth)}
 #splash.hide .sp-logo{transform:scale(1.15)}
 .sp-arc{animation:spArc 1.05s .18s var(--ease-smooth) forwards}
-@keyframes spArc{to{stroke-dashoffset:53.4}}
+@keyframes spArc{to{stroke-dashoffset:420.97}}
 @keyframes spIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .sp-name{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 36px);text-align:center;font-size:19px;font-weight:600;letter-spacing:-.45px;animation:spFade .8s .3s both}
 @keyframes spFade{from{opacity:0}to{opacity:1}}
@@ -74,7 +74,7 @@ button svg,.ic svg{display:block}
 body.sheet-large .stage{transform:translateY(max(10px,calc(env(safe-area-inset-top) - 4px))) scale(.92);border-radius:24px}
 
 /* ---------- Navigationsleiste ---------- */
-.nav{position:absolute;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top);pointer-events:none}
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;padding-top:var(--sat);pointer-events:none}
 .nav::before{content:"";position:absolute;inset:0;background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 .5px 0 var(--sep);opacity:0;transition:opacity .22s}
 .nav.solid::before{opacity:1}
 .nav-in{position:relative;height:52px;max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 16px;pointer-events:auto}
@@ -97,8 +97,8 @@ body.sheet-large .stage{transform:translateY(max(10px,calc(env(safe-area-inset-t
 .page.under{transform:translateX(-30%);filter:brightness(.82)}
 [data-theme=light] .page.under{filter:brightness(.94)}
 .page.drag{transition:none}
-.pc{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 52px) 16px calc(env(safe-area-inset-bottom) + 132px)}
-.page.pushed .pc{padding-top:calc(env(safe-area-inset-top) + 64px)}
+.pc{max-width:640px;margin:0 auto;padding:calc(var(--sat) + 52px) 16px calc(env(safe-area-inset-bottom) + 132px)}
+.page.pushed .pc{padding-top:calc(var(--sat) + 64px)}
 .lt{padding:0 4px 6px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--label2);text-transform:uppercase;letter-spacing:-.08px;margin-bottom:1px}
 .lt h1{margin:0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;transform-origin:0 50%}
@@ -296,7 +296,7 @@ button.item:active{background:var(--press);transition:none}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .4s ease;z-index:50}
 .overlay.show{opacity:1}
 .sheet{position:fixed;z-index:51;background:var(--sheet);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transition:transform .62s var(--ease-smooth);box-shadow:0 -6px 40px rgba(0,0,0,.35);margin:0 auto;max-width:640px}
-.sheet.large{left:0;right:0;bottom:0;top:max(18px,calc(env(safe-area-inset-top) + 12px));border-radius:34px 34px 0 0;transform:translateY(105%);padding:0 16px calc(env(safe-area-inset-bottom) + 30px)}
+.sheet.large{left:0;right:0;bottom:0;top:max(18px,calc(env(safe-area-inset-top) + 20px));border-radius:34px 34px 0 0;transform:translateY(105%);padding:0 16px calc(env(safe-area-inset-bottom) + 30px)}
 .sheet.medium{left:8px;right:8px;bottom:8px;max-height:calc(100% - env(safe-area-inset-top) - 30px);border-radius:34px;transform:translateY(calc(100% + 20px));padding:0 16px max(18px,calc(env(safe-area-inset-bottom) - 6px))}
 .sheet.show{transform:translateY(0)}
 .sheet.drag{transition:none}
@@ -358,14 +358,36 @@ button.item:active{background:var(--press);transition:none}
 .mi .dot{margin:0}
 
 /* Toast oben */
-#toast{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:90;transform:translate(-50%,-160%) scale(.85);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(30,30,32,.88);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.24px;box-shadow:0 8px 30px rgba(0,0,0,.35);border:.5px solid rgba(255,255,255,.1);width:max-content;max-width:calc(100% - 32px);transition:transform .6s var(--ease-snappy),opacity .3s;opacity:0;pointer-events:none}
+#toast{position:fixed;top:calc(var(--sat) + 4px);left:50%;z-index:90;transform:translate(-50%,-160%) scale(.85);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(30,30,32,.88);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.24px;box-shadow:0 8px 30px rgba(0,0,0,.35);border:.5px solid rgba(255,255,255,.1);width:max-content;max-width:calc(100% - 32px);transition:transform .6s var(--ease-snappy),opacity .3s;opacity:0;pointer-events:none}
 #toast.show{transform:translate(-50%,0) scale(1);opacity:1}
 #toast.show.act{pointer-events:auto}
 #toast .ti{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
 #toast .ti svg{width:13px;height:13px;color:#fff}
 #toast button{color:#64b5ff;font-weight:600;white-space:nowrap;margin-left:4px}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sp-arc{stroke-dashoffset:53.4}}
+
+/* ---------- v2.1: Abstand oben, Sprachwahl, Tab-Lupe ---------- */
+:root{--sat:calc(env(safe-area-inset-top) + 12px);--lensbg:rgba(255,255,255,.13);--lensshadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.06),0 0 0 .5px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5)}
+[data-theme=light]{--lensbg:rgba(255,255,255,.6);--lensshadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(0,0,0,.07),0 10px 26px rgba(0,0,0,.18)}
+.ob1{padding-top:30px}
+.item.lg{min-height:56px}
+.dayt{font-size:14px;letter-spacing:-.3px;display:grid;place-items:center;padding:0;text-align:center}
+
+.hello{font-size:48px;line-height:58px;font-weight:700;letter-spacing:.2px;background:linear-gradient(120deg,var(--blue2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .34s ease,transform .5s var(--ease-smooth),filter .34s ease;margin-bottom:6px}
+.hello.out{opacity:0;transform:translateY(-10px) scale(.96);filter:blur(4px)}
+.sh-body.ob-out{opacity:0;transform:translateX(-24px);transition:opacity .2s ease,transform .22s ease}
+.sh-body.ob-in{animation:obIn .55s var(--ease-smooth) both}
+@keyframes obIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.tabbar .in{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tab-pill{will-change:transform;transition:transform .68s var(--ease-bouncy),background .3s,box-shadow .3s}
+.tabbar .in.lens .tab-pill{transform:translateX(var(--x,0px)) scale(1.14,1.22);background:var(--lensbg);box-shadow:var(--lensshadow);transition:transform .18s var(--ease-smooth),background .25s,box-shadow .25s}
+.tabbar .in.lens .tab.on:not(.hov){color:var(--label);font-weight:500}
+.tabbar .in.lens .tab.on:not(.hov) .o{display:block}.tabbar .in.lens .tab.on:not(.hov) .f{display:none}
+.tabbar .in.lens .tab.hov{color:var(--blue);font-weight:600}
+.tabbar .in.lens .tab.hov .o{display:none}.tabbar .in.lens .tab.hov .f{display:block}
+.tabbar .in.lens .tab svg{transform:none}
+.tabbar .in.lens .tab.hov svg{transform:scale(1.14)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sp-arc{stroke-dashoffset:420.97}}
 
 /* ---------- Druck / PDF ---------- */
 #print{display:none}
@@ -395,20 +417,18 @@ button.item:active{background:var(--press);transition:none}
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <svg class="sp-logo" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="8"/>
-    <circle class="sp-arc" cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 50 50)"/>
-    <g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="50" y1="50" x2="38.8" y2="38.8"/><line x1="50" y1="50" x2="65.6" y2="31.3"/></g>
-    <circle cx="50" cy="50" r="5" fill="currentColor"/>
+  <svg class="sp-logo" viewBox="321 321 612 612">
+    <defs><linearGradient id="spg" x1="882" y1="428" x2="382" y2="868" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A85FE"/><stop offset="1" stop-color="#7AC6FD"/></linearGradient></defs>
+    <circle cx="627" cy="627" r="268" fill="none" stroke="#2A2A2A" stroke-width="56"/><circle class="sp-arc" cx="627" cy="627" r="268" fill="none" stroke="url(#spg)" stroke-width="56" stroke-linecap="round" stroke-dasharray="1683.89" stroke-dashoffset="1683.89" transform="rotate(-90 627 627)"/><g stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"><line x1="627" y1="627" x2="529.4" y2="532.3"/><line x1="627" y1="627" x2="748.7" y2="479.8"/></g><circle cx="627" cy="627" r="44" fill="#FFFFFF"/><circle cx="627" cy="627" r="21.5" fill="#2884FC"/>
   </svg>
   <div class="sp-name">Work Time</div>
 </div>
 
 <div class="stage" id="stage">
-  <header class="nav" id="nav"><div class="nav-in"><div class="nav-l" id="navL"></div><div class="nav-t" id="navT">Heute</div><div class="nav-r" id="navR"></div></div></header>
+  <header class="nav" id="nav"><div class="nav-in"><div class="nav-l" id="navL"></div><div class="nav-t" id="navT"></div><div class="nav-r" id="navR"></div></div></header>
 
   <div class="tabc on" id="tab-today"><div class="page root" id="pToday"><div class="pc">
-    <div class="lt"><div class="eyebrow" id="tDate"></div><h1 id="tTitle">Heute</h1></div>
+    <div class="lt"><div class="eyebrow" id="tDate"></div><h1 id="tTitle"></h1></div>
     <div class="ring idle" id="tRing">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--blue2)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs>
@@ -422,13 +442,13 @@ button.item:active{background:var(--press);transition:none}
     <div class="meta" id="tMeta"></div>
     <div class="actions" id="tActions"></div>
     <div class="tlink" id="tLink"></div>
-    <div class="sh">Diese Woche</div>
+    <div class="sh" data-t="this_week">Diese Woche</div>
     <div class="card wk" id="tWeek"></div>
-    <div class="sh">Überstunden</div>
+    <div class="sh" data-t="overtime">Überstunden</div>
     <button class="card trio" data-go="stats">
-      <div><div class="cap">Woche</div><div class="v rd" id="tW">0:00</div></div>
-      <div><div class="cap">Monat</div><div class="v rd" id="tM">0:00</div></div>
-      <div><div class="cap">Gesamt</div><div class="v rd" id="tG">0:00</div></div>
+      <div><div class="cap" data-t="week">Woche</div><div class="v rd" id="tW">0:00</div></div>
+      <div><div class="cap" data-t="month">Monat</div><div class="v rd" id="tM">0:00</div></div>
+      <div><div class="cap" data-t="total">Gesamt</div><div class="v rd" id="tG">0:00</div></div>
     </button>
     <div class="sh" id="tEntSec">Einträge</div>
     <div class="card" id="tEntries"></div>
@@ -439,22 +459,22 @@ button.item:active{background:var(--press);transition:none}
   <div class="tabc" id="tab-set"><div class="page root" id="pSet"><div class="pc"></div></div></div>
 
   <nav class="tabbar"><div class="in"><span class="tab-pill"></span>
-    <button class="tab on" data-tab="today" aria-label="Heute">
+    <button class="tab on" data-tab="today" data-ta="today" aria-label="Heute">
       <svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V12l3.4 2.1"/></svg>
       <svg class="f" viewBox="0 0 24 24"><defs><mask id="tmClock"><rect width="24" height="24" fill="#fff"/><path d="M12 6.6V12l3.5 2.2" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><circle cx="12" cy="12" r="10" fill="currentColor" mask="url(#tmClock)"/></svg>
-      <span>Heute</span><i class="ld" id="tabLive" hidden></i></button>
-    <button class="tab" data-tab="log" aria-label="Verlauf">
+      <span data-t="today">Heute</span><i class="ld" id="tabLive" hidden></i></button>
+    <button class="tab" data-tab="log" data-ta="history" aria-label="Verlauf">
       <svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.3" y="4.7" width="17.4" height="15.8" rx="3.4"/><path d="M3.3 9.4h17.4M8 2.9v3.4M16 2.9v3.4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13.4" r="1"/><circle cx="12" cy="13.4" r="1"/><circle cx="16" cy="13.4" r="1"/><circle cx="8" cy="17" r="1"/><circle cx="12" cy="17" r="1"/></g></svg>
       <svg class="f" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 2.2a1 1 0 0 1 1 1v.9h6v-.9a1 1 0 1 1 2 0v.9h.6A3.4 3.4 0 0 1 21 7.5v9.8a3.4 3.4 0 0 1-3.4 3.4H6.4A3.4 3.4 0 0 1 3 17.3V7.5a3.4 3.4 0 0 1 3.4-3.4H7v-.9a1 1 0 0 1 1-1zM5 9.6v7.7c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V9.6zm3 2.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm4 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm4 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-8 3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm4 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
-      <span>Verlauf</span></button>
-    <button class="tab" data-tab="stats" aria-label="Übersicht">
+      <span data-t="history">Verlauf</span></button>
+    <button class="tab" data-tab="stats" data-ta="overview" aria-label="Übersicht">
       <svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.6" y="12.2" width="4.4" height="8.3" rx="1.3"/><rect x="9.8" y="7.6" width="4.4" height="12.9" rx="1.3"/><rect x="16" y="3.6" width="4.4" height="16.9" rx="1.3"/></svg>
       <svg class="f" viewBox="0 0 24 24" fill="currentColor"><rect x="3.3" y="11.8" width="5" height="9" rx="1.5"/><rect x="9.5" y="7.2" width="5" height="13.6" rx="1.5"/><rect x="15.7" y="3.2" width="5" height="17.6" rx="1.5"/></svg>
-      <span>Übersicht</span></button>
-    <button class="tab" data-tab="set" aria-label="Einstellungen">
+      <span data-t="overview">Übersicht</span></button>
+    <button class="tab" data-tab="set" data-ta="settings" aria-label="Einstellungen">
       <svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <svg class="f" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z"/></svg>
-      <span>Einstellungen</span></button>
+      <span data-t="settings">Einstellungen</span></button>
   </div></nav>
 </div>
 
@@ -467,7 +487,7 @@ button.item:active{background:var(--press);transition:none}
 
 /* ================= Grundlagen ================= */
 const STORE_KEY = 'worktime.data.v1';
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const T0 = performance.now();
 const SPLASH_MS = 1500;
 const $ = (s, r = document) => r.querySelector(s);
@@ -478,24 +498,343 @@ const pad = n => String(n).padStart(2, '0');
 const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
 const raf2 = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
 
-const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-const WD_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const MON_S = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const ORDER = [1,2,3,4,5,6,0];
 
+/* ================= Sprachen ================= */
+const LANGS = [['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano'],['es','Español'],['nl','Nederlands'],['da','Dansk'],['pt','Português'],['pl','Polski'],['tr','Türkçe'],['ru','Русский'],['zh','中文']];
+const LCODES = LANGS.map(l => l[0]);
+const LOCALE_DEF = { de:'de-DE', en:'en-GB', fr:'fr-FR', it:'it-IT', es:'es-ES', nl:'nl-NL', da:'da-DK', pt:'pt-BR', pl:'pl-PL', tr:'tr-TR', ru:'ru-RU', zh:'zh-CN' };
+const HELLO = ['Hallo','Hello','Bonjour','Ciao','Hola','Hoi','Hej','Olá','Cześć','Merhaba','Привет','你好'];
+const TX = {
+"today":["Heute", "Today", "Aujourd’hui", "Oggi", "Hoy", "Vandaag", "I dag", "Hoje", "Dziś", "Bugün", "Сегодня", "今天"],
+"yesterday":["Gestern", "Yesterday", "Hier", "Ieri", "Ayer", "Gisteren", "I går", "Ontem", "Wczoraj", "Dün", "Вчера", "昨天"],
+"history":["Verlauf", "History", "Historique", "Cronologia", "Historial", "Geschiedenis", "Historik", "Histórico", "Historia", "Geçmiş", "История", "记录"],
+"overview":["Übersicht", "Overview", "Aperçu", "Panoramica", "Resumen", "Overzicht", "Oversigt", "Resumo", "Przegląd", "Özet", "Обзор", "概览"],
+"settings":["Einstellungen", "Settings", "Réglages", "Impostazioni", "Ajustes", "Instellingen", "Indstillinger", "Ajustes", "Ustawienia", "Ayarlar", "Настройки", "设置"],
+"this_week":["Diese Woche", "This Week", "Cette semaine", "Questa settimana", "Esta semana", "Deze week", "Denne uge", "Esta semana", "Ten tydzień", "Bu hafta", "Эта неделя", "本周"],
+"overtime":["Überstunden", "Overtime", "Heures sup.", "Straordinari", "Horas extra", "Overuren", "Overarbejde", "Horas extras", "Nadgodziny", "Fazla mesai", "Переработка", "加班"],
+"week":["Woche", "Week", "Semaine", "Settimana", "Semana", "Week", "Uge", "Semana", "Tydzień", "Hafta", "Неделя", "周"],
+"month":["Monat", "Month", "Mois", "Mese", "Mes", "Maand", "Måned", "Mês", "Miesiąc", "Ay", "Месяц", "月"],
+"year":["Jahr", "Year", "Année", "Anno", "Año", "Jaar", "År", "Ano", "Rok", "Yıl", "Год", "年"],
+"total":["Gesamt", "Total", "Total", "Totale", "Total", "Totaal", "I alt", "Total", "Łącznie", "Toplam", "Всего", "总计"],
+"entries":["Einträge", "Entries", "Entrées", "Registrazioni", "Registros", "Registraties", "Registreringer", "Registros", "Wpisy", "Kayıtlar", "Записи", "记录"],
+"logged_today":["Heute erfasst", "Logged Today", "Saisi aujourd’hui", "Registrato oggi", "Registrado hoy", "Vandaag geregistreerd", "Registreret i dag", "Registrado hoje", "Zapisane dziś", "Bugün kaydedilen", "Записано сегодня", "今日记录"],
+"add_entry":["Eintrag hinzufügen", "Add Entry", "Ajouter une entrée", "Aggiungi registrazione", "Añadir registro", "Registratie toevoegen", "Tilføj registrering", "Adicionar registro", "Dodaj wpis", "Kayıt ekle", "Добавить запись", "添加记录"],
+"entry":["Eintrag", "Entry", "Entrée", "Registrazione", "Registro", "Registratie", "Registrering", "Registro", "Wpis", "Kayıt", "Запись", "记录"],
+"new_entry":["Neuer Eintrag", "New Entry", "Nouvelle entrée", "Nuova registrazione", "Nuevo registro", "Nieuwe registratie", "Ny registrering", "Novo registro", "Nowy wpis", "Yeni kayıt", "Новая запись", "新记录"],
+"t_work":["Arbeit", "Work", "Travail", "Lavoro", "Trabajo", "Werk", "Arbejde", "Trabalho", "Praca", "İş", "Работа", "工作"],
+"t_school":["Schule", "School", "École", "Scuola", "Escuela", "School", "Skole", "Escola", "Szkoła", "Okul", "Учёба", "学校"],
+"t_vacation":["Urlaub", "Vacation", "Congés", "Ferie", "Vacaciones", "Vakantie", "Ferie", "Férias", "Urlop", "İzin", "Отпуск", "休假"],
+"t_sick":["Krank", "Sick", "Maladie", "Malattia", "Enfermedad", "Ziek", "Syg", "Doença", "Choroba", "Hasta", "Болезнь", "病假"],
+"t_holiday":["Feiertag", "Holiday", "Jour férié", "Festivo", "Festivo", "Feestdag", "Helligdag", "Feriado", "Święto", "Resmî tatil", "Праздник", "节假日"],
+"t_comp":["Zeitausgleich", "Time Off in Lieu", "Récupération", "Recupero ore", "Compensación", "Tijd voor tijd", "Afspadsering", "Folga compensatória", "Odbiór nadgodzin", "Telafi izni", "Отгул", "调休"],
+"clock_in":["Einstempeln", "Clock In", "Pointer l’arrivée", "Timbra entrata", "Fichar entrada", "Inklokken", "Stempl ind", "Registrar entrada", "Odbij wejście", "Giriş yap", "Начать смену", "上班打卡"],
+"clock_out":["Ausstempeln", "Clock Out", "Pointer le départ", "Timbra uscita", "Fichar salida", "Uitklokken", "Stempl ud", "Registrar saída", "Odbij wyjście", "Çıkış yap", "Завершить смену", "下班打卡"],
+"pause":["Pause", "Break", "Pause", "Pausa", "Pausa", "Pauze", "Pause", "Pausa", "Przerwa", "Mola", "Перерыв", "休息"],
+"resume":["Weiter", "Resume", "Reprendre", "Riprendi", "Reanudar", "Hervatten", "Fortsæt", "Retomar", "Wznów", "Devam", "Продолжить", "继续"],
+"change_start":["Startzeit ändern", "Change Start Time", "Modifier l’heure de début", "Modifica ora di inizio", "Cambiar hora de inicio", "Begintijd wijzigen", "Ændr starttid", "Alterar hora de início", "Zmień godzinę rozpoczęcia", "Başlangıç saatini değiştir", "Изменить время начала", "修改开始时间"],
+"of_h":["von {d} Std.", "of {d} h", "sur {d} h", "di {d} h", "de {d} h", "van {d} u", "af {d} t", "de {d} h", "z {d} godz.", "hedef {d} sa", "из {d} ч", "目标 {d} 小时"],
+"free_day":["Freier Tag", "Day Off", "Jour de repos", "Giorno libero", "Día libre", "Vrije dag", "Fridag", "Dia de folga", "Dzień wolny", "İzin günü", "Выходной", "休息日"],
+"not_in":["Noch nicht eingestempelt", "Not clocked in yet", "Pas encore pointé", "Non ancora timbrato", "Aún no has fichado", "Nog niet ingeklokt", "Ikke stemplet ind endnu", "Ainda sem registro de entrada", "Jeszcze nie odbito wejścia", "Henüz giriş yapılmadı", "Смена ещё не начата", "尚未打卡"],
+"hol_enjoy":["{h} · genieß den Tag", "{h} · enjoy your day", "{h} · bonne journée", "{h} · goditi la giornata", "{h} · disfruta el día", "{h} · geniet van je dag", "{h} · nyd dagen", "{h} · aproveite o dia", "{h} · miłego dnia", "{h} · iyi tatiller", "{h} · хорошего дня", "{h} · 祝你愉快"],
+"day_off":["Heute ist frei", "Day off today", "Repos aujourd’hui", "Oggi è libero", "Hoy es libre", "Vandaag vrij", "Fri i dag", "Hoje é folga", "Dziś wolne", "Bugün izinli", "Сегодня выходной", "今天休息"],
+"ot_today":["{d} Überstunden heute", "{d} overtime today", "{d} d’heures sup. aujourd’hui", "{d} di straordinari oggi", "{d} horas extra hoy", "{d} overuren vandaag", "{d} overarbejde i dag", "{d} de horas extras hoje", "{d} nadgodzin dziś", "Bugün {d} fazla mesai", "{d} переработки сегодня", "今日加班 {d}"],
+"left_soll":["Noch {d} bis zum Soll", "{d} left to target", "Encore {d} avant l’objectif", "Mancano {d} all’obiettivo", "Faltan {d} para el objetivo", "Nog {d} tot het doel", "{d} tilbage til målet", "Faltam {d} para a meta", "Do celu brakuje {d}", "Hedefe {d} kaldı", "До нормы осталось {d}", "距目标还差 {d}"],
+"pause_meta":["seit {t} · Pausen gesamt {m} Min.", "since {t} · {m} min breaks in total", "depuis {t} · {m} min de pause au total", "dalle {t} · pause totali {m} min", "desde las {t} · {m} min de pausa en total", "sinds {t} · {m} min pauze totaal", "siden {t} · {m} min pause i alt", "desde {t} · {m} min de pausa no total", "od {t} · łącznie {m} min przerwy", "{t} itibarıyla · toplam {m} dk mola", "с {t} · всего перерывов {m} мин", "自 {t} · 共休息 {m} 分钟"],
+"in_since":["Seit {t} eingestempelt", "Clocked in since {t}", "Pointé depuis {t}", "In servizio dalle {t}", "Fichado desde las {t}", "Ingeklokt sinds {t}", "Stemplet ind siden {t}", "Entrada às {t}", "Na zmianie od {t}", "{t} itibarıyla giriş yapıldı", "Смена с {t}", "{t} 起已打卡"],
+"reached":["Soll erreicht", "Target reached", "Objectif atteint", "Obiettivo raggiunto", "Objetivo cumplido", "Doel bereikt", "Mål nået", "Meta atingida", "Cel osiągnięty", "Hedefe ulaşıldı", "Норма выполнена", "已达标"],
+"finish_at":["Feierabend {t}", "Done at {t}", "Fin à {t}", "Fine alle {t}", "Salida a las {t}", "Klaar om {t}", "Fri kl. {t}", "Saída às {t}", "Koniec o {t}", "Paydos {t}", "Конец в {t}", "{t} 下班"],
+"pause_m":["Pause {m} Min.", "Break {m} min", "Pause {m} min", "Pausa {m} min", "Pausa {m} min", "Pauze {m} min", "Pause {m} min", "Pausa {m} min", "Przerwa {m} min", "Mola {m} dk", "Перерыв {m} мин", "休息 {m} 分钟"],
+"auto_p":["(automatisch)", "(automatic)", "(automatique)", "(automatica)", "(automática)", "(automatisch)", "(automatisk)", "(automática)", "(automatycznie)", "(otomatik)", "(автоматически)", "（自动）"],
+"over10":["über 10 Std.", "over 10 h", "plus de 10 h", "oltre 10 h", "más de 10 h", "meer dan 10 u", "over 10 t", "mais de 10 h", "ponad 10 godz.", "10 saati aştı", "больше 10 ч", "超过10小时"],
+"worked":["Gearbeitet", "Worked", "Travaillé", "Lavorato", "Trabajado", "Gewerkt", "Arbejdet", "Trabalhado", "Przepracowano", "Çalışılan", "Отработано", "已工作"],
+"soll":["Soll", "Target", "Objectif", "Obiettivo", "Objetivo", "Doel", "Mål", "Meta", "Cel", "Hedef", "Норма", "目标"],
+"h":["Std.", "h", "h", "h", "h", "u", "t", "h", "godz.", "sa", "ч", "小时"],
+"min":["Min.", "min", "min", "min", "min", "min", "min", "min", "min", "dk", "мин", "分钟"],
+"min_n":["{m} Min.", "{m} min", "{m} min", "{m} min", "{m} min", "{m} min", "{m} min", "{m} min", "{m} min", "{m} dk", "{m} мин", "{m} 分钟"],
+"half_vac":["Urlaub (½ Tag)", "Vacation (½ day)", "Congés (½ journée)", "Ferie (½ giornata)", "Vacaciones (½ día)", "Vakantie (½ dag)", "Ferie (½ dag)", "Férias (½ dia)", "Urlop (½ dnia)", "İzin (yarım gün)", "Отпуск (½ дня)", "休假（半天）"],
+"no_pause":["ohne Pause", "no break", "sans pause", "senza pausa", "sin pausa", "zonder pauze", "uden pause", "sem pausa", "bez przerwy", "molasız", "без перерыва", "无休息"],
+"running":["läuft", "running", "en cours", "in corso", "en curso", "loopt", "kører", "em andamento", "trwa", "devam ediyor", "идёт", "进行中"],
+"no_entry":["Kein Eintrag", "No entry", "Aucune entrée", "Nessuna registrazione", "Sin registro", "Geen registratie", "Ingen registrering", "Sem registro", "Brak wpisu", "Kayıt yok", "Нет записи", "无记录"],
+"install":["Als App installieren: <b>Teilen</b> → <b>Zum Home-Bildschirm</b>", "Install as app: <b>Share</b> → <b>Add to Home Screen</b>", "Installer l’app : <b>Partager</b> → <b>Sur l’écran d’accueil</b>", "Installa come app: <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>", "Instalar como app: <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>", "Installeren als app: <b>Deel</b> → <b>Zet op beginscherm</b>", "Installer som app: <b>Del</b> → <b>Føj til hjemmeskærm</b>", "Instalar como app: <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>", "Zainstaluj jako aplikację: <b>Udostępnij</b> → <b>Do ekranu początkowego</b>", "Uygulama olarak yükle: <b>Paylaş</b> → <b>Ana Ekrana Ekle</b>", "Установить как приложение: <b>Поделиться</b> → <b>На экран «Домой»</b>", "安装为应用：<b>共享</b> → <b>添加到主屏幕</b>"],
+"planned":["Geplant", "Planned", "Prévu", "Pianificato", "Planificado", "Gepland", "Planlagt", "Planejado", "Zaplanowane", "Planlanan", "Запланировано", "已计划"],
+"planned_lc":["geplant", "planned", "prévu", "pianificato", "planificado", "gepland", "planlagt", "planejado", "zaplanowane", "planlandı", "запланировано", "已计划"],
+"day1":["1 Tag", "1 day", "1 jour", "1 giorno", "1 día", "1 dag", "1 dag", "1 dia", "1 dzień", "1 gün", "1 день", "1 天"],
+"days":["{n} Tage", "{n} days", "{n} jours", "{n} giorni", "{n} días", "{n} dagen", "{n} dage", "{n} dias", "{n} dni", "{n} gün", "{n} дн.", "{n} 天"],
+"no_entries":["Keine Einträge", "No Entries", "Aucune entrée", "Nessuna registrazione", "Sin registros", "Geen registraties", "Ingen registreringer", "Nenhum registro", "Brak wpisów", "Kayıt yok", "Нет записей", "暂无记录"],
+"empty_text":["Stempel dich unter „Heute“ ein oder trag eine Arbeitszeit nach.", "Clock in under “Today” or add your working time manually.", "Pointez dans « Aujourd’hui » ou ajoutez votre temps de travail.", "Timbra in «Oggi» o aggiungi l’orario manualmente.", "Ficha en «Hoy» o añade tu horario manualmente.", "Klok in bij ‘Vandaag’ of voeg je werktijd handmatig toe.", "Stempl ind under “I dag”, eller tilføj din arbejdstid manuelt.", "Registre a entrada em “Hoje” ou adicione o horário manualmente.", "Odbij wejście w „Dziś” lub dodaj czas pracy ręcznie.", "“Bugün” sekmesinden giriş yap veya çalışma süreni elle ekle.", "Отметься на вкладке «Сегодня» или добавь время вручную.", "在“今天”打卡，或手动添加工作时间。"],
+"older":["Ältere Monate anzeigen", "Show Older Months", "Afficher les mois précédents", "Mostra mesi precedenti", "Mostrar meses anteriores", "Oudere maanden tonen", "Vis ældre måneder", "Mostrar meses anteriores", "Pokaż starsze miesiące", "Eski ayları göster", "Показать прошлые месяцы", "显示更早月份"],
+"cw":["KW", "W", "S", "S", "S", "W", "U", "S", "T", "H", "Н", "W"],
+"avg_week":["Ø pro Woche", "Avg. per week", "Moy. par semaine", "Media settimanale", "Media por semana", "Gem. per week", "Gns. pr. uge", "Média por semana", "Średnio na tydzień", "Haftalık ortalama", "В среднем за неделю", "每周平均"],
+"avg_month":["Ø pro Monat", "Avg. per month", "Moy. par mois", "Media mensile", "Media por mes", "Gem. per maand", "Gns. pr. måned", "Média por mês", "Średnio na miesiąc", "Aylık ortalama", "В среднем за месяц", "每月平均"],
+"last12":["Letzte 12 Monate", "Last 12 months", "12 derniers mois", "Ultimi 12 mesi", "Últimos 12 meses", "Laatste 12 maanden", "Seneste 12 måneder", "Últimos 12 meses", "Ostatnie 12 miesięcy", "Son 12 ay", "Последние 12 месяцев", "最近12个月"],
+"work_time":["Arbeitszeit", "Working Time", "Temps de travail", "Orario di lavoro", "Tiempo de trabajo", "Werktijd", "Arbejdstid", "Tempo de trabalho", "Czas pracy", "Çalışma süresi", "Рабочее время", "工作时间"],
+"weeks":["Wochen", "Weeks", "Semaines", "Settimane", "Semanas", "Weken", "Uger", "Semanas", "Tygodnie", "Haftalar", "Недели", "周"],
+"months":["Monate", "Months", "Mois", "Mesi", "Meses", "Maanden", "Måneder", "Meses", "Miesiące", "Aylar", "Месяцы", "月"],
+"vac_left":["Resturlaub", "Vacation Left", "Congés restants", "Ferie residue", "Vacaciones restantes", "Resterende vakantie", "Resterende ferie", "Férias restantes", "Pozostały urlop", "Kalan izin", "Остаток отпуска", "剩余假期"],
+"sick1":["1 Tag krank", "1 sick day", "1 jour de maladie", "1 giorno di malattia", "1 día de baja", "1 ziektedag", "1 sygedag", "1 dia de doença", "1 dzień choroby", "1 gün hasta", "1 день болезни", "病假 1 天"],
+"sickn":["{n} Tage krank", "{n} sick days", "{n} jours de maladie", "{n} giorni di malattia", "{n} días de baja", "{n} ziektedagen", "{n} sygedage", "{n} dias de doença", "{n} dni choroby", "{n} gün hasta", "{n} дн. болезни", "病假 {n} 天"],
+"details":["Details", "Details", "Détails", "Dettagli", "Detalles", "Details", "Detaljer", "Detalhes", "Szczegóły", "Ayrıntılar", "Подробнее", "详情"],
+"of_days":["von {n} Tagen", "of {n} days", "sur {n} jours", "su {n} giorni", "de {n} días", "van {n} dagen", "af {n} dage", "de {n} dias", "z {n} dni", "{n} günden", "из {n} дн.", "共 {n} 天"],
+"taken":["Genommen {n}", "Taken {n}", "Pris {n}", "Usati {n}", "Disfrutados {n}", "Opgenomen {n}", "Afholdt {n}", "Usados {n}", "Wykorzystane {n}", "Kullanılan {n}", "Использовано {n}", "已休 {n}"],
+"planned_n":["Geplant {n}", "Planned {n}", "Prévus {n}", "Pianificati {n}", "Planificados {n}", "Gepland {n}", "Planlagt {n}", "Planejados {n}", "Zaplanowane {n}", "Planlanan {n}", "Запланировано {n}", "计划 {n}"],
+"average":["Durchschnitt", "Average", "Moyenne", "Media", "Promedio", "Gemiddelde", "Gennemsnit", "Média", "Średnia", "Ortalama", "В среднем", "平均"],
+"start":["Beginn", "Start", "Début", "Inizio", "Inicio", "Begin", "Start", "Início", "Początek", "Başlangıç", "Начало", "开始"],
+"end":["Ende", "End", "Fin", "Fine", "Fin", "Einde", "Slut", "Fim", "Koniec", "Bitiş", "Конец", "结束"],
+"finish":["Feierabend", "Finish", "Fin de journée", "Fine turno", "Salida", "Einde werkdag", "Fyraften", "Saída", "Koniec pracy", "Paydos", "Конец дня", "下班"],
+"net_day":["Netto / Tag", "Net / day", "Net / jour", "Netto / giorno", "Neto / día", "Netto / dag", "Netto / dag", "Líquido / dia", "Netto / dzień", "Net / gün", "Чистое / день", "净时 / 天"],
+"actual":["Ist", "Actual", "Réel", "Effettivo", "Real", "Werkelijk", "Faktisk", "Real", "Faktycznie", "Gerçek", "Факт", "实际"],
+"diff":["Diff.", "Diff.", "Écart", "Diff.", "Dif.", "Verschil", "Diff.", "Dif.", "Różn.", "Fark", "Разн.", "差额"],
+"sum":["Summe", "Total", "Total", "Totale", "Total", "Totaal", "I alt", "Total", "Suma", "Toplam", "Итого", "合计"],
+"no_entries_in":["Keine Einträge in {y}", "No entries in {y}", "Aucune entrée en {y}", "Nessuna registrazione nel {y}", "Sin registros en {y}", "Geen registraties in {y}", "Ingen registreringer i {y}", "Nenhum registro em {y}", "Brak wpisów w {y}", "{y} yılında kayıt yok", "Нет записей за {y}", "{y} 年无记录"],
+"export_sec":["Export", "Export", "Export", "Esporta", "Exportar", "Exporteren", "Eksport", "Exportar", "Eksport", "Dışa aktar", "Экспорт", "导出"],
+"pdf":["Stundenzettel als PDF", "Timesheet as PDF", "Feuille de temps en PDF", "Foglio ore in PDF", "Hoja de horas en PDF", "Urenstaat als pdf", "Timeseddel som PDF", "Folha de horas em PDF", "Karta czasu pracy (PDF)", "Puantaj (PDF)", "Табель в PDF", "工时表 PDF"],
+"csv_excel":["CSV für Excel", "CSV for Excel", "CSV pour Excel", "CSV per Excel", "CSV para Excel", "CSV voor Excel", "CSV til Excel", "CSV para Excel", "CSV dla Excela", "Excel için CSV", "CSV для Excel", "用于 Excel 的 CSV"],
+"of_days_left":["von {n} Tagen übrig", "of {n} days left", "jours restants sur {n}", "rimasti su {n} giorni", "restantes de {n} días", "van {n} dagen over", "tilbage af {n} dage", "restantes de {n} dias", "pozostało z {n} dni", "{n} günden kalan", "осталось из {n} дн.", "剩余（共 {n} 天）"],
+"entitlement":["Anspruch", "Entitlement", "Droit", "Spettanza", "Derecho", "Recht", "Ret", "Direito", "Wymiar", "Hak", "Положено", "额度"],
+"vac_year":["Urlaubstage pro Jahr", "Vacation days per year", "Jours de congés par an", "Giorni di ferie all’anno", "Días de vacaciones al año", "Vakantiedagen per jaar", "Feriedage om året", "Dias de férias por ano", "Dni urlopu rocznie", "Yıllık izin günü", "Дней отпуска в год", "每年假期天数"],
+"carry":["Resturlaub aus {y}", "Carried over from {y}", "Report de {y}", "Residuo {y}", "Restantes de {y}", "Over uit {y}", "Overført fra {y}", "Saldo de {y}", "Zaległy z {y}", "{y} yılından kalan", "Остаток с {y}", "{y} 年结余"],
+"vac_info":["Urlaub {y} · genommen {a}, geplant {b}", "Vacation {y} · taken {a}, planned {b}", "Congés {y} · pris {a}, prévus {b}", "Ferie {y} · usati {a}, pianificati {b}", "Vacaciones {y} · disfrutados {a}, planificados {b}", "Vakantie {y} · opgenomen {a}, gepland {b}", "Ferie {y} · afholdt {a}, planlagt {b}", "Férias {y} · usados {a}, planejados {b}", "Urlop {y} · wykorzystane {a}, zaplanowane {b}", "İzin {y} · kullanılan {a}, planlanan {b}", "Отпуск {y} · использовано {a}, запланировано {b}", "{y} 年休假 · 已休 {a}，计划 {b}"],
+"add_vac":["Urlaub eintragen", "Add Vacation", "Ajouter des congés", "Aggiungi ferie", "Añadir vacaciones", "Vakantie toevoegen", "Tilføj ferie", "Adicionar férias", "Dodaj urlop", "İzin ekle", "Добавить отпуск", "添加休假"],
+"sick_year":["Krankheit {y}", "Sickness {y}", "Maladie {y}", "Malattia {y}", "Bajas {y}", "Ziekte {y}", "Sygdom {y}", "Doença {y}", "Choroba {y}", "Hastalık {y}", "Болезнь {y}", "{y} 年病假"],
+"sick_days":["Krankheitstage", "Sick days", "Jours de maladie", "Giorni di malattia", "Días de baja", "Ziektedagen", "Sygedage", "Dias de doença", "Dni choroby", "Hastalık günleri", "Дни болезни", "病假天数"],
+"add_sick":["Krankheit eintragen", "Add Sick Day", "Ajouter une maladie", "Aggiungi malattia", "Añadir baja", "Ziekte toevoegen", "Tilføj sygdom", "Adicionar doença", "Dodaj chorobę", "Hastalık ekle", "Добавить болезнь", "添加病假"],
+"vac_del_q":["Urlaub {r} ({n}) wird gelöscht.", "Vacation {r} ({n}) will be deleted.", "Les congés {r} ({n}) seront supprimés.", "Le ferie {r} ({n}) verranno eliminate.", "Se eliminarán las vacaciones {r} ({n}).", "Vakantie {r} ({n}) wordt verwijderd.", "Ferie {r} ({n}) slettes.", "As férias {r} ({n}) serão apagadas.", "Urlop {r} ({n}) zostanie usunięty.", "{r} izni ({n}) silinecek.", "Отпуск {r} ({n}) будет удалён.", "将删除休假 {r}（{n}）。"],
+"del_vac":["Urlaub löschen", "Delete Vacation", "Supprimer les congés", "Elimina ferie", "Eliminar vacaciones", "Vakantie verwijderen", "Slet ferie", "Apagar férias", "Usuń urlop", "İzni sil", "Удалить отпуск", "删除休假"],
+"vac_deleted":["Urlaub gelöscht", "Vacation deleted", "Congés supprimés", "Ferie eliminate", "Vacaciones eliminadas", "Vakantie verwijderd", "Ferie slettet", "Férias apagadas", "Urlop usunięty", "İzin silindi", "Отпуск удалён", "已删除休假"],
+"delete":["Löschen", "Delete", "Supprimer", "Elimina", "Eliminar", "Verwijderen", "Slet", "Apagar", "Usuń", "Sil", "Удалить", "删除"],
+"cancel":["Abbrechen", "Cancel", "Annuler", "Annulla", "Cancelar", "Annuleer", "Annuller", "Cancelar", "Anuluj", "Vazgeç", "Отмена", "取消"],
+"your_name":["Dein Name", "Your Name", "Votre nom", "Il tuo nome", "Tu nombre", "Je naam", "Dit navn", "Seu nome", "Twoje imię", "Adın", "Твоё имя", "你的名字"],
+"profile":["Profil", "Profile", "Profil", "Profilo", "Perfil", "Profiel", "Profil", "Perfil", "Profil", "Profil", "Профиль", "个人资料"],
+"profiles":["Profile", "Profiles", "Profils", "Profili", "Perfiles", "Profielen", "Profiler", "Perfis", "Profile", "Profiller", "Профили", "个人资料"],
+"profiles_n":["{n} Profile", "{n} profiles", "{n} profils", "{n} profili", "{n} perfiles", "{n} profielen", "{n} profiler", "{n} perfis", "Profile: {n}", "{n} profil", "Профилей: {n}", "{n} 个资料"],
+"entries_n":["{n} Einträge", "{n} entries", "{n} entrées", "{n} registrazioni", "{n} registros", "{n} registraties", "{n} registreringer", "{n} registros", "Wpisy: {n}", "{n} kayıt", "Записей: {n}", "{n} 条记录"],
+"target_time":["Sollarbeitszeit", "Target Hours", "Horaires prévus", "Orario previsto", "Jornada prevista", "Werktijden", "Normtid", "Jornada prevista", "Wymiar czasu pracy", "Hedef çalışma süresi", "Норма времени", "目标工时"],
+"breaks":["Pausen", "Breaks", "Pauses", "Pause", "Pausas", "Pauzes", "Pauser", "Pausas", "Przerwy", "Molalar", "Перерывы", "休息"],
+"holidays":["Feiertage", "Public Holidays", "Jours fériés", "Festività", "Festivos", "Feestdagen", "Helligdage", "Feriados", "Święta", "Resmî tatiller", "Праздники", "节假日"],
+"none":["Keine", "None", "Aucun", "Nessuno", "Ninguno", "Geen", "Ingen", "Nenhum", "Brak", "Yok", "Нет", "无"],
+"appearance":["Darstellung", "Appearance", "Apparence", "Aspetto", "Apariencia", "Weergave", "Udseende", "Aparência", "Wygląd", "Görünüm", "Оформление", "外观"],
+"language":["Sprache", "Language", "Langue", "Lingua", "Idioma", "Taal", "Sprog", "Idioma", "Język", "Dil", "Язык", "语言"],
+"backup_save":["Backup speichern", "Save Backup", "Sauvegarder", "Salva backup", "Guardar copia", "Back-up opslaan", "Gem backup", "Salvar backup", "Zapisz kopię", "Yedeği kaydet", "Сохранить копию", "保存备份"],
+"backup_load":["Backup laden", "Load Backup", "Restaurer", "Carica backup", "Cargar copia", "Back-up laden", "Indlæs backup", "Carregar backup", "Wczytaj kopię", "Yedeği yükle", "Загрузить копию", "载入备份"],
+"data_local":["Deine Daten liegen nur auf diesem Gerät. Speichere ab und zu ein Backup.", "Your data stays on this device only. Save a backup now and then.", "Vos données restent uniquement sur cet appareil. Faites une sauvegarde de temps en temps.", "I tuoi dati restano solo su questo dispositivo. Salva ogni tanto un backup.", "Tus datos solo están en este dispositivo. Guarda una copia de vez en cuando.", "Je gegevens staan alleen op dit apparaat. Maak af en toe een back-up.", "Dine data ligger kun på denne enhed. Gem en backup en gang imellem.", "Seus dados ficam só neste aparelho. Salve um backup de vez em quando.", "Dane są tylko na tym urządzeniu. Od czasu do czasu zapisz kopię.", "Verilerin yalnızca bu cihazda. Ara sıra yedek al.", "Данные хранятся только на этом устройстве. Время от времени сохраняй копию.", "数据仅保存在此设备上。请不时保存备份。"],
+"delete_all":["Alle Einträge löschen", "Delete All Entries", "Supprimer toutes les entrées", "Elimina tutte le registrazioni", "Eliminar todos los registros", "Alle registraties verwijderen", "Slet alle registreringer", "Apagar todos os registros", "Usuń wszystkie wpisy", "Tüm kayıtları sil", "Удалить все записи", "删除所有记录"],
+"auto":["Automatisch", "Automatic", "Automatique", "Automatico", "Automático", "Automatisch", "Automatisk", "Automático", "Automatycznie", "Otomatik", "Автоматически", "自动"],
+"fixed":["Fest", "Fixed", "Fixe", "Fissa", "Fija", "Vast", "Fast", "Fixa", "Stała", "Sabit", "Фиксированный", "固定"],
+"dark":["Dunkel", "Dark", "Sombre", "Scuro", "Oscuro", "Donker", "Mørk", "Escuro", "Ciemny", "Koyu", "Тёмное", "深色"],
+"light":["Hell", "Light", "Clair", "Chiaro", "Claro", "Licht", "Lys", "Claro", "Jasny", "Açık", "Светлое", "浅色"],
+"soll_sum":["Summe: {d} Std. pro Woche · 00:00 = freier Tag", "Total: {d} h per week · 00:00 = day off", "Total : {d} h par semaine · 00:00 = jour de repos", "Totale: {d} h a settimana · 00:00 = giorno libero", "Total: {d} h por semana · 00:00 = día libre", "Totaal: {d} u per week · 00:00 = vrije dag", "I alt: {d} t pr. uge · 00:00 = fridag", "Total: {d} h por semana · 00:00 = folga", "Razem: {d} godz. tygodniowo · 00:00 = dzień wolny", "Toplam: haftada {d} sa · 00:00 = izin günü", "Итого: {d} ч в неделю · 00:00 = выходной", "合计：每周 {d} 小时 · 00:00 = 休息日"],
+"copy_mon":["Montag für Dienstag bis Freitag übernehmen", "Copy Monday to Tuesday–Friday", "Copier lundi sur mardi–vendredi", "Copia lunedì su martedì–venerdì", "Copiar lunes a martes–viernes", "Maandag kopiëren naar dinsdag–vrijdag", "Kopiér mandag til tirsdag–fredag", "Copiar segunda para terça–sexta", "Skopiuj poniedziałek na wtorek–piątek", "Pazartesiyi Salı–Cuma’ya kopyala", "Скопировать понедельник на вт–пт", "将周一应用到周二至周五"],
+"copied":["Übernommen", "Copied", "Copié", "Copiato", "Copiado", "Gekopieerd", "Kopieret", "Copiado", "Skopiowano", "Kopyalandı", "Скопировано", "已复制"],
+"by_law":["nach Arbeitszeitgesetz", "by working-time law", "selon le droit du travail", "secondo la legge", "según la ley laboral", "volgens arbeidstijdenwet", "efter arbejdstidsloven", "pela lei trabalhista", "wg przepisów", "yasaya göre", "по закону", "依据法规"],
+"fixed_break":["Feste Pause", "Fixed Break", "Pause fixe", "Pausa fissa", "Pausa fija", "Vaste pauze", "Fast pause", "Pausa fixa", "Stała przerwa", "Sabit mola", "Фиксированный перерыв", "固定休息"],
+"same_every":["jeden Arbeitstag gleich", "same every workday", "identique chaque jour", "uguale ogni giorno", "igual cada día", "elke werkdag gelijk", "ens hver arbejdsdag", "igual todo dia", "taka sama codziennie", "her iş günü aynı", "одинаково каждый день", "每个工作日相同"],
+"only_logged":["nur gestempelte Pausen", "only logged breaks", "uniquement les pauses pointées", "solo pause timbrate", "solo pausas fichadas", "alleen geklokte pauzes", "kun stemplede pauser", "só pausas registradas", "tylko odbite przerwy", "yalnızca kaydedilen molalar", "только отмеченные перерывы", "仅记录的休息"],
+"level":["Stufe {n}", "Level {n}", "Palier {n}", "Livello {n}", "Nivel {n}", "Niveau {n}", "Trin {n}", "Nível {n}", "Próg {n}", "Kademe {n}", "Уровень {n}", "第 {n} 级"],
+"from_presence":["Ab Anwesenheit", "After working", "Après présence de", "Dopo una presenza di", "A partir de", "Vanaf aanwezigheid", "Efter tilstedeværelse", "A partir de", "Od obecności", "Çalışma süresi", "После работы", "在岗超过"],
+"law_text":["Wie im Arbeitszeitgesetz: mehr als 6 Std. → 30 Min., mehr als 9 Std. → 45 Min. Machst du beim Stempeln eine längere Pause, zählt deine echte Pause.", "As in German working-time law: more than 6 h → 30 min, more than 9 h → 45 min. If you log a longer break, your actual break counts.", "Comme la loi allemande : plus de 6 h → 30 min, plus de 9 h → 45 min. Si vous pointez une pause plus longue, votre pause réelle compte.", "Come nella legge tedesca: oltre 6 h → 30 min, oltre 9 h → 45 min. Se timbri una pausa più lunga, vale la pausa reale.", "Como en la ley alemana: más de 6 h → 30 min, más de 9 h → 45 min. Si fichas una pausa más larga, cuenta tu pausa real.", "Zoals de Duitse wet: meer dan 6 u → 30 min, meer dan 9 u → 45 min. Klok je een langere pauze, dan telt je echte pauze.", "Som i tysk lov: mere end 6 t → 30 min, mere end 9 t → 45 min. Stempler du en længere pause, tæller din faktiske pause.", "Como na lei alemã: mais de 6 h → 30 min, mais de 9 h → 45 min. Se registrar uma pausa maior, vale a pausa real.", "Jak w niemieckim prawie: ponad 6 godz. → 30 min, ponad 9 godz. → 45 min. Dłuższa odbita przerwa liczy się w rzeczywistej długości.", "Alman çalışma yasasındaki gibi: 6 saatten fazla → 30 dk, 9 saatten fazla → 45 dk. Daha uzun mola kaydedersen gerçek molan sayılır.", "Как в законе Германии: больше 6 ч → 30 мин, больше 9 ч → 45 мин. Если отметишь более длинный перерыв, засчитывается фактический.", "参照德国工时法：超过 6 小时 → 30 分钟，超过 9 小时 → 45 分钟。若打卡记录的休息更长，则按实际休息计算。"],
+"break_day":["Pause pro Arbeitstag", "Break per workday", "Pause par jour", "Pausa al giorno", "Pausa por día", "Pauze per werkdag", "Pause pr. arbejdsdag", "Pausa por dia", "Przerwa na dzień", "Günlük mola", "Перерыв в день", "每日休息"],
+"fixed_text":["Wird von jedem Arbeitseintrag abgezogen, außer du trägst die Pause selbst ein.", "Deducted from every work entry unless you enter the break yourself.", "Déduite de chaque entrée, sauf si vous saisissez la pause vous-même.", "Detratta da ogni registrazione, a meno che non inserisci tu la pausa.", "Se descuenta de cada registro, salvo que introduzcas la pausa tú mismo.", "Wordt van elke registratie afgetrokken, tenzij je de pauze zelf invoert.", "Trækkes fra hver registrering, medmindre du selv angiver pausen.", "Descontada de cada registro, a menos que você informe a pausa.", "Odejmowana od każdego wpisu, chyba że sam wpiszesz przerwę.", "Molayı kendin girmedikçe her kayıttan düşülür.", "Вычитается из каждой записи, если не указать перерыв вручную.", "每条工作记录都会扣除，除非你手动填写休息。"],
+"none_text":["Es wird nur abgezogen, was du stempelst oder im Eintrag angibst.", "Only breaks you log or enter are deducted.", "Seules les pauses pointées ou saisies sont déduites.", "Vengono detratte solo le pause timbrate o inserite.", "Solo se descuentan las pausas fichadas o introducidas.", "Alleen geklokte of ingevoerde pauzes worden afgetrokken.", "Kun stemplede eller indtastede pauser trækkes fra.", "Só são descontadas pausas registradas ou informadas.", "Odejmowane są tylko odbite lub wpisane przerwy.", "Yalnızca kaydettiğin veya girdiğin molalar düşülür.", "Вычитаются только отмеченные или введённые перерывы.", "仅扣除打卡或填写的休息。"],
+"hol_text":["Gesetzliche Feiertage (Deutschland) sind automatisch frei und werden beim Urlaub übersprungen. Arbeitest du an einem Feiertag, zählt alles als Überstunden.", "Public holidays (Germany) are days off automatically and are skipped for vacation. Work on a holiday counts as overtime.", "Les jours fériés (Allemagne) sont chômés automatiquement et ignorés pour les congés. Le travail un jour férié compte en heures sup.", "I festivi (Germania) sono liberi in automatico e saltati per le ferie. Il lavoro nei festivi conta come straordinario.", "Los festivos (Alemania) son libres automáticamente y se omiten en las vacaciones. Trabajar en festivo cuenta como horas extra.", "Feestdagen (Duitsland) zijn automatisch vrij en worden bij vakantie overgeslagen. Werken op een feestdag telt als overuren.", "Helligdage (Tyskland) er automatisk fri og springes over ved ferie. Arbejde på en helligdag tæller som overarbejde.", "Feriados (Alemanha) são folga automática e ignorados nas férias. Trabalho em feriado conta como hora extra.", "Święta (Niemcy) są automatycznie wolne i pomijane przy urlopie. Praca w święto liczy się jako nadgodziny.", "Resmî tatiller (Almanya) otomatik olarak izinlidir ve izinde atlanır. Tatilde çalışma fazla mesai sayılır.", "Праздники (Германия) автоматически выходные и пропускаются в отпуске. Работа в праздник считается переработкой.", "法定节假日（德国）自动休息，休假时会跳过。节假日工作计为加班。"],
+"start_bal":["Startsaldo", "Starting Balance", "Solde initial", "Saldo iniziale", "Saldo inicial", "Beginsaldo", "Startsaldo", "Saldo inicial", "Saldo początkowe", "Başlangıç bakiyesi", "Начальный баланс", "初始余额"],
+"ot_text1":["Überstunden, die du schon vorher hattest, z. B. aus einer anderen App. Auch negativ möglich, z. B. -2:30.", "Overtime you already had, e.g. from another app. Can be negative, e.g. -2:30.", "Heures sup. déjà acquises, p. ex. d’une autre app. Peut être négatif, p. ex. -2:30.", "Straordinari già accumulati, ad es. da un’altra app. Anche negativi, ad es. -2:30.", "Horas extra que ya tenías, p. ej. de otra app. También negativo, p. ej. -2:30.", "Overuren die je al had, bv. uit een andere app. Ook negatief, bv. -2:30.", "Overarbejde du allerede havde, f.eks. fra en anden app. Kan være negativt, f.eks. -2:30.", "Horas extras que você já tinha, p. ex. de outro app. Pode ser negativo, p. ex. -2:30.", "Nadgodziny, które już masz, np. z innej aplikacji. Może być ujemne, np. -2:30.", "Daha önceki fazla mesain, ör. başka bir uygulamadan. Negatif olabilir, ör. -2:30.", "Переработка, накопленная ранее, например в другом приложении. Может быть отрицательной, например -2:30.", "之前已有的加班，例如来自其他应用。可为负数，例如 -2:30。"],
+"missing_minus":["Tage ohne Eintrag als Minus", "Count days without entry as minus", "Jours sans entrée en négatif", "Giorni senza registrazione in negativo", "Días sin registro en negativo", "Dagen zonder registratie als min", "Dage uden registrering som minus", "Dias sem registro como negativo", "Dni bez wpisu na minus", "Kayıtsız günler eksi", "Дни без записи в минус", "无记录日计为负"],
+"from":["Ab", "From", "À partir du", "Dal", "Desde", "Vanaf", "Fra", "A partir de", "Od", "Başlangıç", "С", "起始"],
+"ot_text2":["Normal zählen nur Tage mit Eintrag. Eingeschaltet wird jeder Arbeitstag ohne Eintrag mit dem vollen Soll abgezogen.", "Normally only days with entries count. When on, every workday without an entry is deducted with its full target.", "Normalement seuls les jours avec entrée comptent. Activé, chaque jour ouvré sans entrée est déduit de l’objectif complet.", "Di norma contano solo i giorni con registrazione. Se attivo, ogni giorno lavorativo senza registrazione viene detratto per intero.", "Normalmente solo cuentan los días con registro. Si se activa, cada día laborable sin registro se descuenta completo.", "Normaal tellen alleen dagen met registratie. Ingeschakeld wordt elke werkdag zonder registratie volledig afgetrokken.", "Normalt tæller kun dage med registrering. Slået til trækkes hver arbejdsdag uden registrering fra med hele normtiden.", "Normalmente só contam dias com registro. Ativado, cada dia útil sem registro é descontado integralmente.", "Zwykle liczą się tylko dni z wpisem. Po włączeniu każdy dzień roboczy bez wpisu jest odejmowany w całości.", "Normalde yalnızca kayıtlı günler sayılır. Açıkken kayıtsız her iş günü tam hedefle düşülür.", "Обычно учитываются только дни с записями. Если включено, каждый рабочий день без записи вычитается полностью.", "默认只统计有记录的日子。开启后，每个无记录的工作日按全额目标扣除。"],
+"fmt_hint":["Bitte so eingeben: 5:24 oder -2:30", "Please enter like 5:24 or -2:30", "Saisissez p. ex. 5:24 ou -2:30", "Inserisci ad es. 5:24 o -2:30", "Introduce p. ej. 5:24 o -2:30", "Voer in als 5:24 of -2:30", "Indtast som 5:24 eller -2:30", "Digite como 5:24 ou -2:30", "Wpisz np. 5:24 lub -2:30", "Örn. 5:24 veya -2:30 gir", "Введи, например, 5:24 или -2:30", "请输入如 5:24 或 -2:30"],
+"like_iphone":["wie das iPhone", "like the iPhone", "comme l’iPhone", "come l’iPhone", "como el iPhone", "zoals de iPhone", "som iPhonen", "como o iPhone", "jak iPhone", "iPhone gibi", "как на iPhone", "跟随 iPhone"],
+"wipe_q":["Alle {n} Einträge von „{p}“ werden gelöscht. Das kann nicht rückgängig gemacht werden.", "All {n} entries of “{p}” will be deleted. This can’t be undone.", "Les {n} entrées de « {p} » seront supprimées. Action irréversible.", "Tutte le {n} registrazioni di «{p}» verranno eliminate. Operazione irreversibile.", "Se eliminarán los {n} registros de «{p}». No se puede deshacer.", "Alle {n} registraties van ‘{p}’ worden verwijderd. Dit kan niet ongedaan worden gemaakt.", "Alle {n} registreringer for “{p}” slettes. Det kan ikke fortrydes.", "Todos os {n} registros de “{p}” serão apagados. Não é possível desfazer.", "Wszystkie wpisy ({n}) profilu „{p}” zostaną usunięte. Tego nie można cofnąć.", "“{p}” profilinin {n} kaydı silinecek. Geri alınamaz.", "Все записи ({n}) профиля «{p}» будут удалены. Это нельзя отменить.", "将删除“{p}”的全部 {n} 条记录，且无法撤销。"],
+"this_profile":["diesem Profil", "this profile", "ce profil", "questo profilo", "este perfil", "dit profiel", "denne profil", "este perfil", "ten profil", "bu profil", "этот профиль", "此资料"],
+"all_deleted":["Alle Einträge gelöscht", "All entries deleted", "Toutes les entrées supprimées", "Tutte le registrazioni eliminate", "Todos los registros eliminados", "Alle registraties verwijderd", "Alle registreringer slettet", "Todos os registros apagados", "Usunięto wszystkie wpisy", "Tüm kayıtlar silindi", "Все записи удалены", "已删除所有记录"],
+"in_at":["Eingestempelt um {t}", "Clocked in at {t}", "Arrivée pointée à {t}", "Entrata alle {t}", "Entrada a las {t}", "Ingeklokt om {t}", "Stemplet ind kl. {t}", "Entrada às {t}", "Wejście o {t}", "Giriş {t}", "Смена начата в {t}", "{t} 已上班打卡"],
+"under_min":["Unter 1 Minute – nicht gespeichert", "Under 1 minute – not saved", "Moins d’1 minute – non enregistré", "Meno di 1 minuto – non salvato", "Menos de 1 minuto – no guardado", "Minder dan 1 minuut – niet opgeslagen", "Under 1 minut – ikke gemt", "Menos de 1 minuto – não salvo", "Poniżej 1 minuty – nie zapisano", "1 dakikadan az – kaydedilmedi", "Меньше минуты – не сохранено", "不足 1 分钟 – 未保存"],
+"long_shift":["Das war eine sehr lange Schicht. Bitte prüfe Datum und Zeiten.", "That was a very long shift. Please check the date and times.", "Service très long. Vérifiez la date et les heures.", "Turno molto lungo. Controlla data e orari.", "Turno muy largo. Revisa la fecha y las horas.", "Dat was een erg lange dienst. Controleer datum en tijden.", "Det var en meget lang vagt. Tjek dato og tider.", "Turno muito longo. Confira data e horários.", "Bardzo długa zmiana. Sprawdź datę i godziny.", "Çok uzun bir vardiya. Tarih ve saatleri kontrol et.", "Очень длинная смена. Проверь дату и время.", "这次班次很长，请检查日期和时间。"],
+"out_toast":["Ausgestempelt · {d} Std.", "Clocked out · {d} h", "Départ pointé · {d} h", "Uscita · {d} h", "Salida · {d} h", "Uitgeklokt · {d} u", "Stemplet ud · {d} t", "Saída · {d} h", "Wyjście · {d} godz.", "Çıkış · {d} sa", "Смена завершена · {d} ч", "已下班 · {d} 小时"],
+"edit":["Bearbeiten", "Edit", "Modifier", "Modifica", "Editar", "Bewerken", "Rediger", "Editar", "Edytuj", "Düzenle", "Изменить", "编辑"],
+"start_time":["Startzeit", "Start Time", "Heure de début", "Ora di inizio", "Hora de inicio", "Begintijd", "Starttid", "Hora de início", "Godzina rozpoczęcia", "Başlangıç saati", "Время начала", "开始时间"],
+"clocked_in":["Eingestempelt", "Clocked in", "Pointé", "Entrata", "Entrada", "Ingeklokt", "Stemplet ind", "Entrada", "Wejście", "Giriş", "Начало", "上班打卡"],
+"forgot":["Vergessen einzustempeln? Stell hier die richtige Uhrzeit ein.", "Forgot to clock in? Set the correct time here.", "Oublié de pointer ? Réglez l’heure exacte ici.", "Hai dimenticato di timbrare? Imposta qui l’ora giusta.", "¿Olvidaste fichar? Ajusta aquí la hora correcta.", "Vergeten in te klokken? Stel hier de juiste tijd in.", "Glemt at stemple ind? Indstil det rigtige tidspunkt her.", "Esqueceu de registrar? Ajuste o horário correto aqui.", "Zapomniałeś odbić wejście? Ustaw tu właściwą godzinę.", "Giriş yapmayı mı unuttun? Doğru saati buradan ayarla.", "Забыл отметиться? Укажи правильное время здесь.", "忘记打卡？在此设置正确时间。"],
+"discard":["Stempelung verwerfen", "Discard Clock-In", "Annuler le pointage", "Annulla timbratura", "Descartar fichaje", "Inklokken verwerpen", "Kassér stempling", "Descartar registro", "Odrzuć odbicie", "Girişi iptal et", "Отменить смену", "放弃打卡"],
+"discard_q":["Die laufende Stempelung wird gelöscht, ohne einen Eintrag zu speichern.", "The running clock-in will be deleted without saving an entry.", "Le pointage en cours sera supprimé sans enregistrer d’entrée.", "La timbratura in corso verrà eliminata senza salvare.", "El fichaje en curso se eliminará sin guardar ningún registro.", "Het lopende inklokken wordt verwijderd zonder registratie op te slaan.", "Den igangværende stempling slettes uden at gemme.", "O registro em andamento será apagado sem salvar.", "Bieżące odbicie zostanie usunięte bez zapisu.", "Devam eden giriş, kayıt olmadan silinecek.", "Текущая смена будет удалена без сохранения.", "将删除当前打卡且不保存记录。"],
+"err_dt":["Bitte Datum und Uhrzeit angeben.", "Please enter date and time.", "Indiquez la date et l’heure.", "Inserisci data e ora.", "Indica la fecha y la hora.", "Vul datum en tijd in.", "Angiv dato og tid.", "Informe data e hora.", "Podaj datę i godzinę.", "Tarih ve saat gir.", "Укажи дату и время.", "请填写日期和时间。"],
+"err_future":["Die Startzeit liegt in der Zukunft.", "The start time is in the future.", "L’heure de début est dans le futur.", "L’ora di inizio è nel futuro.", "La hora de inicio está en el futuro.", "De begintijd ligt in de toekomst.", "Starttiden ligger i fremtiden.", "A hora de início está no futuro.", "Godzina rozpoczęcia jest w przyszłości.", "Başlangıç saati gelecekte.", "Время начала в будущем.", "开始时间在未来。"],
+"err_old":["Mehr als 2 Tage her – bitte als Eintrag nachtragen.", "More than 2 days ago – please add it as an entry.", "Il y a plus de 2 jours – ajoutez une entrée.", "Più di 2 giorni fa – aggiungilo come registrazione.", "Hace más de 2 días – añádelo como registro.", "Meer dan 2 dagen geleden – voeg een registratie toe.", "Over 2 dage siden – tilføj det som registrering.", "Há mais de 2 dias – adicione como registro.", "Ponad 2 dni temu – dodaj jako wpis.", "2 günden eski – kayıt olarak ekle.", "Больше 2 дней назад – добавь как запись.", "超过 2 天 – 请作为记录补录。"],
+"err_pause":["Die Startzeit liegt nach deiner ersten Pause.", "The start time is after your first break.", "L’heure de début est après votre première pause.", "L’ora di inizio è dopo la prima pausa.", "La hora de inicio es posterior a tu primera pausa.", "De begintijd ligt na je eerste pauze.", "Starttiden er efter din første pause.", "A hora de início é depois da primeira pausa.", "Godzina rozpoczęcia jest po pierwszej przerwie.", "Başlangıç saati ilk molandan sonra.", "Время начала после первого перерыва.", "开始时间晚于第一次休息。"],
+"start_changed":["Startzeit geändert", "Start time changed", "Heure de début modifiée", "Ora di inizio modificata", "Hora de inicio cambiada", "Begintijd gewijzigd", "Starttid ændret", "Hora de início alterada", "Zmieniono godzinę rozpoczęcia", "Başlangıç saati değişti", "Время начала изменено", "已修改开始时间"],
+"discarded":["Stempelung verworfen", "Clock-in discarded", "Pointage annulé", "Timbratura annullata", "Fichaje descartado", "Inklokken verworpen", "Stempling kasseret", "Registro descartado", "Odrzucono odbicie", "Giriş iptal edildi", "Смена отменена", "已放弃打卡"],
+"kind":["Art", "Type", "Type", "Tipo", "Tipo", "Soort", "Type", "Tipo", "Rodzaj", "Tür", "Тип", "类型"],
+"date":["Datum", "Date", "Date", "Data", "Fecha", "Datum", "Dato", "Data", "Data", "Tarih", "Дата", "日期"],
+"until":["Bis", "Until", "Jusqu’au", "Fino al", "Hasta", "Tot", "Til", "Até", "Do", "Bitiş", "По", "至"],
+"optional":["optional", "optional", "facultatif", "facoltativo", "opcional", "optioneel", "valgfri", "opcional", "opcjonalnie", "isteğe bağlı", "необязательно", "可选"],
+"with_times":["Mit Uhrzeiten", "With times", "Avec horaires", "Con orari", "Con horas", "Met tijden", "Med tider", "Com horários", "Z godzinami", "Saatlerle", "Со временем", "包含时间"],
+"auto_break":["Pause automatisch", "Automatic break", "Pause automatique", "Pausa automatica", "Pausa automática", "Automatische pauze", "Automatisk pause", "Pausa automática", "Przerwa automatyczna", "Otomatik mola", "Автоперерыв", "自动休息"],
+"half_day":["Nur halber Tag", "Half day only", "Demi-journée", "Solo mezza giornata", "Solo medio día", "Alleen halve dag", "Kun halv dag", "Apenas meio dia", "Tylko pół dnia", "Sadece yarım gün", "Только полдня", "仅半天"],
+"note":["Notiz", "Note", "Note", "Nota", "Nota", "Notitie", "Note", "Nota", "Notatka", "Not", "Заметка", "备注"],
+"another":["Weiteren Eintrag an diesem Tag", "Another entry on this day", "Autre entrée ce jour-là", "Altra registrazione in questo giorno", "Otro registro este día", "Nog een registratie op deze dag", "Endnu en registrering denne dag", "Outro registro neste dia", "Kolejny wpis tego dnia", "Bu güne başka kayıt", "Ещё запись за этот день", "当天再添加一条"],
+"del_entry":["Eintrag löschen", "Delete Entry", "Supprimer l’entrée", "Elimina registrazione", "Eliminar registro", "Registratie verwijderen", "Slet registrering", "Apagar registro", "Usuń wpis", "Kaydı sil", "Удалить запись", "删除记录"],
+"none_set":["laut Einstellungen keine", "none per settings", "aucune selon réglages", "nessuna da impostazioni", "ninguna según ajustes", "geen volgens instellingen", "ingen ifølge indstillinger", "nenhuma pelos ajustes", "brak wg ustawień", "ayarlara göre yok", "нет по настройкам", "按设置无"],
+"workday":["Arbeitstag", "workday", "jour ouvré", "giorno lavorativo", "día laborable", "werkdag", "arbejdsdag", "dia útil", "dzień roboczy", "iş günü", "рабочий день", "个工作日"],
+"workdays":["Arbeitstage", "workdays", "jours ouvrés", "giorni lavorativi", "días laborables", "werkdagen", "arbejdsdage", "dias úteis", "dni robocze", "iş günü", "рабочих дней", "个工作日"],
+"skip_we":["Wochenenden werden übersprungen", "weekends are skipped", "week-ends ignorés", "weekend esclusi", "se omiten los fines de semana", "weekenden worden overgeslagen", "weekender springes over", "fins de semana ignorados", "weekendy są pomijane", "hafta sonları atlanır", "выходные пропускаются", "跳过周末"],
+"skip_hol":["Wochenenden und Feiertage werden übersprungen", "weekends and holidays are skipped", "week-ends et jours fériés ignorés", "weekend e festivi esclusi", "se omiten fines de semana y festivos", "weekenden en feestdagen worden overgeslagen", "weekender og helligdage springes over", "fins de semana e feriados ignorados", "weekendy i święta są pomijane", "hafta sonları ve tatiller atlanır", "выходные и праздники пропускаются", "跳过周末和节假日"],
+"enter_se":["Beginn und Ende eintragen", "Enter start and end", "Indiquez début et fin", "Inserisci inizio e fine", "Indica inicio y fin", "Vul begin en einde in", "Angiv start og slut", "Informe início e fim", "Podaj początek i koniec", "Başlangıç ve bitişi gir", "Укажи начало и конец", "填写开始和结束"],
+"end_after":["Ende muss nach dem Beginn liegen", "End must be after start", "La fin doit être après le début", "La fine deve essere dopo l’inizio", "El fin debe ser posterior al inicio", "Einde moet na begin liggen", "Slut skal være efter start", "O fim deve ser após o início", "Koniec musi być po początku", "Bitiş başlangıçtan sonra olmalı", "Конец должен быть после начала", "结束须晚于开始"],
+"present":["{d} anwesend", "{d} present", "{d} de présence", "{d} di presenza", "{d} presente", "{d} aanwezig", "{d} til stede", "{d} presente", "{d} obecności", "{d} mevcut", "{d} на работе", "在岗 {d}"],
+"midnight":["(über Mitternacht)", "(past midnight)", "(après minuit)", "(oltre mezzanotte)", "(pasada la medianoche)", "(over middernacht)", "(over midnat)", "(após meia-noite)", "(po północy)", "(gece yarısını geçti)", "(после полуночи)", "（跨午夜）"],
+"break_m":["{m} Min. Pause", "{m} min break", "{m} min de pause", "{m} min di pausa", "{m} min de pausa", "{m} min pauze", "{m} min pause", "{m} min de pausa", "{m} min przerwy", "{m} dk mola", "{m} мин перерыва", "休息 {m} 分钟"],
+"day":["Tag", "Day", "Jour", "Giorno", "Día", "Dag", "Dag", "Dia", "Dzień", "Gün", "День", "当天"],
+"from_ot":["vom Überstundenkonto", "from overtime balance", "du solde d’heures sup.", "dal saldo straordinari", "del saldo de horas extra", "van overurensaldo", "fra overarbejdssaldo", "do saldo de horas extras", "z salda nadgodzin", "fazla mesai bakiyesinden", "из баланса переработки", "从加班余额扣除"],
+"no_soll":["An diesem Tag ist kein Soll", "No target on this day", "Pas d’objectif ce jour-là", "Nessun obiettivo in questo giorno", "No hay objetivo este día", "Geen doel op deze dag", "Ingen normtid denne dag", "Sem meta neste dia", "Brak celu w tym dniu", "Bu gün hedef yok", "В этот день нормы нет", "当天无目标"],
+"credited":["wird angerechnet", "is credited", "est crédité", "viene accreditato", "se computa", "wordt meegeteld", "medregnes", "é creditado", "jest zaliczane", "hesaba katılır", "засчитывается", "计入"],
+"half_vday":["½ Urlaubstag", "½ vacation day", "½ jour de congé", "½ giorno di ferie", "½ día de vacaciones", "½ vakantiedag", "½ feriedag", "½ dia de férias", "½ dnia urlopu", "½ izin günü", "½ дня отпуска", "半天假期"],
+"one_vday":["1 Urlaubstag", "1 vacation day", "1 jour de congé", "1 giorno di ferie", "1 día de vacaciones", "1 vakantiedag", "1 feriedag", "1 dia de férias", "1 dzień urlopu", "1 izin günü", "1 день отпуска", "1 天假期"],
+"err_date":["Bitte ein Datum wählen.", "Please choose a date.", "Choisissez une date.", "Scegli una data.", "Elige una fecha.", "Kies een datum.", "Vælg en dato.", "Escolha uma data.", "Wybierz datę.", "Bir tarih seç.", "Выбери дату.", "请选择日期。"],
+"err_se":["Bitte Beginn und Ende angeben.", "Please enter start and end.", "Indiquez le début et la fin.", "Inserisci inizio e fine.", "Indica el inicio y el fin.", "Vul begin en einde in.", "Angiv start og slut.", "Informe início e fim.", "Podaj początek i koniec.", "Başlangıç ve bitişi gir.", "Укажи начало и конец.", "请填写开始和结束。"],
+"err_range":["Im Zeitraum liegt kein freier Arbeitstag.", "No free workday in this period.", "Aucun jour ouvré libre sur cette période.", "Nessun giorno lavorativo libero nel periodo.", "No hay días laborables libres en el periodo.", "Geen vrije werkdag in deze periode.", "Ingen ledig arbejdsdag i perioden.", "Nenhum dia útil livre no período.", "Brak wolnego dnia roboczego w okresie.", "Bu aralıkta uygun iş günü yok.", "В периоде нет свободных рабочих дней.", "该期间没有可用工作日。"],
+"saved":["Gespeichert", "Saved", "Enregistré", "Salvato", "Guardado", "Opgeslagen", "Gemt", "Salvo", "Zapisano", "Kaydedildi", "Сохранено", "已保存"],
+"range_added":["{t}: {d} eingetragen", "{t}: {d} added", "{t} : {d}", "{t}: {d}", "{t}: {d}", "{t}: {d} toegevoegd", "{t}: {d} tilføjet", "{t}: {d}", "{t}: {d}", "{t}: {d} eklendi", "{t}: {d}", "{t}：已添加 {d}"],
+"entry_saved":["Eintrag gespeichert", "Entry saved", "Entrée enregistrée", "Registrazione salvata", "Registro guardado", "Registratie opgeslagen", "Registrering gemt", "Registro salvo", "Zapisano wpis", "Kayıt kaydedildi", "Запись сохранена", "记录已保存"],
+"entry_deleted":["Eintrag gelöscht", "Entry deleted", "Entrée supprimée", "Registrazione eliminata", "Registro eliminado", "Registratie verwijderd", "Registrering slettet", "Registro apagado", "Usunięto wpis", "Kayıt silindi", "Запись удалена", "记录已删除"],
+"undo":["Widerrufen", "Undo", "Annuler", "Annulla", "Deshacer", "Ongedaan maken", "Fortryd", "Desfazer", "Cofnij", "Geri al", "Отменить", "撤销"],
+"export":["Exportieren", "Export", "Exporter", "Esporta", "Exportar", "Exporteren", "Eksportér", "Exportar", "Eksportuj", "Dışa aktar", "Экспорт", "导出"],
+"csv_month":["CSV für diesen Monat", "CSV for this month", "CSV de ce mois", "CSV di questo mese", "CSV de este mes", "CSV voor deze maand", "CSV for denne måned", "CSV deste mês", "CSV za ten miesiąc", "Bu ay için CSV", "CSV за этот месяц", "本月 CSV"],
+"csv_all":["CSV mit allen Einträgen", "CSV with all entries", "CSV de toutes les entrées", "CSV con tutte le registrazioni", "CSV con todos los registros", "CSV met alle registraties", "CSV med alle registreringer", "CSV com todos os registros", "CSV ze wszystkimi wpisami", "Tüm kayıtlarla CSV", "CSV со всеми записями", "全部记录 CSV"],
+"export_text":["PDF: Im Druckfenster oben auf Teilen tippen bzw. „Als PDF sichern“. CSV öffnet sich in Excel oder Numbers.", "PDF: in the print dialog tap Share or “Save as PDF”. CSV opens in Excel or Numbers.", "PDF : dans la fenêtre d’impression, touchez Partager ou « Enregistrer en PDF ». Le CSV s’ouvre dans Excel ou Numbers.", "PDF: nella finestra di stampa tocca Condividi o «Salva come PDF». Il CSV si apre in Excel o Numbers.", "PDF: en el diálogo de impresión toca Compartir o «Guardar como PDF». El CSV se abre en Excel o Numbers.", "Pdf: tik in het printvenster op Deel of ‘Bewaar als pdf’. CSV opent in Excel of Numbers.", "PDF: tryk på Del eller “Gem som PDF” i udskriftsvinduet. CSV åbner i Excel eller Numbers.", "PDF: na janela de impressão toque em Compartilhar ou “Salvar como PDF”. O CSV abre no Excel ou Numbers.", "PDF: w oknie drukowania stuknij Udostępnij lub „Zapisz jako PDF”. CSV otworzysz w Excelu lub Numbers.", "PDF: yazdırma penceresinde Paylaş’a veya “PDF olarak kaydet”e dokun. CSV, Excel veya Numbers’ta açılır.", "PDF: в окне печати нажми «Поделиться» или «Сохранить как PDF». CSV открывается в Excel или Numbers.", "PDF：在打印窗口点“共享”或“存储为 PDF”。CSV 可在 Excel 或 Numbers 中打开。"],
+"weekday":["Wochentag", "Weekday", "Jour", "Giorno", "Día", "Weekdag", "Ugedag", "Dia da semana", "Dzień tygodnia", "Gün", "День недели", "星期"],
+"pause_min_h":["Pause (min)", "Break (min)", "Pause (min)", "Pausa (min)", "Pausa (min)", "Pauze (min)", "Pause (min)", "Pausa (min)", "Przerwa (min)", "Mola (dk)", "Перерыв (мин)", "休息（分钟）"],
+"net":["Netto", "Net", "Net", "Netto", "Neto", "Netto", "Netto", "Líquido", "Netto", "Net", "Чистое", "净时"],
+"net_h":["Netto (Std.)", "Net (h)", "Net (h)", "Netto (h)", "Neto (h)", "Netto (u)", "Netto (t)", "Líquido (h)", "Netto (godz.)", "Net (sa)", "Чистое (ч)", "净时（小时）"],
+"target_day":["Soll Tag", "Daily target", "Objectif jour", "Obiettivo giorno", "Objetivo día", "Doel dag", "Normtid dag", "Meta dia", "Cel dzienny", "Günlük hedef", "Норма дня", "当日目标"],
+"timesheet":["Stundenzettel", "Timesheet", "Feuille de temps", "Foglio ore", "Hoja de horas", "Urenstaat", "Timeseddel", "Folha de horas", "Karta czasu pracy", "Puantaj", "Табель", "工时表"],
+"created":["erstellt am {d}", "created {d}", "créé le {d}", "creato il {d}", "creado el {d}", "gemaakt op {d}", "oprettet {d}", "criado em {d}", "utworzono {d}", "oluşturma: {d}", "создано {d}", "创建于 {d}"],
+"missing":["fehlt", "missing", "manquant", "mancante", "falta", "ontbreekt", "mangler", "falta", "brak", "eksik", "нет", "缺失"],
+"actual_total":["Ist gesamt", "Actual total", "Total réel", "Totale effettivo", "Total real", "Totaal werkelijk", "Faktisk i alt", "Total real", "Razem faktycznie", "Toplam gerçek", "Факт всего", "实际合计"],
+"target_total":["Soll gesamt", "Target total", "Total objectif", "Totale obiettivo", "Total objetivo", "Totaal doel", "Normtid i alt", "Total meta", "Razem cel", "Toplam hedef", "Норма всего", "目标合计"],
+"diff_month":["Differenz Monat", "Month difference", "Écart du mois", "Differenza mese", "Diferencia del mes", "Verschil maand", "Forskel måned", "Diferença do mês", "Różnica miesiąca", "Aylık fark", "Разница за месяц", "本月差额"],
+"ot_balance":["Überstunden-Saldo", "Overtime balance", "Solde heures sup.", "Saldo straordinari", "Saldo horas extra", "Overurensaldo", "Overarbejdssaldo", "Saldo de horas extras", "Saldo nadgodzin", "Fazla mesai bakiyesi", "Баланс переработки", "加班余额"],
+"sig_emp":["Datum, Unterschrift Mitarbeiter/in", "Date, employee signature", "Date, signature du salarié", "Data, firma dipendente", "Fecha, firma del empleado", "Datum, handtekening werknemer", "Dato, medarbejderens underskrift", "Data, assinatura do funcionário", "Data, podpis pracownika", "Tarih, çalışan imzası", "Дата, подпись сотрудника", "日期，员工签名"],
+"sig_mgr":["Datum, Unterschrift Vorgesetzte/r", "Date, manager signature", "Date, signature du responsable", "Data, firma responsabile", "Fecha, firma del responsable", "Datum, handtekening leidinggevende", "Dato, lederens underskrift", "Data, assinatura do gestor", "Data, podpis przełożonego", "Tarih, yönetici imzası", "Дата, подпись руководителя", "日期，主管签名"],
+"made_with":["Erstellt mit Work Time", "Created with Work Time", "Créé avec Work Time", "Creato con Work Time", "Creado con Work Time", "Gemaakt met Work Time", "Oprettet med Work Time", "Criado com Work Time", "Utworzono w Work Time", "Work Time ile oluşturuldu", "Создано в Work Time", "由 Work Time 生成"],
+"import_q":["Backup mit {p} Profil(en) und {n} Einträgen laden? Die aktuellen Daten auf diesem Gerät werden ersetzt.", "Load backup with {p} profile(s) and {n} entries? Current data on this device will be replaced.", "Restaurer la sauvegarde ({p} profil(s), {n} entrées) ? Les données actuelles seront remplacées.", "Caricare il backup con {p} profilo/i e {n} registrazioni? I dati attuali verranno sostituiti.", "¿Cargar la copia con {p} perfil(es) y {n} registros? Se reemplazarán los datos actuales.", "Back-up met {p} profiel(en) en {n} registraties laden? Huidige gegevens worden vervangen.", "Indlæs backup med {p} profil(er) og {n} registreringer? Nuværende data erstattes.", "Carregar backup com {p} perfil(is) e {n} registros? Os dados atuais serão substituídos.", "Wczytać kopię (profile: {p}, wpisy: {n})? Obecne dane zostaną zastąpione.", "{p} profil ve {n} kayıt içeren yedek yüklensin mi? Mevcut veriler değiştirilecek.", "Загрузить копию (профилей: {p}, записей: {n})? Текущие данные будут заменены.", "载入包含 {p} 个资料和 {n} 条记录的备份？当前数据将被替换。"],
+"backup_loaded":["Backup geladen", "Backup loaded", "Sauvegarde restaurée", "Backup caricato", "Copia cargada", "Back-up geladen", "Backup indlæst", "Backup carregado", "Wczytano kopię", "Yedek yüklendi", "Копия загружена", "备份已载入"],
+"file_err":["Datei konnte nicht gelesen werden", "File could not be read", "Impossible de lire le fichier", "Impossibile leggere il file", "No se pudo leer el archivo", "Bestand kon niet worden gelezen", "Filen kunne ikke læses", "Não foi possível ler o arquivo", "Nie można odczytać pliku", "Dosya okunamadı", "Не удалось прочитать файл", "无法读取文件"],
+"no_name":["Ohne Namen", "Unnamed", "Sans nom", "Senza nome", "Sin nombre", "Zonder naam", "Uden navn", "Sem nome", "Bez nazwy", "İsimsiz", "Без имени", "未命名"],
+"clocked_lc":["eingestempelt", "clocked in", "pointé", "in servizio", "fichado", "ingeklokt", "stemplet ind", "em serviço", "na zmianie", "giriş yapıldı", "на смене", "已打卡"],
+"new_profile":["Neues Profil", "New Profile", "Nouveau profil", "Nuovo profilo", "Nuevo perfil", "Nieuw profiel", "Ny profil", "Novo perfil", "Nowy profil", "Yeni profil", "Новый профиль", "新资料"],
+"profile_ph":["Name, z. B. Nebenjob", "Name, e.g. side job", "Nom, p. ex. job d’appoint", "Nome, ad es. secondo lavoro", "Nombre, p. ej. segundo empleo", "Naam, bv. bijbaan", "Navn, f.eks. bijob", "Nome, p. ex. segundo emprego", "Nazwa, np. dodatkowa praca", "Ad, ör. ek iş", "Название, напр. подработка", "名称，例如副业"],
+"add":["Hinzufügen", "Add", "Ajouter", "Aggiungi", "Añadir", "Toevoegen", "Tilføj", "Adicionar", "Dodaj", "Ekle", "Добавить", "添加"],
+"profiles_text":["Jedes Profil hat eigene Einträge, Sollzeiten und Urlaub.", "Each profile has its own entries, target hours and vacation.", "Chaque profil a ses propres entrées, horaires et congés.", "Ogni profilo ha registrazioni, orari e ferie propri.", "Cada perfil tiene sus propios registros, jornada y vacaciones.", "Elk profiel heeft eigen registraties, werktijden en vakantie.", "Hver profil har egne registreringer, normtid og ferie.", "Cada perfil tem seus próprios registros, jornada e férias.", "Każdy profil ma własne wpisy, wymiar czasu i urlop.", "Her profilin kendi kayıtları, hedef saatleri ve izinleri vardır.", "У каждого профиля свои записи, норма и отпуск.", "每个资料都有独立的记录、目标工时和假期。"],
+"name":["Name", "Name", "Nom", "Nome", "Nombre", "Naam", "Navn", "Nome", "Imię", "Ad", "Имя", "名字"],
+"del_profile_q":["Profil „{p}“ mit {n} Einträgen wird endgültig gelöscht.", "Profile “{p}” with {n} entries will be permanently deleted.", "Le profil « {p} » et ses {n} entrées seront supprimés définitivement.", "Il profilo «{p}» con {n} registrazioni verrà eliminato definitivamente.", "El perfil «{p}» con {n} registros se eliminará definitivamente.", "Profiel ‘{p}’ met {n} registraties wordt definitief verwijderd.", "Profilen “{p}” med {n} registreringer slettes permanent.", "O perfil “{p}” com {n} registros será apagado definitivamente.", "Profil „{p}” z wpisami ({n}) zostanie trwale usunięty.", "{n} kayıtlı “{p}” profili kalıcı olarak silinecek.", "Профиль «{p}» с записями ({n}) будет удалён навсегда.", "将永久删除资料“{p}”及其 {n} 条记录。"],
+"del_profile":["Profil löschen", "Delete Profile", "Supprimer le profil", "Elimina profilo", "Eliminar perfil", "Profiel verwijderen", "Slet profil", "Apagar perfil", "Usuń profil", "Profili sil", "Удалить профиль", "删除资料"],
+"profile_added":["Profil „{p}“ angelegt", "Profile “{p}” created", "Profil « {p} » créé", "Profilo «{p}» creato", "Perfil «{p}» creado", "Profiel ‘{p}’ aangemaakt", "Profil “{p}” oprettet", "Perfil “{p}” criado", "Utworzono profil „{p}”", "“{p}” profili oluşturuldu", "Профиль «{p}» создан", "已创建资料“{p}”"],
+"welcome":["Willkommen bei Work Time", "Welcome to Work Time", "Bienvenue dans Work Time", "Benvenuto in Work Time", "Bienvenido a Work Time", "Welkom bij Work Time", "Velkommen til Work Time", "Bem-vindo ao Work Time", "Witaj w Work Time", "Work Time’a hoş geldin", "Добро пожаловать в Work Time", "欢迎使用 Work Time"],
+"welcome_text":["Stemple deine Arbeitszeit mit einem Tipp und behalte Überstunden und Urlaub im Blick.", "Clock your working hours with one tap and keep track of overtime and vacation.", "Pointez d’un toucher et suivez vos heures sup. et vos congés.", "Timbra con un tocco e tieni d’occhio straordinari e ferie.", "Ficha con un toque y controla horas extra y vacaciones.", "Klok met één tik en houd overuren en vakantie bij.", "Stempl med ét tryk og hold styr på overarbejde og ferie.", "Registre o ponto com um toque e acompanhe horas extras e férias.", "Odbijaj czas pracy jednym dotknięciem i kontroluj nadgodziny oraz urlop.", "Tek dokunuşla giriş yap, fazla mesai ve izinlerini takip et.", "Отмечай рабочее время одним касанием и следи за переработкой и отпуском.", "一键打卡，轻松掌握加班和假期。"],
+"hours_day":["Arbeitszeit pro Tag", "Hours per day", "Heures par jour", "Ore al giorno", "Horas por día", "Uren per dag", "Timer pr. dag", "Horas por dia", "Godzin dziennie", "Günlük saat", "Часов в день", "每天工时"],
+"state":["Bundesland", "German state", "Land allemand", "Land tedesco", "Estado alemán", "Duitse deelstaat", "Tysk delstat", "Estado alemão", "Kraj związkowy", "Alman eyaleti", "Земля Германии", "德国联邦州"],
+"ot_sofar":["Überstunden bisher", "Overtime so far", "Heures sup. actuelles", "Straordinari attuali", "Horas extra actuales", "Overuren tot nu", "Overarbejde indtil nu", "Horas extras até agora", "Dotychczasowe nadgodziny", "Mevcut fazla mesai", "Текущая переработка", "现有加班"],
+"workdays_l":["Arbeitstage", "Workdays", "Jours travaillés", "Giorni lavorativi", "Días laborables", "Werkdagen", "Arbejdsdage", "Dias de trabalho", "Dni robocze", "İş günleri", "Рабочие дни", "工作日"],
+"continue":["Weiter", "Continue", "Continuer", "Continua", "Continuar", "Doorgaan", "Fortsæt", "Continuar", "Dalej", "Devam", "Продолжить", "继续"],
+"ob_footer":["Alles bleibt auf deinem Gerät. Du kannst es später jederzeit ändern.", "Everything stays on your device. You can change it any time.", "Tout reste sur votre appareil. Modifiable à tout moment.", "Tutto resta sul tuo dispositivo. Puoi modificarlo in qualsiasi momento.", "Todo se queda en tu dispositivo. Puedes cambiarlo cuando quieras.", "Alles blijft op je apparaat. Je kunt het altijd wijzigen.", "Alt bliver på din enhed. Du kan ændre det når som helst.", "Tudo fica no seu aparelho. Você pode mudar a qualquer momento.", "Wszystko zostaje na urządzeniu. Możesz to zmienić w każdej chwili.", "Her şey cihazında kalır. İstediğin zaman değiştirebilirsin.", "Всё остаётся на устройстве. Можно изменить в любой момент.", "所有数据都保存在设备上，可随时修改。"],
+"ob_err":["Überstunden bitte so eingeben: 5:24 oder -2:00", "Enter overtime like 5:24 or -2:00", "Saisissez p. ex. 5:24 ou -2:00", "Inserisci ad es. 5:24 o -2:00", "Introduce p. ej. 5:24 o -2:00", "Voer in als 5:24 of -2:00", "Indtast som 5:24 eller -2:00", "Digite como 5:24 ou -2:00", "Wpisz np. 5:24 lub -2:00", "Örn. 5:24 veya -2:00 gir", "Введи, например, 5:24 или -2:00", "请输入如 5:24 或 -2:00"],
+"all_set":["Alles bereit", "All set", "Tout est prêt", "Tutto pronto", "Todo listo", "Alles klaar", "Alt klar", "Tudo pronto", "Gotowe", "Her şey hazır", "Всё готово", "一切就绪"],
+"choose_lang":["Sprache wählen", "Choose Language", "Choisir la langue", "Scegli la lingua", "Elige el idioma", "Kies taal", "Vælg sprog", "Escolha o idioma", "Wybierz język", "Dil seç", "Выбери язык", "选择语言"],
+"device_lang":["Sprache des iPhones", "iPhone language", "Langue de l’iPhone", "Lingua dell’iPhone", "Idioma del iPhone", "Taal van iPhone", "iPhonens sprog", "Idioma do iPhone", "Język iPhone’a", "iPhone dili", "Язык iPhone", "iPhone 语言"],
+"close":["Schließen", "Close", "Fermer", "Chiudi", "Cerrar", "Sluiten", "Luk", "Fechar", "Zamknij", "Kapat", "Закрыть", "关闭"],
+"save":["Sichern", "Save", "Enregistrer", "Salva", "Guardar", "Bewaar", "Gem", "Salvar", "Zapisz", "Kaydet", "Сохранить", "保存"],
+"back":["Zurück", "Back", "Retour", "Indietro", "Atrás", "Terug", "Tilbage", "Voltar", "Wstecz", "Geri", "Назад", "返回"],
+"save_failed":["Speichern fehlgeschlagen", "Saving failed", "Échec de l’enregistrement", "Salvataggio non riuscito", "Error al guardar", "Opslaan mislukt", "Kunne ikke gemme", "Falha ao salvar", "Nie udało się zapisać", "Kaydedilemedi", "Не удалось сохранить", "保存失败"]
+};
+const HOLX = {
+"Neujahr":["New Year’s Day", "Jour de l’An", "Capodanno", "Año Nuevo", "Nieuwjaarsdag", "Nytårsdag", "Ano Novo", "Nowy Rok", "Yılbaşı", "Новый год", "元旦"],
+"Heilige Drei Könige":["Epiphany", "Épiphanie", "Epifania", "Reyes Magos", "Driekoningen", "Helligtrekonger", "Dia de Reis", "Trzech Króli", "Epifani", "Богоявление", "主显节"],
+"Frauentag":["Women’s Day", "Journée de la femme", "Festa della donna", "Día de la Mujer", "Vrouwendag", "Kvindernes kampdag", "Dia da Mulher", "Dzień Kobiet", "Kadınlar Günü", "Женский день", "妇女节"],
+"Karfreitag":["Good Friday", "Vendredi saint", "Venerdì santo", "Viernes Santo", "Goede Vrijdag", "Langfredag", "Sexta-feira Santa", "Wielki Piątek", "Kutsal Cuma", "Страстная пятница", "耶稣受难日"],
+"Ostersonntag":["Easter Sunday", "Dimanche de Pâques", "Pasqua", "Domingo de Pascua", "Eerste Paasdag", "Påskedag", "Domingo de Páscoa", "Wielkanoc", "Paskalya Pazarı", "Пасха", "复活节"],
+"Ostermontag":["Easter Monday", "Lundi de Pâques", "Lunedì dell’Angelo", "Lunes de Pascua", "Tweede Paasdag", "2. påskedag", "Segunda de Páscoa", "Poniedziałek Wielkanocny", "Paskalya Pazartesi", "Пасхальный понедельник", "复活节星期一"],
+"Tag der Arbeit":["Labour Day", "Fête du Travail", "Festa dei lavoratori", "Día del Trabajo", "Dag van de Arbeid", "Arbejdernes kampdag", "Dia do Trabalho", "Święto Pracy", "Emek ve Dayanışma Günü", "День труда", "劳动节"],
+"Christi Himmelfahrt":["Ascension Day", "Ascension", "Ascensione", "Ascensión", "Hemelvaartsdag", "Kristi himmelfartsdag", "Ascensão", "Wniebowstąpienie", "Göğe Yükseliş", "Вознесение", "耶稣升天节"],
+"Pfingstsonntag":["Whit Sunday", "Pentecôte", "Pentecoste", "Domingo de Pentecostés", "Eerste Pinksterdag", "Pinsedag", "Pentecostes", "Zielone Świątki", "Pentekost Pazarı", "Троица", "圣灵降临节"],
+"Pfingstmontag":["Whit Monday", "Lundi de Pentecôte", "Lunedì di Pentecoste", "Lunes de Pentecostés", "Tweede Pinksterdag", "2. pinsedag", "Segunda de Pentecostes", "Poniedziałek Zielonoświątkowy", "Pentekost Pazartesi", "Духов день", "圣灵降临节星期一"],
+"Fronleichnam":["Corpus Christi", "Fête-Dieu", "Corpus Domini", "Corpus Christi", "Sacramentsdag", "Kristi legemsfest", "Corpus Christi", "Boże Ciało", "Kutsal Beden Bayramı", "Праздник Тела Христова", "基督圣体节"],
+"Mariä Himmelfahrt":["Assumption Day", "Assomption", "Ferragosto", "Asunción", "Maria-Tenhemelopneming", "Marias himmelfart", "Assunção", "Wniebowzięcie NMP", "Meryem’in Göğe Kabulü", "Успение Богородицы", "圣母升天节"],
+"Weltkindertag":["World Children’s Day", "Journée de l’enfance", "Giornata dei bambini", "Día del Niño", "Kinderdag", "Børnenes dag", "Dia das Crianças", "Dzień Dziecka", "Dünya Çocuk Günü", "День детей", "儿童节"],
+"Tag der Deutschen Einheit":["German Unity Day", "Fête de l’Unité allemande", "Giorno dell’unità tedesca", "Día de la Unidad Alemana", "Dag van de Duitse Eenheid", "Tysklands genforeningsdag", "Dia da Unidade Alemã", "Dzień Jedności Niemiec", "Alman Birlik Günü", "День германского единства", "德国统一日"],
+"Reformationstag":["Reformation Day", "Fête de la Réforme", "Festa della Riforma", "Día de la Reforma", "Hervormingsdag", "Reformationsdag", "Dia da Reforma", "Dzień Reformacji", "Reform Günü", "День Реформации", "宗教改革日"],
+"Allerheiligen":["All Saints’ Day", "Toussaint", "Ognissanti", "Todos los Santos", "Allerheiligen", "Allehelgensdag", "Todos os Santos", "Wszystkich Świętych", "Azizler Günü", "День всех святых", "诸圣节"],
+"Buß- und Bettag":["Day of Repentance", "Jour de pénitence", "Giorno di penitenza", "Día de Penitencia", "Boete- en Biddag", "Bods- og bededag", "Dia de Penitência", "Dzień Pokuty", "Tövbe ve Dua Günü", "День покаяния", "忏悔祈祷日"],
+"1. Weihnachtstag":["Christmas Day", "Noël", "Natale", "Navidad", "Eerste Kerstdag", "Juledag", "Natal", "Boże Narodzenie", "Noel", "Рождество", "圣诞节"],
+"2. Weihnachtstag":["Boxing Day", "Saint-Étienne", "Santo Stefano", "San Esteban", "Tweede Kerstdag", "2. juledag", "Santo Estêvão", "Drugi dzień Świąt", "Noel’in 2. günü", "Второй день Рождества", "节礼日"]
+};
+
+let LANG = 'de', LI = 0, LOCALE = 'de-DE', DEC = ',';
+let WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+let WD_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+let MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let MON_S = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+let DF = null, NF = null, DN = null, DNL = '';
+function tx(k, v) {
+  const r = TX[k];
+  let s = r ? (r[LI] ?? r[0]) : k;
+  if (v) s = s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+  return s;
+}
+const hx = n => (LI && HOLX[n]) ? HOLX[n][LI - 1] : n;
+const navLangs = () => (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(String);
+const primary = l => l.toLowerCase().split(/[-_]/)[0];
+function deviceLang() { for (const l of navLangs()) { const c = primary(l); if (LCODES.includes(c)) return c; } return 'en'; }
+function pickLocale(code) { for (const l of navLangs()) if (primary(l) === code && /[-_]/.test(l)) return l.replace('_', '-'); return LOCALE_DEF[code]; }
+const cap = s => s ? s.charAt(0).toLocaleUpperCase(LOCALE) + s.slice(1) : s;
+const nativeName = c => (LANGS.find(l => l[0] === c) || ['', c])[1];
+function langLocal(c) {
+  try {
+    if (!DN || DNL !== LOCALE) { DN = new Intl.DisplayNames([LOCALE], { type: 'language' }); DNL = LOCALE; }
+    return cap(DN.of(c) || '');
+  } catch (e) { return ''; }
+}
+function buildNames() {
+  const f = o => new Intl.DateTimeFormat(LOCALE, o);
+  const strip = s => s.replace(/\.$/, '');
+  const ws = f({ weekday: 'short' }), wl = f({ weekday: 'long' }), ml = f({ month: 'long' }), msf = f({ month: 'short' });
+  WD = []; WD_LONG = []; MONTHS = []; MON_S = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(2024, 0, 7 + i); WD.push(cap(strip(ws.format(d)))); WD_LONG.push(cap(wl.format(d))); }
+  for (let m = 0; m < 12; m++) { const d = new Date(2024, m, 15); MONTHS.push(cap(ml.format(d))); MON_S.push(cap(strip(msf.format(d)))); }
+  DF = {
+    date: f({ weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }),
+    short: f({ day: '2-digit', month: '2-digit' }),
+    full: f({ day: '2-digit', month: '2-digit', year: 'numeric' }),
+    head: f({ weekday: 'long', day: 'numeric', month: 'long' }),
+    my: f({ month: 'long', year: 'numeric' }),
+  };
+  NF = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
+  DEC = new Intl.NumberFormat(LOCALE).format(1.5).replace(/[0-9]/g, '').charAt(0) || '.';
+}
+function setupLang() {
+  LANG = !DB.lang || DB.lang === 'auto' ? deviceLang() : (LCODES.includes(DB.lang) ? DB.lang : 'en');
+  LI = LCODES.indexOf(LANG);
+  LOCALE = pickLocale(LANG);
+  try { new Intl.DateTimeFormat(LOCALE); } catch (e) { LOCALE = LOCALE_DEF[LANG]; }
+  document.documentElement.lang = LANG;
+  buildNames();
+  $$('[data-t]').forEach(el => { el.textContent = tx(el.dataset.t); });
+  $$('[data-ta]').forEach(el => el.setAttribute('aria-label', tx(el.dataset.ta)));
+}
+const daysTxt = n => n === 1 ? tx('day1') : tx('days', { n: nf(n) });
+
 const TYPES = {
-  work:     { label:'Arbeit',        color:'var(--blue)',   timed:'req' },
-  school:   { label:'Schule',        color:'var(--indigo)', timed:'opt' },
-  vacation: { label:'Urlaub',        color:'var(--green)',  range:true },
-  sick:     { label:'Krank',         color:'var(--orange)', range:true },
-  holiday:  { label:'Feiertag',      color:'var(--teal)' },
-  comp:     { label:'Zeitausgleich', color:'var(--gray)',   range:true },
+  work:     { get label() { return tx('t_work'); },     color:'var(--blue)',   timed:'req' },
+  school:   { get label() { return tx('t_school'); },   color:'var(--indigo)', timed:'opt' },
+  vacation: { get label() { return tx('t_vacation'); }, color:'var(--green)',  range:true },
+  sick:     { get label() { return tx('t_sick'); },     color:'var(--orange)', range:true },
+  holiday:  { get label() { return tx('t_holiday'); },  color:'var(--teal)' },
+  comp:     { get label() { return tx('t_comp'); },     color:'var(--gray)',   range:true },
 };
 
 const S = (d, w = 2.2, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const F = d => `<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
 const ICON = {
+  globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>', 2),
   play: F('<path d="M7.5 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.4 0-1.8L9.1 3.7c-.7-.4-1.6.1-1.6.9z"/>'),
   pause: F('<rect x="6" y="4.5" width="4.4" height="15" rx="1.3"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.3"/>'),
   plus: S('<path d="M12 5v14M5 12h14"/>', 2.4),
@@ -528,7 +867,7 @@ const chev = `<span class="chev">${ICON.chevR}</span>`;
 let logoN = 0;
 function logoSvg() {
   const n = 'lg' + (++logoN);
-  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="${n}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2C55"/><stop offset="1" stop-color="#0D0E1C"/></linearGradient><radialGradient id="${n}g" cx="512" cy="512" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF5A4E" stop-opacity=".3"/><stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/></radialGradient><linearGradient id="${n}a" x1="760" y1="180" x2="230" y2="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC547"/><stop offset=".45" stop-color="#FF6B3D"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#${n}b)"/><circle cx="512" cy="512" r="420" fill="url(#${n}g)"/><circle cx="512" cy="512" r="300" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="76"/><path d="M512 212A300 300 0 1 1 212 512" fill="none" stroke="url(#${n}a)" stroke-width="76" stroke-linecap="round"/><g stroke="#fff" stroke-width="62" stroke-linecap="round"><line x1="512" y1="512" x2="413" y2="413"/><line x1="512" y1="512" x2="650" y2="347"/></g><circle cx="512" cy="512" r="46" fill="#fff"/><circle cx="512" cy="512" r="18" fill="#FF6B3D"/></svg>`;
+  return `<svg viewBox="0 0 1254 1254" aria-hidden="true"><defs><linearGradient id="${n}" x1="882" y1="428" x2="382" y2="868" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A85FE"/><stop offset="1" stop-color="#7AC6FD"/></linearGradient></defs><rect width="1254" height="1254" rx="279" fill="#000"/><rect x="3.5" y="3.5" width="1247" height="1247" rx="276" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="7"/><circle cx="627" cy="627" r="268" fill="none" stroke="#2A2A2A" stroke-width="56"/><path d="M627 359A268 268 0 1 1 359 627" fill="none" stroke="url(#${n})" stroke-width="56" stroke-linecap="round"/><g stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"><line x1="627" y1="627" x2="529.4" y2="532.3"/><line x1="627" y1="627" x2="748.7" y2="479.8"/></g><circle cx="627" cy="627" r="44" fill="#FFFFFF"/><circle cx="627" cy="627" r="21.5" fill="#2884FC"/></svg>`;
 }
 
 /* ================= Datum & Zeit ================= */
@@ -545,11 +884,11 @@ function fmtDur(min, sign = false) {
   const s = `${Math.floor(a / 60)}:${pad(a % 60)}`;
   return neg && a > 0 ? '−' + s : (sign && a > 0 ? '+' + s : s);
 }
-const fmtDec = min => (min / 60).toFixed(2).replace('.', ',');
-const fmtDate = s => { const d = parseYmd(s); return `${WD[d.getDay()]}., ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
-const fmtShort = s => { const d = parseYmd(s); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`; };
-const fmtDE = s => { const d = parseYmd(s); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
-const fmtLong = s => { const d = parseYmd(s); return `${d.getDate()}. ${MONTHS[d.getMonth()]}`; };
+const fmtDec = min => (min / 60).toFixed(2).replace('.', DEC);
+const fmtDate = s => DF.date.format(parseYmd(s));
+const fmtShort = s => DF.short.format(parseYmd(s));
+const fmtDE = s => DF.full.format(parseYmd(s));
+const fmtMY = (y, m) => cap(DF.my.format(new Date(y, m - 1, 15)));
 const weekStart = s => { const d = parseYmd(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymd(d); };
 function isoWeek(s) {
   const d = parseYmd(s); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
@@ -558,7 +897,7 @@ function isoWeek(s) {
 }
 const lastOfMonth = ym => { const [y, m] = ym.split('-').map(Number); return `${ym}-${pad(new Date(y, m, 0).getDate())}`; };
 const minStr = (a, b) => a < b ? a : b;
-const nf = n => String(n).replace('.', ',');
+const nf = n => NF ? NF.format(n) : String(n);
 function parseDur(str) {
   let s = String(str ?? '').trim().replace('−', '-').replace(/\s/g, '');
   if (!s) return 0;
@@ -607,8 +946,8 @@ function holidayMap(year, st) {
   fix(12, 26, '2. Weihnachtstag');
   return (HOL[key] = m);
 }
-const holName = (date, st) => st && STATES[st] ? holidayMap(+date.slice(0, 4), st).get(date) || null : null;
-const stateOptions = sel => `<option value="">Keine</option>` + Object.entries(STATES).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
+const holName = (date, st) => { const n = st && STATES[st] ? holidayMap(+date.slice(0, 4), st).get(date) : null; return n ? hx(n) : null; };
+const stateOptions = sel => `<option value="">${tx('none')}</option>` + Object.entries(STATES).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
 
 /* ================= Daten ================= */
 function defaultSettings() {
@@ -628,12 +967,13 @@ function defaultSettings() {
 const newProfile = name => ({ id: uid(), name: name || '', settings: defaultSettings(), entries: [], clock: null });
 function fresh() {
   const p = newProfile('');
-  return { v: 1, active: p.id, profiles: [p], theme: 'dark', ui: { statPage: 3, months: 3, onboarded: false, installHint: false } };
+  return { v: 1, active: p.id, profiles: [p], theme: 'dark', lang: 'auto', ui: { statPage: 3, months: 3, onboarded: false, installHint: false } };
 }
 function migrate(d) {
   if (!d || !Array.isArray(d.profiles) || !d.profiles.length) return fresh();
   d.v = 1;
   d.theme = ['dark', 'light', 'auto'].includes(d.theme) ? d.theme : 'dark';
+  if (typeof d.lang !== 'string') d.lang = 'auto';
   d.ui = Object.assign({ statPage: 3, months: 3, onboarded: true, installHint: false }, d.ui || {});
   for (const p of d.profiles) {
     p.id = p.id || uid();
@@ -660,7 +1000,7 @@ let IDX = null;
 function save() {
   IDX = null;
   try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
-  catch (e) { toast('Speichern fehlgeschlagen'); }
+  catch (e) { toast(tx('save_failed')); }
 }
 const P = () => DB.profiles.find(p => p.id === DB.active) || DB.profiles[0];
 function idx() {
@@ -787,8 +1127,8 @@ const sheets = [];
 let largeOpen = 0;
 function openSheet({ title = '', body, onMount, onClose, noDismiss, large, save }) {
   const ov = mk('div', 'overlay'), sh = mk('div', 'sheet ' + (large ? 'large' : 'medium'));
-  const left = noDismiss ? '<span></span>' : `<button class="cbtn" data-close aria-label="Schließen">${ICON.x}</button>`;
-  const right = save ? `<button class="cbtn ok" id="${save}" aria-label="Sichern">${ICON.check}</button>` : '<span></span>';
+  const left = noDismiss ? '<span></span>' : `<button class="cbtn" data-close aria-label="${tx('close')}">${ICON.x}</button>`;
+  const right = save ? `<button class="cbtn ok" id="${save}" aria-label="${tx('save')}">${ICON.check}</button>` : '<span></span>';
   sh.innerHTML = `<div class="sh-head"><div class="grab"></div>${left}<h2>${esc(title)}</h2>${right}</div><div class="sh-body">${body}</div>`;
   document.body.append(ov, sh);
   const o = { ov, sh, onClose, noDismiss, large };
@@ -838,10 +1178,10 @@ function sheetDrag(o) {
   });
 }
 /* Aktionsblatt */
-function confirmBox(text, okLabel = 'Löschen') {
+function confirmBox(text, okLabel = tx('delete')) {
   return new Promise(res => {
     const ov = mk('div', 'overlay ov2'), as = mk('div', 'as');
-    as.innerHTML = `<div class="as-g">${text ? `<div class="as-m">${esc(text)}</div>` : ''}<button class="as-b red" data-ok>${esc(okLabel)}</button></div><div class="as-g as-c"><button class="as-b" data-no>Abbrechen</button></div>`;
+    as.innerHTML = `<div class="as-g">${text ? `<div class="as-m">${esc(text)}</div>` : ''}<button class="as-b red" data-ok>${esc(okLabel)}</button></div><div class="as-g as-c"><button class="as-b" data-no>${tx('cancel')}</button></div>`;
     document.body.append(ov, as);
     raf2(() => { ov.classList.add('show'); as.classList.add('show'); });
     let done = false;
@@ -897,7 +1237,7 @@ if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
 
 /* ================= Navigation ================= */
 const TABS = ['today', 'log', 'stats', 'set'];
-const TITLES = { today: 'Heute', log: 'Verlauf', stats: 'Übersicht', set: 'Einstellungen' };
+const TITLES = { get today() { return tx('today'); }, get log() { return tx('history'); }, get stats() { return tx('overview'); }, get set() { return tx('settings'); } };
 const ROOTS = { today: 'pToday', log: 'pLog', stats: 'pStats', set: 'pSet' };
 let curTab = 'today';
 const stacks = { today: [], log: [], stats: [], set: [] };
@@ -906,16 +1246,16 @@ const topEntry = (t = curTab) => stacks[t][stacks[t].length - 1] || null;
 const activeEl = () => { const e = topEntry(); return e ? e.el : rootEl(curTab); };
 function monogram(p = P()) { const i = (p.name || '').trim().charAt(0).toUpperCase(); return i ? esc(i) : ICON.personFill; }
 function rootRight() {
-  if (curTab === 'today') return `<button class="nbtn mono" data-act="profiles" aria-label="Profil">${monogram()}</button>`;
-  if (curTab === 'log') return `<button class="nbtn" data-act="add" aria-label="Neuer Eintrag">${ICON.plus}</button>`;
-  if (curTab === 'stats') return `<button class="nbtn" data-act="export" aria-label="Exportieren">${ICON.share}</button>`;
+  if (curTab === 'today') return `<button class="nbtn mono" data-act="profiles" aria-label="${tx('profile')}">${monogram()}</button>`;
+  if (curTab === 'log') return `<button class="nbtn" data-act="add" aria-label="${tx('new_entry')}">${ICON.plus}</button>`;
+  if (curTab === 'stats') return `<button class="nbtn" data-act="export" aria-label="${tx('export')}">${ICON.share}</button>`;
   return '';
 }
 function updateNav() {
   const e = topEntry(), t = $('#navT');
   const title = e ? e.title : TITLES[curTab];
   if (t.textContent !== title) { t.classList.remove('on'); void t.offsetWidth; t.textContent = title; }
-  $('#navL').innerHTML = e ? `<button class="nbtn" data-act="back" aria-label="Zurück">${ICON.chevL}</button>` : '';
+  $('#navL').innerHTML = e ? `<button class="nbtn" data-act="back" aria-label="${tx('back')}">${ICON.chevL}</button>` : '';
   $('#navR').innerHTML = e ? (e.right || '') : rootRight();
   updateNavScroll();
 }
@@ -1004,8 +1344,8 @@ function renderTodayLive() {
   const net = done + (k ? k.net : 0);
   const soll = sollOf(focus, s), hol = holName(focus, s.holidays);
   const fd = parseYmd(focus);
-  $('#tDate').textContent = `${WD_LONG[fd.getDay()]}, ${fd.getDate()}. ${MONTHS[fd.getMonth()]}`;
-  $('#tTitle').textContent = focus === today ? 'Heute' : focus === addDays(today, -1) ? 'Gestern' : fmtShort(focus);
+  $('#tDate').textContent = DF.head.format(fd);
+  $('#tTitle').textContent = focus === today ? tx('today') : focus === addDays(today, -1) ? tx('yesterday') : fmtShort(focus);
   const ring = $('#tRing');
   const prog = soll ? net / soll : (net > 0 ? 1 : 0);
   if (ringReady) {
@@ -1018,22 +1358,22 @@ function renderTodayLive() {
   ring.classList.toggle('paused', !!(k && k.pauseOpen));
   const sec = Math.floor(net * 60);
   $('#tNet').innerHTML = `${Math.floor(sec / 3600)}:${pad(Math.floor(sec % 3600 / 60))}${k && !k.pauseOpen ? `<small>${pad(sec % 60)}</small>` : ''}`;
-  $('#tSoll').textContent = soll ? `von ${fmtDur(soll)} Std.` : (hol || 'Freier Tag');
+  $('#tSoll').textContent = soll ? tx('of_h', { d: fmtDur(soll) }) : (hol || tx('free_day'));
   let st = '', meta = '';
   if (!k) {
-    if (!list.length) st = soll ? 'Noch nicht eingestempelt' : hol ? `${hol} · genieß den Tag` : 'Heute ist frei';
-    else { const d = Math.round(net) - soll; st = d >= 0 ? `<span class="ok">${fmtDur(d, true)}</span> Überstunden heute` : `Noch <b>${fmtDur(-d)}</b> bis zum Soll`; }
+    if (!list.length) st = soll ? tx('not_in') : hol ? tx('hol_enjoy', { h: hol }) : tx('day_off');
+    else { const d = Math.round(net) - soll; st = d >= 0 ? tx('ot_today', { d: `<span class="ok">${fmtDur(d, true)}</span>` }) : tx('left_soll', { d: `<b>${fmtDur(-d)}</b>` }); }
   } else if (k.pauseOpen) {
-    st = `<span class="pz">Pause · ${hms(k.pauseMs)}</span>`;
-    meta = `seit ${hm(k.pauseOpen)} · Pausen gesamt ${Math.round(k.recMin)} Min.`;
+    st = `<span class="pz">${tx('pause')} · ${hms(k.pauseMs)}</span>`;
+    meta = tx('pause_meta', { t: hm(k.pauseOpen), m: Math.round(k.recMin) });
   } else {
     const r = reachAt(p);
-    st = `Seit <b>${hm(k.start)}</b> eingestempelt`;
-    if (r === 'done' || (typeof r === 'number' && r <= Date.now())) st += ' · <span class="ok">Soll erreicht</span>';
-    else if (typeof r === 'number') st += ` · Feierabend <b>${hm(r)}</b>`;
+    st = tx('in_since', { t: `<b>${hm(k.start)}</b>` });
+    if (r === 'done' || (typeof r === 'number' && r <= Date.now())) st += ` · <span class="ok">${tx('reached')}</span>`;
+    else if (typeof r === 'number') st += ' · ' + tx('finish_at', { t: `<b>${hm(r)}</b>` });
     const parts = [];
-    if (k.pauseMin >= .5) parts.push(`Pause ${Math.round(k.pauseMin)} Min.${k.recMin < k.pauseMin - .5 ? ' (automatisch)' : ''}`);
-    if (k.net > 600) parts.push('<span class="w">über 10 Std.</span>');
+    if (k.pauseMin >= .5) parts.push(tx('pause_m', { m: Math.round(k.pauseMin) }) + (k.recMin < k.pauseMin - .5 ? ' ' + tx('auto_p') : ''));
+    if (k.net > 600) parts.push(`<span class="w">${tx('over10')}</span>`);
     meta = parts.join(' · ');
   }
   $('#tStatus').innerHTML = st;
@@ -1042,11 +1382,11 @@ function renderTodayLive() {
   if (key !== actKey) {
     actKey = key;
     $('#tActions').innerHTML = key === 'idle'
-      ? `<button class="btn primary" data-act="in">${ICON.play}Einstempeln</button>`
+      ? `<button class="btn primary" data-act="in">${ICON.play}${tx('clock_in')}</button>`
       : key === 'run'
-        ? `<button class="btn secondary" data-act="pause">${ICON.pause}Pause</button><button class="btn primary" data-act="out">Ausstempeln</button>`
-        : `<button class="btn secondary" data-act="out">Ausstempeln</button><button class="btn primary" data-act="resume">${ICON.play}Weiter</button>`;
-    $('#tLink').innerHTML = key === 'idle' ? '' : `<button data-act="editClock">Startzeit ändern</button>`;
+        ? `<button class="btn secondary" data-act="pause">${ICON.pause}${tx('pause')}</button><button class="btn primary" data-act="out">${tx('clock_out')}</button>`
+        : `<button class="btn secondary" data-act="out">${tx('clock_out')}</button><button class="btn primary" data-act="resume">${ICON.play}${tx('resume')}</button>`;
+    $('#tLink').innerHTML = key === 'idle' ? '' : `<button data-act="editClock">${tx('change_start')}</button>`;
   }
   $('#tabLive').hidden = !k;
 }
@@ -1071,8 +1411,8 @@ function renderWeek(anim) {
   }).join('');
   const w = $('#tWeek');
   w.classList.toggle('noanim', !anim);
-  w.innerHTML = `<div class="wk-h"><div><div class="cap">Gearbeitet</div><div class="big rd">${fmtDur(Math.floor(tIst))}<small>Std.</small></div></div><div class="wk-r"><div class="cap">Soll ${fmtDur(tSoll)}</div><div class="dv ${diffCls(wdiff)}">${fmtDur(wdiff, true)}</div></div></div>
-    <div class="chart">${maxSoll ? `<div class="line" style="bottom:${maxSoll / top * 100}%"><span>Soll</span></div>` : ''}<div class="cols">${cols}</div></div>
+  w.innerHTML = `<div class="wk-h"><div><div class="cap">${tx('worked')}</div><div class="big rd">${fmtDur(Math.floor(tIst))}<small>${tx('h')}</small></div></div><div class="wk-r"><div class="cap">${tx('soll')} ${fmtDur(tSoll)}</div><div class="dv ${diffCls(wdiff)}">${fmtDur(wdiff, true)}</div></div></div>
+    <div class="chart">${maxSoll ? `<div class="line" style="bottom:${maxSoll / top * 100}%"><span>${tx('soll')}</span></div>` : ''}<div class="cols">${cols}</div></div>
     <div class="labels">${days.map(x => `<span class="${x.d === today ? 'today' : ''}">${WD[x.wd]}</span>`).join('')}</div>`;
 }
 function renderTodayStatic(anim) {
@@ -1083,15 +1423,15 @@ function renderTodayStatic(anim) {
   });
   renderWeek(anim);
   const list = idx().get(today) || [];
-  $('#tEntSec').textContent = list.length ? 'Heute erfasst' : 'Einträge';
-  $('#tEntries').innerHTML = list.map(e => entryRow(e, s)).join('') + `<button class="row add" data-act="add"><span class="pl">${ICON.plus}</span>Eintrag hinzufügen</button>`;
+  $('#tEntSec').textContent = list.length ? tx('logged_today') : tx('entries');
+  $('#tEntries').innerHTML = list.map(e => entryRow(e, s)).join('') + `<button class="row add" data-act="add"><span class="pl">${ICON.plus}</span>${tx('add_entry')}</button>`;
   renderInstall();
 }
 function entryRow(e, s) {
   const t = TYPES[e.type];
-  const title = isTimed(e) ? `${e.start} – ${e.end}` : (e.type === 'vacation' && e.half ? 'Urlaub (½ Tag)' : t.label);
+  const title = isTimed(e) ? `${e.start} – ${e.end}` : (e.type === 'vacation' && e.half ? tx('half_vac') : t.label);
   const sub = [];
-  if (isTimed(e)) { if (e.type !== 'work') sub.push(t.label); const pz = pauseOf(e, s); sub.push(pz ? `Pause ${pz} Min.` : 'ohne Pause'); }
+  if (isTimed(e)) { if (e.type !== 'work') sub.push(t.label); const pz = pauseOf(e, s); sub.push(pz ? tx('pause_m', { m: pz }) : tx('no_pause')); }
   if (e.note) sub.push(e.note);
   const dot = e.type !== 'work' ? `<span class="dot" style="background:${t.color}"></span>` : '';
   return `<button class="row" data-id="${e.id}"><div class="m"><div class="t">${dot}${esc(title)}</div>${sub.length ? `<div class="s">${esc(sub.join(' · '))}</div>` : ''}</div><div class="rr"><div class="a">${fmtDur(creditOf(e, s))}</div></div></button>`;
@@ -1101,7 +1441,7 @@ function renderInstall() {
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (!ios || standalone || DB.ui.installHint) { slot.innerHTML = ''; return; }
-  slot.innerHTML = `<div class="install">${ICON.iosShare}<div style="flex:1">Als App installieren: <b>Teilen</b> → <b>Zum Home-Bildschirm</b></div><button class="x" id="instClose" aria-label="Ausblenden">${ICON.x}</button></div>`;
+  slot.innerHTML = `<div class="install">${ICON.iosShare}<div style="flex:1">${tx('install')}</div><button class="x" id="instClose" aria-label="${tx('close')}">${ICON.x}</button></div>`;
   $('#instClose').onclick = () => { DB.ui.installHint = true; save(); renderInstall(); };
 }
 
@@ -1124,19 +1464,19 @@ function dayRow(d, list, s, today, p) {
       lines.push(dot + esc(`${e.start} – ${e.end}`));
       if (e.type !== 'work') subs.push(t.label);
       timedN++; pzSum += pauseOf(e, s);
-    } else lines.push(dot + esc(e.type === 'vacation' && e.half ? 'Urlaub (½ Tag)' : t.label));
+    } else lines.push(dot + esc(e.type === 'vacation' && e.half ? tx('half_vac') : t.label));
     if (e.note) notes.push(e.note);
   }
-  if (timedN) subs.push(pzSum ? `Pause ${pzSum} Min.` : 'ohne Pause');
+  if (timedN) subs.push(pzSum ? tx('pause_m', { m: pzSum }) : tx('no_pause'));
   subs.push(...notes);
-  if (runHere) lines.push(`${hm(p.clock.start)} – <span class="live">läuft</span>`);
+  if (runHere) lines.push(`${hm(p.clock.start)} – <span class="live">${tx('running')}</span>`);
   let right = '';
   if ((list && list.length) || runHere) {
     const ist = Math.floor(sum.ist + (runHere ? clockCalc(p).net : 0));
     const dd = ist - sum.soll;
     right = `<div class="a">${fmtDur(ist)}</div><div class="b ${diffCls(dd)}">${runHere && dd < 0 ? '' : fmtDur(dd, true)}</div>`;
   } else if (sum.missing) {
-    lines.push('<span class="t muted">Kein Eintrag</span>');
+    lines.push(`<span class="t muted">${tx('no_entry')}</span>`);
     right = `<div class="a zero">0:00</div><div class="b neg">${fmtDur(sum.diff, true)}</div>`;
   }
   const main = lines.map(l => `<div class="t">${l}</div>`).join('') + (subs.length ? `<div class="s">${esc([...new Set(subs)].join(' · '))}</div>` : '');
@@ -1145,7 +1485,7 @@ function dayRow(d, list, s, today, p) {
 function renderLog() {
   const p = P(), s = p.settings, ix = idx(), today = todayStr();
   const dates = [...ix.keys()].sort();
-  let html = `<div class="lt"><h1>Verlauf</h1></div>`;
+  let html = `<div class="lt"><h1>${tx('history')}</h1></div>`;
   const future = dates.filter(d => d > today);
   if (future.length) {
     const groups = [];
@@ -1156,10 +1496,10 @@ function renderLog() {
       if (join) for (let x = addDays(g.to, 1); x < d; x = addDays(x, 1)) if (sollOf(x, s) > 0) { join = false; break; }
       if (join) { g.to = d; g.n++; } else groups.push({ key, types, from: d, to: d, n: 1 });
     }
-    html += `<div class="sh">Geplant</div><div class="card">` + groups.map(g => {
+    html += `<div class="sh">${tx('planned')}</div><div class="card">` + groups.map(g => {
       const dt = parseYmd(g.from);
       const dots = g.types.map(t => `<span class="dot" style="background:${TYPES[t].color}"></span>`).join('');
-      return `<button class="row" data-date="${g.from}"><div class="d"><div class="w">${WD[dt.getDay()]}</div><div class="n">${dt.getDate()}</div></div><div class="m"><div class="t">${dots}${esc(g.types.map(t => TYPES[t].label).join(' + '))}</div><div class="s">${g.from === g.to ? fmtDate(g.from) : `${fmtShort(g.from)} – ${fmtDE(g.to)}`}</div></div><div class="rr"><div class="b zero">${g.n} Tag${g.n === 1 ? '' : 'e'}</div></div></button>`;
+      return `<button class="row" data-date="${g.from}"><div class="d"><div class="w">${WD[dt.getDay()]}</div><div class="n">${dt.getDate()}</div></div><div class="m"><div class="t">${dots}${esc(g.types.map(t => TYPES[t].label).join(' + '))}</div><div class="s">${g.from === g.to ? fmtDate(g.from) : `${fmtShort(g.from)} – ${fmtDE(g.to)}`}</div></div><div class="rr"><div class="b zero">${daysTxt(g.n)}</div></div></button>`;
     }).join('') + `</div>`;
   }
   const shown = new Set(dates.filter(d => d <= today));
@@ -1171,14 +1511,14 @@ function renderLog() {
   const lim = ymd(limD);
   const vis = all.filter(d => d >= lim), more = all.length > vis.length;
   if (!all.length && !future.length) {
-    html += `<div class="cu">${ICON.list}<b>Keine Einträge</b><p>Stempel dich unter „Heute“ ein oder trag eine Arbeitszeit nach.</p><button class="btn primary" data-act="add">Eintrag hinzufügen</button></div>`;
+    html += `<div class="cu">${ICON.list}<b>${tx('no_entries')}</b><p>${tx('empty_text')}</p><button class="btn primary" data-act="add">${tx('add_entry')}</button></div>`;
   }
   let month = '', rows = [];
   const flush = () => {
     if (!month) return;
     const st = rangeStats(month + '-01', minStr(lastOfMonth(month), today));
     const [y, m] = month.split('-').map(Number);
-    html += `<div class="sh">${MONTHS[m - 1]}${y !== +today.slice(0, 4) ? ' ' + y : ''}<span class="r ${diffCls(st.diff)}">${fmtDur(st.diff, true)}</span></div><div class="card">${rows.join('')}</div>`;
+    html += `<div class="sh">${y !== +today.slice(0, 4) ? fmtMY(y, m) : MONTHS[m - 1]}<span class="r ${diffCls(st.diff)}">${fmtDur(st.diff, true)}</span></div><div class="card">${rows.join('')}</div>`;
     rows = [];
   };
   for (const d of vis) {
@@ -1187,7 +1527,7 @@ function renderLog() {
     rows.push(dayRow(d, ix.get(d), s, today, p));
   }
   flush();
-  if (more) html += `<button class="more" id="moreBtn">Ältere Monate anzeigen</button>`;
+  if (more) html += `<button class="more" id="moreBtn">${tx('older')}</button>`;
   $('#pLog .pc').innerHTML = html;
 }
 
@@ -1211,10 +1551,10 @@ function chartBody(mode) {
     const ws = weekStart(today);
     for (let i = 7; i >= 0; i--) {
       const w = addDays(ws, -7 * i), r = rangeStats(w, minStr(addDays(w, 6), today));
-      items.push({ lab: `KW${isoWeek(w)}`, ist: r.ist, soll: r.soll, cur: i === 0, from: w });
+      items.push({ kw: isoWeek(w), lab: `${tx('cw')}${isoWeek(w)}`, ist: r.ist, soll: r.soll, cur: i === 0, from: w });
     }
     const s = P().settings; line = s.soll.reduce((a, x) => a + (+x || 0), 0);
-    avgLabel = 'Ø pro Woche'; rangeLabel = `KW ${items[0].lab.slice(2)} – KW ${items[7].lab.slice(2)}`;
+    avgLabel = tx('avg_week'); rangeLabel = `${tx('cw')} ${items[0].kw} – ${tx('cw')} ${items[7].kw}`;
   } else {
     const d = parseYmd(today.slice(0, 8) + '01'); d.setMonth(d.getMonth() - 11);
     for (let i = 0; i < 12; i++) {
@@ -1222,12 +1562,12 @@ function chartBody(mode) {
       items.push({ lab: MON_S[d.getMonth()], ist: r.ist, soll: r.soll, cur: i === 11 });
       d.setMonth(d.getMonth() + 1);
     }
-    avgLabel = 'Ø pro Monat'; rangeLabel = 'Letzte 12 Monate';
+    avgLabel = tx('avg_month'); rangeLabel = tx('last12');
   }
   const withData = items.filter(x => x.ist > 0 && !x.cur);
   const avg = withData.length ? withData.reduce((a, x) => a + x.ist, 0) / withData.length : (items[items.length - 1].ist || 0);
   const top = Math.max(60, line, ...items.map(x => x.ist)) * 1.1;
-  return `<div class="sum" style="text-align:left;margin:14px 0 12px"><div class="cap">${avgLabel}</div><div class="big rd">${fmtDur(avg)}<small>Std.</small></div><div class="cap">${rangeLabel}</div></div>
+  return `<div class="sum" style="text-align:left;margin:14px 0 12px"><div class="cap">${avgLabel}</div><div class="big rd">${fmtDur(avg)}<small>${tx('h')}</small></div><div class="cap">${rangeLabel}</div></div>
     <div class="bars">${line ? `<div class="line" style="position:absolute;left:0;right:0;border-top:1px dashed var(--label3);bottom:${line / top * 100}%"></div>` : ''}<div class="cols">${items.map(x => `<div class="bc${x.cur ? ' cur' : ''}"><div class="bf" style="height:${x.ist ? Math.max(2, x.ist / top * 100) : 0}%"></div></div>`).join('')}</div></div>
     <div class="labels" style="gap:5px">${items.map(x => `<span class="${x.cur ? 'today' : ''}" style="font-size:${mode === 'w' ? 10.5 : 11}px">${x.lab}</span>`).join('')}</div>`;
 }
@@ -1250,7 +1590,7 @@ function renderStats(anim) {
     T.ist += r.ist; T.soll += r.soll; T.diff += r.diff;
     trs += `<tr><td>${MONTHS[m - 1]}</td><td>${fmtDur(r.ist)}</td><td>${fmtDur(r.soll)}</td><td class="${diffCls(r.diff)}">${fmtDur(r.diff, true)}</td></tr>`;
   }
-  if (trs) trs += `<tr class="tot"><td>Summe</td><td>${fmtDur(T.ist)}</td><td>${fmtDur(T.soll)}</td><td class="${diffCls(T.diff)}">${fmtDur(T.diff, true)}</td></tr>`;
+  if (trs) trs += `<tr class="tot"><td>${tx('sum')}</td><td>${fmtDur(T.ist)}</td><td>${fmtDur(T.soll)}</td><td class="${diffCls(T.diff)}">${fmtDur(T.diff, true)}</td></tr>`;
   const works = p.entries.filter(e => e.type === 'work' && isTimed(e) && e.date.startsWith(year + '-') && e.date <= today);
   const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const aS = avg(works.map(e => toMin(e.start)));
@@ -1258,39 +1598,39 @@ function renderStats(anim) {
   const wDays = new Set(works.map(e => e.date)).size;
   const aN = wDays ? works.reduce((a, e) => a + creditOf(e, s), 0) / wDays : null;
   const minY = Math.min(cy, ...p.entries.map(e => +e.date.slice(0, 4)));
-  const yearSwitch = `<span class="ysw"><button data-year="${year - 1}" ${year <= minY ? 'disabled' : ''} aria-label="Vorheriges Jahr">${ICON.chevL}</button><button data-year="${year + 1}" ${year >= cy + 1 ? 'disabled' : ''} aria-label="Nächstes Jahr">${ICON.chevR}</button></span>`;
+  const yearSwitch = `<span class="ysw"><button data-year="${year - 1}" ${year <= minY ? 'disabled' : ''} aria-label="${year - 1}">${ICON.chevL}</button><button data-year="${year + 1}" ${year >= cy + 1 ? 'disabled' : ''} aria-label="${year + 1}">${ICON.chevR}</button></span>`;
   const pc = $('#pStats .pc');
   pc.innerHTML = `
-    <div class="lt"><h1>Übersicht</h1></div>
+    <div class="lt"><h1>${tx('overview')}</h1></div>
     <div class="card hc" style="margin-top:10px">
-      <div class="hc-h" style="color:var(--blue)">${ICON.clock}<span>Überstunden</span><span class="rt">Gesamt</span></div>
-      <div class="hc-v"><span class="n rd ${tot < 0 ? 'neg' : ''}" id="sTot">${fmtDur(tot, true)}</span><span class="u">Std.</span></div>
-      <div class="hc-s">Woche <span class="${diffCls(wk)}">${fmtDur(wk, true)}</span> · Monat <span class="${diffCls(mo)}">${fmtDur(mo, true)}</span> · Jahr <span class="${diffCls(yr)}">${fmtDur(yr, true)}</span></div>
+      <div class="hc-h" style="color:var(--blue)">${ICON.clock}<span>${tx('overtime')}</span><span class="rt">${tx('total')}</span></div>
+      <div class="hc-v"><span class="n rd ${tot < 0 ? 'neg' : ''}" id="sTot">${fmtDur(tot, true)}</span><span class="u">${tx('h')}</span></div>
+      <div class="hc-s">${tx('week')} <span class="${diffCls(wk)}">${fmtDur(wk, true)}</span> · ${tx('month')} <span class="${diffCls(mo)}">${fmtDur(mo, true)}</span> · ${tx('year')} <span class="${diffCls(yr)}">${fmtDur(yr, true)}</span></div>
     </div>
-    <div class="sh">Arbeitszeit</div>
+    <div class="sh">${tx('work_time')}</div>
     <div class="card chc ${anim ? '' : 'noanim'}">
-      <div class="seg" id="chSeg" style="--n:2;--i:${statsMode === 'w' ? 0 : 1}"><span class="seg-th"></span><button data-mode="w" class="${statsMode === 'w' ? 'on' : ''}">Wochen</button><button data-mode="m" class="${statsMode === 'm' ? 'on' : ''}">Monate</button></div>
+      <div class="seg" id="chSeg" style="--n:2;--i:${statsMode === 'w' ? 0 : 1}"><span class="seg-th"></span><button data-mode="w" class="${statsMode === 'w' ? 'on' : ''}">${tx('weeks')}</button><button data-mode="m" class="${statsMode === 'm' ? 'on' : ''}">${tx('months')}</button></div>
       <div id="chBody">${chartBody(statsMode)}</div>
     </div>
-    <div class="sh">Urlaub ${year}${yearSwitch}</div>
+    <div class="sh">${tx('t_vacation')} ${year}${yearSwitch}</div>
     <button class="card hc" data-act="vacPage">
-      <div class="hc-h" style="color:var(--green)">${ICON.sun}<span>Resturlaub</span><span class="rt">${v.sick ? `${v.sick} Tag${v.sick === 1 ? '' : 'e'} krank` : 'Details'}${ICON.chevR}</span></div>
-      <div class="hc-v"><span class="n rd ${v.rest < 0 ? 'neg' : ''}">${nf(v.rest)}</span><span class="u">von ${nf(v.total)} Tagen</span></div>
+      <div class="hc-h" style="color:var(--green)">${ICON.sun}<span>${tx('vac_left')}</span><span class="rt">${v.sick ? (v.sick === 1 ? tx('sick1') : tx('sickn', { n: v.sick })) : tx('details')}${ICON.chevR}</span></div>
+      <div class="hc-v"><span class="n rd ${v.rest < 0 ? 'neg' : ''}">${nf(v.rest)}</span><span class="u">${tx('of_days', { n: nf(v.total) })}</span></div>
       <div class="vbar"><i style="width:${pct(v.taken)}%"></i><i class="pl" style="width:${pct(v.planned)}%"></i></div>
-      <div class="leg"><span><i></i>Genommen ${nf(v.taken)}</span><span><i class="pl"></i>Geplant ${nf(v.planned)}</span></div>
+      <div class="leg"><span><i></i>${tx('taken', { n: nf(v.taken) })}</span><span><i class="pl"></i>${tx('planned_n', { n: nf(v.planned) })}</span></div>
     </button>
-    <div class="sh">Durchschnitt</div>
+    <div class="sh">${tx('average')}</div>
     <div class="card trio">
-      <div><div class="cap">Beginn</div><div class="v rd">${aS != null ? durToTime(aS) : '–'}</div></div>
-      <div><div class="cap">Feierabend</div><div class="v rd">${aE != null ? durToTime(aE % 1440) : '–'}</div></div>
-      <div><div class="cap">Netto / Tag</div><div class="v rd">${aN != null ? fmtDur(aN) : '–'}</div></div>
+      <div><div class="cap">${tx('start')}</div><div class="v rd">${aS != null ? durToTime(aS) : '–'}</div></div>
+      <div><div class="cap">${tx('finish')}</div><div class="v rd">${aE != null ? durToTime(aE % 1440) : '–'}</div></div>
+      <div><div class="cap">${tx('net_day')}</div><div class="v rd">${aN != null ? fmtDur(aN) : '–'}</div></div>
     </div>
-    <div class="sh">Monate</div>
-    ${trs ? `<div class="card"><table class="tbl"><tr><th>Monat</th><th>Ist</th><th>Soll</th><th>Diff.</th></tr>${trs}</table></div>` : `<div class="group"><div class="item"><span class="l" style="color:var(--label2)">Keine Einträge in ${year}</span></div></div>`}
-    <div class="sh">Export</div>
+    <div class="sh">${tx('months')}</div>
+    ${trs ? `<div class="card"><table class="tbl"><tr><th>${tx('month')}</th><th>${tx('actual')}</th><th>${tx('soll')}</th><th>${tx('diff')}</th></tr>${trs}</table></div>` : `<div class="group"><div class="item"><span class="l" style="color:var(--label2)">${tx('no_entries_in', { y: year })}</span></div></div>`}
+    <div class="sh">${tx('export_sec')}</div>
     <div class="group ics">
-      <button class="item" data-act="export">${tile('var(--blue)', ICON.doc)}<span class="l">Stundenzettel als PDF</span>${chev}</button>
-      <button class="item" data-act="export">${tile('var(--green)', ICON.table)}<span class="l">CSV für Excel</span>${chev}</button>
+      <button class="item" data-act="export">${tile('var(--blue)', ICON.doc)}<span class="l">${tx('pdf')}</span>${chev}</button>
+      <button class="item" data-act="export">${tile('var(--green)', ICON.table)}<span class="l">${tx('csv_excel')}</span>${chev}</button>
     </div>`;
   if (anim) { const n = $('#sTot', pc); n._v = 0; countTo(n, tot, true, 900); }
   updateNavScroll();
@@ -1306,27 +1646,27 @@ function vacHTML(year) {
     if (g) { join = true; for (let d = addDays(g.to, 1); d < e.date; d = addDays(d, 1)) if (sollOf(d, s) > 0) { join = false; break; } }
     if (join) { g.to = e.date; g.n += v.val(e); g.ids.push(e.id); } else groups.push({ from: e.date, to: e.date, n: v.val(e), ids: [e.id] });
   }
-  const list = groups.map((g, i) => `<div class="item"><span class="l">${g.from === g.to ? fmtDate(g.from) : `${fmtShort(g.from)} – ${fmtDE(g.to)}`}<small>${nf(g.n)} Tag${g.n === 1 ? '' : 'e'}${g.from > today ? ' · geplant' : ''}</small></span><button class="link" style="color:var(--red);font-size:15px" data-g="${i}">Löschen</button></div>`).join('');
+  const list = groups.map((g, i) => `<div class="item"><span class="l">${g.from === g.to ? fmtDate(g.from) : `${fmtShort(g.from)} – ${fmtDE(g.to)}`}<small>${daysTxt(g.n)}${g.from > today ? ' · ' + tx('planned_lc') : ''}</small></span><button class="link" style="color:var(--red);font-size:15px" data-g="${i}">${tx('delete')}</button></div>`).join('');
   return {
     groups,
-    html: `<div class="sum" style="margin-top:4px"><div class="sum-v rd">${nf(v.rest)}</div><div class="sum-s">von ${nf(v.total)} Tagen übrig</div></div>
+    html: `<div class="sum" style="margin-top:4px"><div class="sum-v rd">${nf(v.rest)}</div><div class="sum-s">${tx('of_days_left', { n: nf(v.total) })}</div></div>
       <div class="sh" style="justify-content:center;gap:16px"><span class="ysw"><button data-year="${year - 1}">${ICON.chevL}</button></span>${year}<span class="ysw"><button data-year="${year + 1}">${ICON.chevR}</button></span></div>
-      <div class="gh">Anspruch</div>
+      <div class="gh">${tx('entitlement')}</div>
       <div class="group">
-        <label class="item"><span class="l">Urlaubstage pro Jahr</span><input type="number" inputmode="decimal" step="0.5" id="vDays" value="${s.vacationDays}"></label>
-        <label class="item"><span class="l">Resturlaub aus ${year - 1}</span><input type="number" inputmode="decimal" step="0.5" id="vCarry" value="${v.carry}"></label>
+        <label class="item"><span class="l">${tx('vac_year')}</span><input type="number" inputmode="decimal" step="0.5" id="vDays" value="${s.vacationDays}"></label>
+        <label class="item"><span class="l">${tx('carry', { y: year - 1 })}</span><input type="number" inputmode="decimal" step="0.5" id="vCarry" value="${v.carry}"></label>
       </div>
-      <div class="gh">Urlaub ${year} · genommen ${nf(v.taken)}, geplant ${nf(v.planned)}</div>
-      <div class="group">${list}<button class="item blue" id="vAdd">Urlaub eintragen</button></div>
-      <div class="gh">Krankheit ${year}</div>
-      <div class="group"><div class="item"><span class="l">Krankheitstage</span><span class="v">${v.sick}</span></div><button class="item blue" id="vSick">Krankheit eintragen</button></div>`,
+      <div class="gh">${tx('vac_info', { y: year, a: nf(v.taken), b: nf(v.planned) })}</div>
+      <div class="group">${list}<button class="item blue" id="vAdd">${tx('add_vac')}</button></div>
+      <div class="gh">${tx('sick_year', { y: year })}</div>
+      <div class="group"><div class="item"><span class="l">${tx('sick_days')}</span><span class="v">${v.sick}</span></div><button class="item blue" id="vSick">${tx('add_sick')}</button></div>`,
   };
 }
 function openVacationPage() {
   const p = P(), s = p.settings;
   let year = statsYear || +todayStr().slice(0, 4), cur = vacHTML(year);
   pushPage({
-    title: 'Urlaub', html: cur.html,
+    title: tx('t_vacation'), html: cur.html,
     onPop: () => { if (curTab === 'stats') renderStats(false); if (curTab === 'set') renderSettings(); },
     onMount: pg => {
       const refresh = () => { cur = vacHTML(year); $('.pc', pg).innerHTML = cur.html; };
@@ -1337,8 +1677,8 @@ function openVacationPage() {
         const d = ev.target.closest('[data-g]');
         if (d) {
           const g = cur.groups[+d.dataset.g];
-          if (await confirmBox(`Urlaub ${g.from === g.to ? fmtDE(g.from) : fmtShort(g.from) + ' – ' + fmtDE(g.to)} (${nf(g.n)} Tag${g.n === 1 ? '' : 'e'}) wird gelöscht.`, 'Urlaub löschen')) {
-            p.entries = p.entries.filter(e => !g.ids.includes(e.id)); save(); renderData(); refresh(); toast('Urlaub gelöscht');
+          if (await confirmBox(tx('vac_del_q', { r: g.from === g.to ? fmtDE(g.from) : fmtShort(g.from) + ' – ' + fmtDE(g.to), n: daysTxt(g.n) }), tx('del_vac'))) {
+            p.entries = p.entries.filter(e => !g.ids.includes(e.id)); save(); renderData(); refresh(); toast(tx('vac_deleted'));
           }
         }
       });
@@ -1352,32 +1692,33 @@ function openVacationPage() {
 }
 
 /* ================= Einstellungen ================= */
-const PAUSE_LABEL = { auto: 'Automatisch', fixed: 'Fest', none: 'Keine' };
-const THEME_LABEL = { dark: 'Dunkel', light: 'Hell', auto: 'Automatisch' };
+const PAUSE_LABEL = { get auto() { return tx('auto'); }, get fixed() { return tx('fixed'); }, get none() { return tx('none'); } };
+const THEME_LABEL = { get dark() { return tx('dark'); }, get light() { return tx('light'); }, get auto() { return tx('auto'); } };
 function renderSettings() {
   const p = P(), s = p.settings;
   const week = s.soll.reduce((a, x) => a + (+x || 0), 0);
   $('#pSet .pc').innerHTML = `
-    <div class="lt"><h1>Einstellungen</h1></div>
-    <div class="group" style="margin-top:14px"><button class="item me" data-act="profiles"><span class="mono">${monogram()}</span><span class="l"><b>${esc(p.name || 'Dein Name')}</b><small>${DB.profiles.length > 1 ? `${DB.profiles.length} Profile` : 'Profil'} · ${p.entries.length} Einträge</small></span>${chev}</button></div>
+    <div class="lt"><h1>${tx('settings')}</h1></div>
+    <div class="group" style="margin-top:14px"><button class="item me" data-act="profiles"><span class="mono">${monogram()}</span><span class="l"><b>${esc(p.name || tx('your_name'))}</b><small>${DB.profiles.length > 1 ? tx('profiles_n', { n: DB.profiles.length }) : tx('profile')} · ${tx('entries_n', { n: p.entries.length })}</small></span>${chev}</button></div>
     <div class="group ics mt">
-      <button class="item" data-push="soll">${tile('var(--blue)', ICON.clock)}<span class="l">Sollarbeitszeit</span><span class="v">${fmtDur(week)} Std.</span>${chev}</button>
-      <button class="item" data-push="pause">${tile('var(--orange)', ICON.cup)}<span class="l">Pausen</span><span class="v">${PAUSE_LABEL[s.pauseMode]}</span>${chev}</button>
-      <button class="item" data-push="hol">${tile('var(--red)', ICON.cal)}<span class="l">Feiertage</span><span class="v">${s.holidays || 'Keine'}</span>${chev}</button>
+      <button class="item" data-push="soll">${tile('var(--blue)', ICON.clock)}<span class="l">${tx('target_time')}</span><span class="v">${fmtDur(week)} ${tx('h')}</span>${chev}</button>
+      <button class="item" data-push="pause">${tile('var(--orange)', ICON.cup)}<span class="l">${tx('breaks')}</span><span class="v">${PAUSE_LABEL[s.pauseMode]}</span>${chev}</button>
+      <button class="item" data-push="hol">${tile('var(--red)', ICON.cal)}<span class="l">${tx('holidays')}</span><span class="v">${s.holidays || tx('none')}</span>${chev}</button>
     </div>
     <div class="group ics mt">
-      <button class="item" data-push="ot">${tile('var(--green)', ICON.plusminus)}<span class="l">Überstunden</span><span class="v">${fmtDur(s.startBalance, true)}</span>${chev}</button>
-      <button class="item" data-push="vac">${tile('var(--teal)', ICON.sun)}<span class="l">Urlaub</span><span class="v">${nf(s.vacationDays)} Tage</span>${chev}</button>
+      <button class="item" data-push="ot">${tile('var(--green)', ICON.plusminus)}<span class="l">${tx('overtime')}</span><span class="v">${fmtDur(s.startBalance, true)}</span>${chev}</button>
+      <button class="item" data-push="vac">${tile('var(--teal)', ICON.sun)}<span class="l">${tx('t_vacation')}</span><span class="v">${daysTxt(s.vacationDays)}</span>${chev}</button>
     </div>
     <div class="group ics mt">
-      <button class="item" data-push="look">${tile('var(--indigo)', ICON.moon)}<span class="l">Darstellung</span><span class="v">${THEME_LABEL[DB.theme]}</span>${chev}</button>
+      <button class="item" data-push="look">${tile('var(--indigo)', ICON.moon)}<span class="l">${tx('appearance')}</span><span class="v">${THEME_LABEL[DB.theme]}</span>${chev}</button>
+      <button class="item" data-push="lang">${tile('var(--blue)', ICON.globe)}<span class="l">${tx('language')}</span><span class="v">${DB.lang === 'auto' ? tx('auto') : nativeName(DB.lang)}</span>${chev}</button>
     </div>
     <div class="group ics mt">
-      <button class="item" id="sBackup">${tile('var(--gray)', ICON.down)}<span class="l">Backup speichern</span>${chev}</button>
-      <button class="item" id="sRestore">${tile('var(--gray)', ICON.up)}<span class="l">Backup laden</span>${chev}</button>
+      <button class="item" id="sBackup">${tile('var(--gray)', ICON.down)}<span class="l">${tx('backup_save')}</span>${chev}</button>
+      <button class="item" id="sRestore">${tile('var(--gray)', ICON.up)}<span class="l">${tx('backup_load')}</span>${chev}</button>
     </div>
-    <div class="gf">Deine Daten liegen nur auf diesem Gerät. Speichere ab und zu ein Backup.</div>
-    <div class="group mt"><button class="item red" id="sWipe">Alle Einträge löschen</button></div>
+    <div class="gf">${tx('data_local')}</div>
+    <div class="group mt"><button class="item red" id="sWipe">${tx('delete_all')}</button></div>
     <div class="about">${logoSvg()}<div>Work Time ${VERSION}</div></div>`;
   updateNavScroll();
 }
@@ -1385,16 +1726,16 @@ const commitSet = () => { save(); renderData(); };
 const PUSH = {
   soll() {
     const p = P(), s = p.settings;
-    const sum = () => `Summe: ${fmtDur(s.soll.reduce((a, x) => a + (+x || 0), 0))} Std. pro Woche · 00:00 = freier Tag`;
+    const sum = () => tx('soll_sum', { d: fmtDur(s.soll.reduce((a, x) => a + (+x || 0), 0)) });
     pushPage({
-      title: 'Sollarbeitszeit',
+      title: tx('target_time'),
       html: `<div class="group">${ORDER.map(wd => `<label class="item"><span class="l">${WD_LONG[wd]}</span><input type="time" data-wd="${wd}" value="${durToTime(s.soll[wd])}"></label>`).join('')}</div>
         <div class="gf" id="ssSum">${sum()}</div>
-        <div class="group mt"><button class="item blue" id="ssCopy">Montag für Dienstag bis Freitag übernehmen</button></div>`,
+        <div class="group mt"><button class="item blue" id="ssCopy">${tx('copy_mon')}</button></div>`,
       onPop: renderSettings,
       onMount: pg => {
         pg.addEventListener('change', ev => { const w = ev.target.dataset.wd; if (w == null) return; s.soll[+w] = toMin(ev.target.value) || 0; commitSet(); $('#ssSum', pg).textContent = sum(); });
-        $('#ssCopy', pg).onclick = () => { for (const wd of [2, 3, 4, 5]) { s.soll[wd] = s.soll[1]; $(`[data-wd="${wd}"]`, pg).value = durToTime(s.soll[1]); } commitSet(); $('#ssSum', pg).textContent = sum(); toast('Übernommen'); };
+        $('#ssCopy', pg).onclick = () => { for (const wd of [2, 3, 4, 5]) { s.soll[wd] = s.soll[1]; $(`[data-wd="${wd}"]`, pg).value = durToTime(s.soll[1]); } commitSet(); $('#ssSum', pg).textContent = sum(); toast(tx('copied')); };
       },
     });
   },
@@ -1403,18 +1744,18 @@ const PUSH = {
     const body = () => {
       const r0 = s.pauseRules[0], r1 = s.pauseRules[1];
       const opt = (v, l, sub) => `<button class="item" data-pm="${v}"><span class="l">${l}${sub ? `<small>${sub}</small>` : ''}</span><span class="ck">${s.pauseMode === v ? ICON.check : ''}</span></button>`;
-      let h = `<div class="group">${opt('auto', 'Automatisch', 'nach Arbeitszeitgesetz')}${opt('fixed', 'Feste Pause', 'jeden Arbeitstag gleich')}${opt('none', 'Keine', 'nur gestempelte Pausen')}</div>`;
+      let h = `<div class="group">${opt('auto', tx('auto'), tx('by_law'))}${opt('fixed', tx('fixed_break'), tx('same_every'))}${opt('none', tx('none'), tx('only_logged'))}</div>`;
       if (s.pauseMode === 'auto') {
-        h += `<div class="gh">Stufe 1</div><div class="group"><label class="item"><span class="l">Ab Anwesenheit</span><input type="time" id="pr0a" value="${durToTime(r0.after)}"></label><label class="item"><span class="l">Pause</span><input type="number" inputmode="numeric" id="pr0m" value="${r0.min}"><span class="v">Min.</span></label></div>
-          <div class="gh">Stufe 2</div><div class="group"><label class="item"><span class="l">Ab Anwesenheit</span><input type="time" id="pr1a" value="${durToTime(r1.after)}"></label><label class="item"><span class="l">Pause</span><input type="number" inputmode="numeric" id="pr1m" value="${r1.min}"><span class="v">Min.</span></label></div>
-          <div class="gf">Wie im Arbeitszeitgesetz: mehr als 6 Std. → 30 Min., mehr als 9 Std. → 45 Min. Machst du beim Stempeln eine längere Pause, zählt deine echte Pause.</div>`;
+        h += `<div class="gh">${tx('level', { n: 1 })}</div><div class="group"><label class="item"><span class="l">${tx('from_presence')}</span><input type="time" id="pr0a" value="${durToTime(r0.after)}"></label><label class="item"><span class="l">${tx('pause')}</span><input type="number" inputmode="numeric" id="pr0m" value="${r0.min}"><span class="v">${tx('min')}</span></label></div>
+          <div class="gh">${tx('level', { n: 2 })}</div><div class="group"><label class="item"><span class="l">${tx('from_presence')}</span><input type="time" id="pr1a" value="${durToTime(r1.after)}"></label><label class="item"><span class="l">${tx('pause')}</span><input type="number" inputmode="numeric" id="pr1m" value="${r1.min}"><span class="v">${tx('min')}</span></label></div>
+          <div class="gf">${tx('law_text')}</div>`;
       } else if (s.pauseMode === 'fixed') {
-        h += `<div class="group mt"><label class="item"><span class="l">Pause pro Arbeitstag</span><input type="number" inputmode="numeric" id="pfx" value="${s.pauseFixed}"><span class="v">Min.</span></label></div><div class="gf">Wird von jedem Arbeitseintrag abgezogen, außer du trägst die Pause selbst ein.</div>`;
-      } else h += `<div class="gf">Es wird nur abgezogen, was du stempelst oder im Eintrag angibst.</div>`;
+        h += `<div class="group mt"><label class="item"><span class="l">${tx('break_day')}</span><input type="number" inputmode="numeric" id="pfx" value="${s.pauseFixed}"><span class="v">${tx('min')}</span></label></div><div class="gf">${tx('fixed_text')}</div>`;
+      } else h += `<div class="gf">${tx('none_text')}</div>`;
       return h;
     };
     pushPage({
-      title: 'Pausen', html: body(), onPop: renderSettings,
+      title: tx('breaks'), html: body(), onPop: renderSettings,
       onMount: pg => {
         pg.addEventListener('click', ev => { const b = ev.target.closest('[data-pm]'); if (!b) return; s.pauseMode = b.dataset.pm; commitSet(); $('.pc', pg).innerHTML = body(); });
         pg.addEventListener('change', ev => {
@@ -1431,25 +1772,25 @@ const PUSH = {
   },
   hol() {
     const s = P().settings;
-    const body = () => `<div class="group">${[['', 'Keine']].concat(Object.entries(STATES)).map(([k, v]) => `<button class="item" data-st="${k}"><span class="l">${v}</span><span class="ck">${s.holidays === k ? ICON.check : ''}</span></button>`).join('')}</div><div class="gf">Gesetzliche Feiertage sind automatisch frei und werden beim Urlaub übersprungen. Arbeitest du an einem Feiertag, zählt alles als Überstunden.</div>`;
+    const body = () => `<div class="group">${[['', tx('none')]].concat(Object.entries(STATES)).map(([k, v]) => `<button class="item" data-st="${k}"><span class="l">${v}</span><span class="ck">${s.holidays === k ? ICON.check : ''}</span></button>`).join('')}</div><div class="gf">${tx('hol_text')}</div>`;
     pushPage({
-      title: 'Feiertage', html: body(), onPop: renderSettings,
+      title: tx('holidays'), html: body(), onPop: renderSettings,
       onMount: pg => pg.addEventListener('click', ev => { const b = ev.target.closest('[data-st]'); if (!b) return; s.holidays = b.dataset.st; commitSet(); $$('.ck', pg).forEach(c => c.innerHTML = ''); $('.ck', b).innerHTML = ICON.check; }),
     });
   },
   ot() {
     const s = P().settings;
     pushPage({
-      title: 'Überstunden',
-      html: `<div class="group"><label class="item"><span class="l">Startsaldo</span><input type="text" id="oStart" value="${fmtDur(s.startBalance).replace('−', '-')}" placeholder="0:00"></label></div>
-        <div class="gf">Überstunden, die du schon vorher hattest, z. B. aus einer anderen App. Auch negativ möglich, z. B. -2:30.</div>
-        <div class="group mt"><div class="item"><span class="l">Tage ohne Eintrag als Minus</span><input type="checkbox" class="switch" id="oMiss" ${s.countMissing ? 'checked' : ''}></div><label class="item" id="oFromRow" ${s.countMissing ? '' : 'hidden'}><span class="l">Ab</span><input type="date" id="oFrom" value="${s.countFrom}"></label></div>
-        <div class="gf">Normal zählen nur Tage mit Eintrag. Eingeschaltet wird jeder Arbeitstag ohne Eintrag mit dem vollen Soll abgezogen.</div>`,
+      title: tx('overtime'),
+      html: `<div class="group"><label class="item"><span class="l">${tx('start_bal')}</span><input type="text" id="oStart" value="${fmtDur(s.startBalance).replace('−', '-')}" placeholder="0:00"></label></div>
+        <div class="gf">${tx('ot_text1')}</div>
+        <div class="group mt"><div class="item"><span class="l">${tx('missing_minus')}</span><input type="checkbox" class="switch" id="oMiss" ${s.countMissing ? 'checked' : ''}></div><label class="item" id="oFromRow" ${s.countMissing ? '' : 'hidden'}><span class="l">${tx('from')}</span><input type="date" id="oFrom" value="${s.countFrom}"></label></div>
+        <div class="gf">${tx('ot_text2')}</div>`,
       onPop: renderSettings,
       onMount: pg => {
         $('#oStart', pg).onchange = ev => {
           const v = parseDur(ev.target.value);
-          if (v == null) { toast('Bitte so eingeben: 5:24 oder -2:30'); ev.target.value = fmtDur(s.startBalance).replace('−', '-'); return; }
+          if (v == null) { toast(tx('fmt_hint')); ev.target.value = fmtDur(s.startBalance).replace('−', '-'); return; }
           s.startBalance = v; ev.target.value = fmtDur(v).replace('−', '-'); commitSet();
         };
         $('#oMiss', pg).onchange = ev => { s.countMissing = ev.target.checked; $('#oFromRow', pg).hidden = !s.countMissing; commitSet(); };
@@ -1459,21 +1800,36 @@ const PUSH = {
   },
   vac() { openVacationPage(); },
   look() {
-    const body = () => `<div class="group">${['dark', 'light', 'auto'].map(v => `<button class="item" data-th="${v}"><span class="l">${THEME_LABEL[v]}${v === 'auto' ? '<small>wie das iPhone</small>' : ''}</span><span class="ck">${DB.theme === v ? ICON.check : ''}</span></button>`).join('')}</div>`;
+    const body = () => `<div class="group">${['dark', 'light', 'auto'].map(v => `<button class="item" data-th="${v}"><span class="l">${THEME_LABEL[v]}${v === 'auto' ? `<small>${tx('like_iphone')}</small>` : ''}</span><span class="ck">${DB.theme === v ? ICON.check : ''}</span></button>`).join('')}</div>`;
     pushPage({
-      title: 'Darstellung', html: body(), onPop: renderSettings,
+      title: tx('appearance'), html: body(), onPop: renderSettings,
       onMount: pg => pg.addEventListener('click', ev => { const b = ev.target.closest('[data-th]'); if (!b) return; DB.theme = b.dataset.th; save(); applyTheme(); $('.pc', pg).innerHTML = body(); }),
     });
   },
+  lang() {
+    const row = (c, l, sub) => `<button class="item lg" data-lg="${c}"><span class="l">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ck">${DB.lang === c ? ICON.check : ''}</span></button>`;
+    const body = () => `<div class="group">${row('auto', tx('auto'), `${tx('device_lang')}: ${nativeName(deviceLang())}`)}</div>
+      <div class="group mt">${LANGS.map(([c, n]) => { const l = langLocal(c); return row(c, n, l && l !== n ? l : ''); }).join('')}</div>`;
+    pushPage({
+      title: tx('language'), html: body(), onPop: renderSettings,
+      onMount: pg => pg.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-lg]'); if (!b || b.dataset.lg === DB.lang) return;
+        DB.lang = b.dataset.lg; save(); applyLang();
+        const e = topEntry(); if (e) e.title = tx('language');
+        $('.pc', pg).innerHTML = body(); renderSettings(); updateNav();
+      }),
+    });
+  },
 };
+function applyLang() { setupLang(); actKey = ''; renderData(); }
 $('#pSet').addEventListener('click', async ev => {
   const pb = ev.target.closest('[data-push]'); if (pb) { PUSH[pb.dataset.push](); return; }
   if (ev.target.closest('#sBackup')) { shareFile(`WorkTime_Backup_${todayStr()}.json`, 'application/json', JSON.stringify({ app: 'worktime', version: VERSION, exported: new Date().toISOString(), data: DB }, null, 1)); return; }
   if (ev.target.closest('#sRestore')) { $('#importFile').click(); return; }
   if (ev.target.closest('#sWipe')) {
     const p = P();
-    if (await confirmBox(`Alle ${p.entries.length} Einträge von „${p.name || 'diesem Profil'}“ werden gelöscht. Das kann nicht rückgängig gemacht werden.`, 'Alle Einträge löschen')) {
-      p.entries = []; p.clock = null; actKey = ''; commitSet(); toast('Alle Einträge gelöscht');
+    if (await confirmBox(tx('wipe_q', { n: p.entries.length, p: p.name || tx('this_profile') }), tx('delete_all'))) {
+      p.entries = []; p.clock = null; actKey = ''; commitSet(); toast(tx('all_deleted'));
     }
   }
 });
@@ -1505,7 +1861,7 @@ function stampIn() {
   const p = P(); if (p.clock) return;
   p.clock = { start: new Date().toISOString(), pauses: [] };
   save(); render();
-  toast(`Eingestempelt um ${hm(new Date())}`);
+  toast(tx('in_at', { t: hm(new Date()) }));
 }
 function pauseStart() { const p = P(); if (!p.clock) return; p.clock.pauses.push({ start: new Date().toISOString(), end: null }); save(); render(); }
 function pauseEnd() { const p = P(); if (!p.clock) return; for (const q of p.clock.pauses) if (!q.end) q.end = new Date().toISOString(); save(); render(); }
@@ -1514,35 +1870,35 @@ function stampOut() {
   const now = new Date();
   for (const q of c.pauses) if (!q.end) q.end = now.toISOString();
   const k = clockCalc(p, +now), sd = new Date(c.start);
-  if (k.grossMin < 1) { p.clock = null; save(); render(); toast('Unter 1 Minute – nicht gespeichert'); return; }
+  if (k.grossMin < 1) { p.clock = null; save(); render(); toast(tx('under_min')); return; }
   const e = { id: uid(), date: ymd(sd), type: 'work', start: hm(sd), end: hm(now), pause: null, note: '' };
   const rec = Math.round(k.recMin);
   if (rec > 0) e.pause = Math.round(clockPause(grossOf(e), rec, s));
   p.entries.push(e); p.clock = null; save(); render();
-  if (k.grossMin > 16 * 60) { openEntry({ id: e.id, warn: 'Das war eine sehr lange Schicht. Bitte prüfe Datum und Zeiten.' }); return; }
-  toast(`Ausgestempelt · ${fmtDur(creditOf(e, s))} Std.`, { label: 'Bearbeiten', fn: () => openEntry({ id: e.id }) });
+  if (k.grossMin > 16 * 60) { openEntry({ id: e.id, warn: tx('long_shift') }); return; }
+  toast(tx('out_toast', { d: fmtDur(creditOf(e, s)) }), { label: tx('edit'), fn: () => openEntry({ id: e.id }) });
 }
 function editClock() {
   const p = P(); if (!p.clock) return;
   const sd = new Date(p.clock.start);
   openSheet({
-    title: 'Startzeit', save: 'cSave',
-    body: `<div class="group"><label class="item"><span class="l">Eingestempelt</span><input type="datetime-local" id="cStart" value="${ymd(sd)}T${hm(sd)}"></label></div>
-      <div class="gf">Vergessen einzustempeln? Stell hier die richtige Uhrzeit ein.</div><div class="err" id="cErr"></div>
-      <div class="group mt"><button class="item red center" id="cDrop">Stempelung verwerfen</button></div>`,
+    title: tx('start_time'), save: 'cSave',
+    body: `<div class="group"><label class="item"><span class="l">${tx('clocked_in')}</span><input type="datetime-local" id="cStart" value="${ymd(sd)}T${hm(sd)}"></label></div>
+      <div class="gf">${tx('forgot')}</div><div class="err" id="cErr"></div>
+      <div class="group mt"><button class="item red center" id="cDrop">${tx('discard')}</button></div>`,
     onMount: (sh, o) => {
       $('#cSave', sh).onclick = () => {
         const val = $('#cStart', sh).value, d = val ? new Date(val) : null, err = $('#cErr', sh);
-        if (!d || isNaN(d)) { err.textContent = 'Bitte Datum und Uhrzeit angeben.'; return; }
-        if (+d > Date.now()) { err.textContent = 'Die Startzeit liegt in der Zukunft.'; return; }
-        if (Date.now() - d > 48 * 3600e3) { err.textContent = 'Mehr als 2 Tage her – bitte als Eintrag nachtragen.'; return; }
+        if (!d || isNaN(d)) { err.textContent = tx('err_dt'); return; }
+        if (+d > Date.now()) { err.textContent = tx('err_future'); return; }
+        if (Date.now() - d > 48 * 3600e3) { err.textContent = tx('err_old'); return; }
         const fp = p.clock.pauses[0];
-        if (fp && +new Date(fp.start) < +d) { err.textContent = 'Die Startzeit liegt nach deiner ersten Pause.'; return; }
-        p.clock.start = d.toISOString(); save(); closeSheet(o); render(); toast('Startzeit geändert');
+        if (fp && +new Date(fp.start) < +d) { err.textContent = tx('err_pause'); return; }
+        p.clock.start = d.toISOString(); save(); closeSheet(o); render(); toast(tx('start_changed'));
       };
       $('#cDrop', sh).onclick = async () => {
-        if (await confirmBox('Die laufende Stempelung wird gelöscht, ohne einen Eintrag zu speichern.', 'Stempelung verwerfen')) {
-          p.clock = null; save(); closeSheet(o); render(); toast('Stempelung verworfen');
+        if (await confirmBox(tx('discard_q'), tx('discard'))) {
+          p.clock = null; save(); closeSheet(o); render(); toast(tx('discarded'));
         }
       };
     },
@@ -1564,25 +1920,25 @@ function openEntry(o = {}) {
   if (ed && !isTimed(ed)) { f.start = lw ? lw.start : '07:00'; f.end = lw ? lw.end : '16:00'; }
   let type = f.type;
   const body = `${o.warn ? `<div class="warn">${esc(o.warn)}</div>` : ''}
-    <div class="group"><button class="item" id="eTypeBtn"><span class="l">Art</span><span class="v" id="eTypeV"></span><span class="chev">${ICON.updown}</span></button></div>
+    <div class="group"><button class="item" id="eTypeBtn"><span class="l">${tx('kind')}</span><span class="v" id="eTypeV"></span><span class="chev">${ICON.updown}</span></button></div>
     <div class="group mt">
-      <label class="item"><span class="l">Datum</span><input type="date" id="eDate" value="${f.date}"></label>
-      <label class="item" id="eToRow"><span class="l">Bis<small>optional</small></span><input type="date" id="eTo" value=""></label>
-      <div class="item" id="eWTRow"><span class="l">Mit Uhrzeiten</span><input type="checkbox" class="switch" id="eWT" ${ed && isTimed(ed) ? 'checked' : ''}></div>
-      <label class="item" id="eStartRow"><span class="l">Beginn</span><input type="time" id="eStart" value="${f.start || ''}"></label>
-      <label class="item" id="eEndRow"><span class="l">Ende</span><input type="time" id="eEnd" value="${f.end || ''}"></label>
+      <label class="item"><span class="l">${tx('date')}</span><input type="date" id="eDate" value="${f.date}"></label>
+      <label class="item" id="eToRow"><span class="l">${tx('until')}<small>${tx('optional')}</small></span><input type="date" id="eTo" value=""></label>
+      <div class="item" id="eWTRow"><span class="l">${tx('with_times')}</span><input type="checkbox" class="switch" id="eWT" ${ed && isTimed(ed) ? 'checked' : ''}></div>
+      <label class="item" id="eStartRow"><span class="l">${tx('start')}</span><input type="time" id="eStart" value="${f.start || ''}"></label>
+      <label class="item" id="eEndRow"><span class="l">${tx('end')}</span><input type="time" id="eEnd" value="${f.end || ''}"></label>
     </div>
     <div class="group mt" id="ePauseGroup">
-      <div class="item" id="eAutoRow"><span class="l">Pause automatisch<small id="eAutoVal"></small></span><input type="checkbox" class="switch" id="eAuto" ${ed && ed.pause != null ? '' : 'checked'}></div>
-      <label class="item" id="ePauseRow"><span class="l">Pause</span><input type="number" inputmode="numeric" min="0" max="720" id="ePause" value="${ed && ed.pause != null ? ed.pause : ''}" placeholder="0"><span class="v">Min.</span></label>
+      <div class="item" id="eAutoRow"><span class="l">${tx('auto_break')}<small id="eAutoVal"></small></span><input type="checkbox" class="switch" id="eAuto" ${ed && ed.pause != null ? '' : 'checked'}></div>
+      <label class="item" id="ePauseRow"><span class="l">${tx('pause')}</span><input type="number" inputmode="numeric" min="0" max="720" id="ePause" value="${ed && ed.pause != null ? ed.pause : ''}" placeholder="0"><span class="v">${tx('min')}</span></label>
     </div>
-    <div class="group mt" id="eHalfGroup"><div class="item"><span class="l">Nur halber Tag</span><input type="checkbox" class="switch" id="eHalf" ${f.half ? 'checked' : ''}></div></div>
-    <div class="group mt"><label class="item"><input type="text" class="full" id="eNote" maxlength="200" placeholder="Notiz" value="${esc(f.note || '')}"></label></div>
+    <div class="group mt" id="eHalfGroup"><div class="item"><span class="l">${tx('half_day')}</span><input type="checkbox" class="switch" id="eHalf" ${f.half ? 'checked' : ''}></div></div>
+    <div class="group mt"><label class="item"><input type="text" class="full" id="eNote" maxlength="200" placeholder="${tx('note')}" value="${esc(f.note || '')}"></label></div>
     <div class="sum" id="eSum"></div>
     <div class="err" id="eErr"></div>
-    ${ed ? `<div class="group mt"><button class="item blue center" id="eAdd">Weiteren Eintrag an diesem Tag</button><button class="item red center" id="eDel">Eintrag löschen</button></div>` : ''}`;
+    ${ed ? `<div class="group mt"><button class="item blue center" id="eAdd">${tx('another')}</button><button class="item red center" id="eDel">${tx('del_entry')}</button></div>` : ''}`;
   openSheet({
-    title: ed ? 'Eintrag' : 'Neuer Eintrag', save: 'eSave', large: true, body,
+    title: ed ? tx('entry') : tx('new_entry'), save: 'eSave', large: true, body,
     onMount: (sh, so) => {
       const g = id => $('#' + id, sh);
       const timedNow = () => TYPES[type].timed === 'req' || (TYPES[type].timed === 'opt' && g('eWT').checked);
@@ -1605,28 +1961,28 @@ function openEntry(o = {}) {
         g('ePauseRow').hidden = g('eAuto').checked;
         g('eHalfGroup').hidden = type !== 'vacation';
         const e = collect();
-        g('eAutoVal').textContent = s.pauseMode === 'none' ? 'laut Einstellungen keine' : `${autoPause(grossOf(e), s)} Min.`;
+        g('eAutoVal').textContent = s.pauseMode === 'none' ? tx('none_set') : tx('min_n', { m: autoPause(grossOf(e), s) });
         const sum = g('eSum');
         if (!e.date) { sum.innerHTML = ''; return; }
         const soll = sollOf(e.date, s), hol = holName(e.date, s.holidays);
         const to = g('eTo').value;
         if (!ed && t.range && to && to > e.date) {
           let n = 0; for (let d = e.date; d <= to && n < 400; d = addDays(d, 1)) if (sollOf(d, s) > 0) n++;
-          sum.innerHTML = `<div class="sum-v rd">${n}</div><div class="sum-s">Arbeitstag${n === 1 ? '' : 'e'} ${t.label} · Wochenenden${s.holidays ? ' und Feiertage' : ''} werden übersprungen</div>`;
+          sum.innerHTML = `<div class="sum-v rd">${n}</div><div class="sum-s">${n === 1 ? tx('workday') : tx('workdays')} ${t.label} · ${tx(s.holidays ? 'skip_hol' : 'skip_we')}</div>`;
           return;
         }
         const other = (idx().get(e.date) || []).filter(x => !ed || x.id !== ed.id).reduce((a, x) => a + creditOf(x, s), 0);
         const cr = creditOf(e, s), dd = other + cr - soll;
         const holTxt = hol ? `${esc(hol)} · ` : '';
         if (timed) {
-          if (!e.start || !e.end) { sum.innerHTML = `<div class="sum-s">Beginn und Ende eintragen</div>`; return; }
+          if (!e.start || !e.end) { sum.innerHTML = `<div class="sum-s">${tx('enter_se')}</div>`; return; }
           const gr = grossOf(e);
-          if (!gr) { sum.innerHTML = `<div class="sum-s">Ende muss nach dem Beginn liegen</div>`; return; }
-          sum.innerHTML = `<div class="sum-v rd">${fmtDur(cr)}<span style="font-size:17px;color:var(--label2);font-weight:500;letter-spacing:-.4px"> Std.</span></div><div class="sum-s">${holTxt}${fmtDur(gr)} anwesend${toMin(e.end) < toMin(e.start) ? ' (über Mitternacht)' : ''} − ${pauseOf(e, s)} Min. Pause · Tag <span class="${diffCls(dd)}">${fmtDur(dd, true)}</span></div>`;
+          if (!gr) { sum.innerHTML = `<div class="sum-s">${tx('end_after')}</div>`; return; }
+          sum.innerHTML = `<div class="sum-v rd">${fmtDur(cr)}<span style="font-size:17px;color:var(--label2);font-weight:500;letter-spacing:-.4px"> ${tx('h')}</span></div><div class="sum-s">${holTxt}${tx('present', { d: fmtDur(gr) })}${toMin(e.end) < toMin(e.start) ? ' ' + tx('midnight') : ''} − ${tx('break_m', { m: pauseOf(e, s) })} · ${tx('day')} <span class="${diffCls(dd)}">${fmtDur(dd, true)}</span></div>`;
         } else if (type === 'comp') {
-          sum.innerHTML = soll ? `<div class="sum-v rd neg">${fmtDur(-soll)}</div><div class="sum-s">${holTxt}vom Überstundenkonto</div>` : `<div class="sum-s">${holTxt}An diesem Tag ist kein Soll</div>`;
+          sum.innerHTML = soll ? `<div class="sum-v rd neg">${fmtDur(-soll)}</div><div class="sum-s">${holTxt}${tx('from_ot')}</div>` : `<div class="sum-s">${holTxt}${tx('no_soll')}</div>`;
         } else {
-          sum.innerHTML = soll ? `<div class="sum-v rd">${fmtDur(cr)}</div><div class="sum-s">${holTxt}wird angerechnet${type === 'vacation' ? ` · ${e.half ? '½ Urlaubstag' : '1 Urlaubstag'}` : ''}</div>` : `<div class="sum-s">${holTxt}An diesem Tag ist kein Soll</div>`;
+          sum.innerHTML = soll ? `<div class="sum-v rd">${fmtDur(cr)}</div><div class="sum-s">${holTxt}${tx('credited')}${type === 'vacation' ? ` · ${e.half ? tx('half_vday') : tx('one_vday')}` : ''}</div>` : `<div class="sum-s">${holTxt}${tx('no_soll')}</div>`;
         }
       };
       sh.addEventListener('input', upd); sh.addEventListener('change', upd);
@@ -1635,12 +1991,12 @@ function openEntry(o = {}) {
       const done = msg => { save(); closeSheet(so); render(); toast(msg); if (o.after) o.after(); };
       g('eSave').onclick = () => {
         const e = collect(), t = TYPES[type], err = g('eErr');
-        if (!e.date) { err.textContent = 'Bitte ein Datum wählen.'; return; }
+        if (!e.date) { err.textContent = tx('err_date'); return; }
         if (timedNow()) {
-          if (!e.start || !e.end) { err.textContent = 'Bitte Beginn und Ende angeben.'; return; }
-          if (!grossOf(e)) { err.textContent = 'Ende muss nach dem Beginn liegen.'; return; }
+          if (!e.start || !e.end) { err.textContent = tx('err_se'); return; }
+          if (!grossOf(e)) { err.textContent = tx('end_after') + '.'; return; }
         }
-        if (ed) { Object.assign(ed, e); done('Gespeichert'); return; }
+        if (ed) { Object.assign(ed, e); done(tx('saved')); return; }
         const to = g('eTo').value;
         if (t.range && to && to > e.date) {
           let n = 0;
@@ -1649,19 +2005,19 @@ function openEntry(o = {}) {
             if ((idx().get(d) || []).some(x => x.type === type)) continue;
             p.entries.push({ ...e, id: uid(), date: d }); n++;
           }
-          if (!n) { err.textContent = 'Im Zeitraum liegt kein freier Arbeitstag.'; return; }
-          done(`${n} Tag${n === 1 ? '' : 'e'} ${t.label} eingetragen`);
+          if (!n) { err.textContent = tx('err_range'); return; }
+          done(tx('range_added', { t: t.label, d: daysTxt(n) }));
           return;
         }
         p.entries.push({ ...e, id: uid() });
-        done('Eintrag gespeichert');
+        done(tx('entry_saved'));
       };
       if (ed) {
         g('eDel').onclick = async () => {
-          if (!await confirmBox('', 'Eintrag löschen')) return;
+          if (!await confirmBox('', tx('del_entry'))) return;
           const i = p.entries.indexOf(ed); if (i >= 0) p.entries.splice(i, 1);
           save(); closeSheet(so); render(); if (o.after) o.after();
-          toast('Eintrag gelöscht', { label: 'Widerrufen', fn: () => { p.entries.push(ed); save(); render(); if (o.after) o.after(); } });
+          toast(tx('entry_deleted'), { label: tx('undo'), fn: () => { p.entries.push(ed); save(); render(); if (o.after) o.after(); } });
         };
         g('eAdd').onclick = () => { const d = ed.date; closeSheet(so); later(() => openEntry({ date: d }), 260); };
       }
@@ -1674,8 +2030,8 @@ function openDay(date) {
   const sum = daySummary(date, list, s, todayStr());
   openSheet({
     title: fmtDate(date),
-    body: `<div class="card">${list.map(e => entryRow(e, s)).join('')}<button class="row add" id="dAdd"><span class="pl">${ICON.plus}</span>Eintrag hinzufügen</button></div>
-      <div class="sum"><div class="sum-v rd">${fmtDur(sum.ist)}</div><div class="sum-s">Soll ${fmtDur(sum.soll)} · Tag <span class="${diffCls(sum.diff)}">${fmtDur(sum.diff, true)}</span></div></div>`,
+    body: `<div class="card">${list.map(e => entryRow(e, s)).join('')}<button class="row add" id="dAdd"><span class="pl">${ICON.plus}</span>${tx('add_entry')}</button></div>
+      <div class="sum"><div class="sum-v rd">${fmtDur(sum.ist)}</div><div class="sum-s">${tx('soll')} ${fmtDur(sum.soll)} · ${tx('day')} <span class="${diffCls(sum.diff)}">${fmtDur(sum.diff, true)}</span></div></div>`,
     onMount: (sh, o) => {
       sh.addEventListener('click', ev => { const r = ev.target.closest('[data-id]'); if (r) { closeSheet(o); later(() => openEntry({ id: r.dataset.id }), 260); } });
       $('#dAdd', sh).onclick = () => { closeSheet(o); later(() => openEntry({ date }), 260); };
@@ -1698,33 +2054,34 @@ function monthOptions() {
   return out;
 }
 function openExport() {
-  const opts = monthOptions().map((ym, i) => { const [y, m] = ym.split('-').map(Number); return `<option value="${ym}" ${i === 0 ? 'selected' : ''}>${MONTHS[m - 1]} ${y}</option>`; }).join('');
+  const opts = monthOptions().map((ym, i) => { const [y, m] = ym.split('-').map(Number); return `<option value="${ym}" ${i === 0 ? 'selected' : ''}>${fmtMY(y, m)}</option>`; }).join('');
   openSheet({
-    title: 'Exportieren',
-    body: `<div class="group"><label class="item"><span class="l">Monat</span><select id="xMonth">${opts}</select><span class="chev">${ICON.updown}</span></label></div>
+    title: tx('export'),
+    body: `<div class="group"><label class="item"><span class="l">${tx('month')}</span><select id="xMonth">${opts}</select><span class="chev">${ICON.updown}</span></label></div>
       <div class="group ics mt">
-        <button class="item" id="xPdf">${tile('var(--blue)', ICON.doc)}<span class="l">Stundenzettel als PDF</span>${chev}</button>
-        <button class="item" id="xCsv">${tile('var(--green)', ICON.table)}<span class="l">CSV für diesen Monat</span>${chev}</button>
-        <button class="item" id="xCsvAll">${tile('var(--gray)', ICON.table)}<span class="l">CSV mit allen Einträgen</span>${chev}</button>
+        <button class="item" id="xPdf">${tile('var(--blue)', ICON.doc)}<span class="l">${tx('pdf')}</span>${chev}</button>
+        <button class="item" id="xCsv">${tile('var(--green)', ICON.table)}<span class="l">${tx('csv_month')}</span>${chev}</button>
+        <button class="item" id="xCsvAll">${tile('var(--gray)', ICON.table)}<span class="l">${tx('csv_all')}</span>${chev}</button>
       </div>
-      <div class="gf">PDF: Im Druckfenster oben auf Teilen tippen bzw. „Als PDF sichern“. CSV öffnet sich in Excel oder Numbers.</div>`,
+      <div class="gf">${tx('export_text')}</div>`,
     onMount: sh => {
       $('#xPdf', sh).onclick = () => printMonth($('#xMonth', sh).value);
       $('#xCsv', sh).onclick = () => { const ym = $('#xMonth', sh).value; shareFile(`WorkTime_${fileName()}_${ym}.csv`, 'text/csv;charset=utf-8', csv(P().entries.filter(e => e.date.startsWith(ym)))); };
-      $('#xCsvAll', sh).onclick = () => shareFile(`WorkTime_${fileName()}_alle.csv`, 'text/csv;charset=utf-8', csv(P().entries));
+      $('#xCsvAll', sh).onclick = () => shareFile(`WorkTime_${fileName()}_all.csv`, 'text/csv;charset=utf-8', csv(P().entries));
     },
   });
 }
-const fileName = () => (P().name || 'Profil').replace(/[^\p{L}\p{N}_-]+/gu, '_');
+const fileName = () => (P().name || 'Profile').replace(/[^\p{L}\p{N}_-]+/gu, '_');
 function csv(entries) {
   const s = P().settings;
-  const q = v => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-  const rows = [['Datum', 'Wochentag', 'Typ', 'Beginn', 'Ende', 'Pause (min)', 'Netto', 'Netto (Std.)', 'Soll Tag', 'Notiz']];
+  const SEP = DEC === ',' ? ';' : ',';
+  const q = v => { v = String(v ?? ''); return /[;,"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const rows = [[tx('date'), tx('weekday'), tx('kind'), tx('start'), tx('end'), tx('pause_min_h'), tx('net'), tx('net_h'), tx('target_day'), tx('note')]];
   [...entries].sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || ''))).forEach(e => {
     const cr = creditOf(e, s), d = parseYmd(e.date);
     rows.push([fmtDE(e.date), WD_LONG[d.getDay()], TYPES[e.type].label + (e.half ? ' (½)' : ''), e.start || '', e.end || '', isTimed(e) ? pauseOf(e, s) : '', fmtDur(cr), fmtDec(cr), fmtDur(sollOf(e.date, s)), e.note || '']);
   });
-  return '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+  return '﻿' + rows.map(r => r.map(q).join(SEP)).join('\r\n');
 }
 function printMonth(ym) {
   const p = P(), s = p.settings, ix = idx(), today = todayStr();
@@ -1737,20 +2094,20 @@ function printMonth(ym) {
     vac += list.filter(e => e.type === 'vacation').reduce((a, e) => a + (e.half ? .5 : 1), 0);
     if (list.some(e => e.type === 'sick')) sick++;
     const hol = holName(ds, s.holidays);
-    const types = [...new Set(list.map(e => TYPES[e.type].label + (e.half ? ' ½' : '')))].join(', ') || hol || (sum.missing ? 'fehlt' : '');
+    const types = [...new Set(list.map(e => TYPES[e.type].label + (e.half ? ' ½' : '')))].join(', ') || hol || (sum.missing ? tx('missing') : '');
     const timed = list.filter(isTimed);
     const pz = timed.reduce((a, e) => a + pauseOf(e, s), 0);
     const notes = list.map(e => e.note).filter(Boolean).join('; ');
     const show = sum.has || sum.missing;
-    rows += `<tr class="${s.soll[wd] && !hol ? '' : 'we'}"><td>${WD[wd]}.</td><td>${pad(d)}.${pad(m)}.</td><td>${esc(types)}</td><td>${timed.map(e => e.start).join('<br>')}</td><td>${timed.map(e => e.end).join('<br>')}</td><td class="r">${timed.length ? pz + ' min' : ''}</td><td class="r">${sum.has ? fmtDur(sum.ist) : ''}</td><td class="r">${show && sum.soll ? fmtDur(sum.soll) : ''}</td><td class="r">${show ? fmtDur(sum.diff, true) : ''}</td><td class="nt">${esc(notes)}</td></tr>`;
+    rows += `<tr class="${s.soll[wd] && !hol ? '' : 'we'}"><td>${WD[wd]}</td><td>${fmtShort(ds)}</td><td>${esc(types)}</td><td>${timed.map(e => e.start).join('<br>')}</td><td>${timed.map(e => e.end).join('<br>')}</td><td class="r">${timed.length ? tx('min_n', { m: pz }) : ''}</td><td class="r">${sum.has ? fmtDur(sum.ist) : ''}</td><td class="r">${show && sum.soll ? fmtDur(sum.soll) : ''}</td><td class="r">${show ? fmtDur(sum.diff, true) : ''}</td><td class="nt">${esc(notes)}</td></tr>`;
   }
   const me = `${ym}-${pad(n)}`;
   const saldo = s.startBalance + rangeStats(firstDate(), minStr(me, today)).diff;
-  $('#print').innerHTML = `<div class="ph">${logoSvg()}<div><h1>Stundenzettel ${MONTHS[m - 1]} ${y}</h1><div class="pm">${esc(p.name || 'Work Time')} · erstellt am ${fmtDE(today)}</div></div></div>
-    <table><thead><tr><th>Tag</th><th>Datum</th><th>Art</th><th>Beginn</th><th>Ende</th><th class="r">Pause</th><th class="r">Ist</th><th class="r">Soll</th><th class="r">Diff.</th><th>Notiz</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="psum"><div>Ist gesamt<br><b>${fmtDur(T.ist)}</b></div><div>Soll gesamt<br><b>${fmtDur(T.soll)}</b></div><div>Differenz Monat<br><b>${fmtDur(T.diff, true)}</b></div><div>Überstunden-Saldo<br><b>${fmtDur(saldo, true)}</b></div><div>Urlaub<br><b>${nf(vac)} Tage</b></div><div>Krank<br><b>${sick} Tage</b></div></div>
-    <div class="sig"><div>Datum, Unterschrift Mitarbeiter/in</div><div>Datum, Unterschrift Vorgesetzte/r</div></div>
-    <div class="pf">Erstellt mit Work Time</div>`;
+  $('#print').innerHTML = `<div class="ph">${logoSvg()}<div><h1>${tx('timesheet')} ${fmtMY(y, m)}</h1><div class="pm">${esc(p.name || 'Work Time')} · ${tx('created', { d: fmtDE(today) })}</div></div></div>
+    <table><thead><tr><th>${tx('day')}</th><th>${tx('date')}</th><th>${tx('kind')}</th><th>${tx('start')}</th><th>${tx('end')}</th><th class="r">${tx('pause')}</th><th class="r">${tx('actual')}</th><th class="r">${tx('soll')}</th><th class="r">${tx('diff')}</th><th>${tx('note')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="psum"><div>${tx('actual_total')}<br><b>${fmtDur(T.ist)}</b></div><div>${tx('target_total')}<br><b>${fmtDur(T.soll)}</b></div><div>${tx('diff_month')}<br><b>${fmtDur(T.diff, true)}</b></div><div>${tx('ot_balance')}<br><b>${fmtDur(saldo, true)}</b></div><div>${tx('t_vacation')}<br><b>${daysTxt(vac)}</b></div><div>${tx('t_sick')}<br><b>${daysTxt(sick)}</b></div></div>
+    <div class="sig"><div>${tx('sig_emp')}</div><div>${tx('sig_mgr')}</div></div>
+    <div class="pf">${tx('made_with')}</div>`;
   window.print();
 }
 $('#importFile').addEventListener('change', async ev => {
@@ -1761,23 +2118,23 @@ $('#importFile').addEventListener('change', async ev => {
     const data = raw && raw.app === 'worktime' ? raw.data : raw;
     if (!data || !Array.isArray(data.profiles)) throw new Error('Kein Work-Time-Backup');
     const n = data.profiles.reduce((a, x) => a + (x.entries ? x.entries.length : 0), 0);
-    if (!await confirmBox(`Backup mit ${data.profiles.length} Profil(en) und ${n} Einträgen laden? Die aktuellen Daten auf diesem Gerät werden ersetzt.`, 'Backup laden')) return;
-    DB = migrate(data); DB.ui.onboarded = true; save();
+    if (!await confirmBox(tx('import_q', { p: data.profiles.length, n }), tx('backup_load'))) return;
+    DB = migrate(data); DB.ui.onboarded = true; save(); setupLang();
     while (sheets.length) closeSheet();
-    actKey = ''; render(); toast('Backup geladen');
-  } catch (e) { toast('Datei konnte nicht gelesen werden'); }
+    actKey = ''; render(); toast(tx('backup_loaded'));
+  } catch (e) { toast(tx('file_err')); }
 });
 
 /* ================= Profile ================= */
 function openProfiles() {
-  const rows = DB.profiles.map(p => `<div class="item"><button class="l" data-p="${p.id}" style="display:flex;align-items:center;gap:12px;text-align:left"><span class="mono" style="width:36px;height:36px;font-size:15px">${monogram(p)}</span><span>${esc(p.name || 'Ohne Namen')}<small>${p.entries.length} Einträge${p.clock ? ' · eingestempelt' : ''}</small></span></button>${p.id === DB.active ? `<span class="ck">${ICON.check}</span>` : `<button class="link" style="color:var(--red);font-size:15px" data-del="${p.id}">Löschen</button>`}</div>`).join('');
+  const rows = DB.profiles.map(p => `<div class="item"><button class="l" data-p="${p.id}" style="display:flex;align-items:center;gap:12px;text-align:left"><span class="mono" style="width:36px;height:36px;font-size:15px">${monogram(p)}</span><span>${esc(p.name || tx('no_name'))}<small>${tx('entries_n', { n: p.entries.length })}${p.clock ? ' · ' + tx('clocked_lc') : ''}</small></span></button>${p.id === DB.active ? `<span class="ck">${ICON.check}</span>` : `<button class="link" style="color:var(--red);font-size:15px" data-del="${p.id}">${tx('delete')}</button>`}</div>`).join('');
   openSheet({
-    title: 'Profile',
+    title: tx('profiles'),
     body: `<div class="group">${rows}</div>
-      <div class="gh">Neues Profil</div>
-      <div class="group"><div class="item"><input type="text" class="full" id="pNew" placeholder="Name, z. B. Nebenjob"><button class="link" id="pAdd" style="font-weight:600">Hinzufügen</button></div></div>
-      <div class="gf">Jedes Profil hat eigene Einträge, Sollzeiten und Urlaub.</div>
-      <div class="group mt"><label class="item"><span class="l">Dein Name</span><input type="text" id="pName" value="${esc(P().name)}" placeholder="Name"></label></div>`,
+      <div class="gh">${tx('new_profile')}</div>
+      <div class="group"><div class="item"><input type="text" class="full" id="pNew" placeholder="${tx('profile_ph')}"><button class="link" id="pAdd" style="font-weight:600">${tx('add')}</button></div></div>
+      <div class="gf">${tx('profiles_text')}</div>
+      <div class="group mt"><label class="item"><span class="l">${tx('your_name')}</span><input type="text" id="pName" value="${esc(P().name)}" placeholder="${tx('name')}"></label></div>`,
     onMount: (sh, o) => {
       sh.addEventListener('click', async ev => {
         const sw = ev.target.closest('[data-p]');
@@ -1785,7 +2142,7 @@ function openProfiles() {
         const del = ev.target.closest('[data-del]');
         if (del) {
           const p = DB.profiles.find(x => x.id === del.dataset.del);
-          if (await confirmBox(`Profil „${p.name || 'Ohne Namen'}“ mit ${p.entries.length} Einträgen wird endgültig gelöscht.`, 'Profil löschen')) {
+          if (await confirmBox(tx('del_profile_q', { p: p.name || tx('no_name'), n: p.entries.length }), tx('del_profile'))) {
             DB.profiles = DB.profiles.filter(x => x !== p);
             save(); render(); closeSheet(o); later(openProfiles, 300);
           }
@@ -1797,7 +2154,7 @@ function openProfiles() {
         if (!name) { $('#pNew', sh).focus(); return; }
         const np = newProfile(name);
         np.settings = JSON.parse(JSON.stringify(P().settings)); np.settings.startBalance = 0; np.settings.vacationCarry = {};
-        DB.profiles.push(np); DB.active = np.id; save(); actKey = ''; closeSheet(o); render(); toast(`Profil „${name}“ angelegt`);
+        DB.profiles.push(np); DB.active = np.id; save(); actKey = ''; closeSheet(o); render(); toast(tx('profile_added', { p: name }));
       };
     },
   });
@@ -1805,39 +2162,74 @@ function openProfiles() {
 
 /* ================= Willkommen ================= */
 function openOnboarding() {
-  let days = [1, 2, 3, 4, 5];
-  openSheet({
-    title: '', noDismiss: true, large: true,
-    body: `<div class="ob">${logoSvg()}<h3>Willkommen bei Work Time</h3><p>Stemple deine Arbeitszeit mit einem Tipp und behalte Überstunden und Urlaub im Blick.</p></div>
+  let days = [1, 2, 3, 4, 5], hi = LI, hiT = 0;
+  const langRows = () => LANGS.map(([c, n]) => { const l = langLocal(c); return `<button class="item lg" data-lg="${c}"><span class="l">${esc(n)}${l && l !== n ? `<small>${esc(l)}</small>` : ''}</span><span class="ck">${c === LANG ? ICON.check : ''}</span></button>`; }).join('');
+  const step1 = () => `<div class="ob ob1"><div class="hello" id="oHello">${HELLO[hi]}</div><p id="oLangP">${tx('choose_lang')}</p></div>
+      <div class="group" id="oLangs">${langRows()}</div>
+      <button class="btn primary" id="oNext" style="margin-top:26px">${tx('continue')}</button>
+      <div class="gf" style="text-align:center;margin-top:12px" id="oLangF">${tx('ob_footer')}</div>`;
+  const step2 = () => `<div class="ob">${logoSvg()}<h3>${tx('welcome')}</h3><p>${tx('welcome_text')}</p></div>
       <div class="group">
-        <label class="item"><span class="l">Name</span><input type="text" id="oName" placeholder="Dein Name" maxlength="40"></label>
-        <label class="item"><span class="l">Arbeitszeit pro Tag</span><input type="time" id="oHours" value="08:00"></label>
-        <label class="item"><span class="l">Urlaubstage pro Jahr</span><input type="number" inputmode="decimal" id="oVac" value="30"></label>
-        <label class="item"><span class="l">Bundesland</span><select id="oHol">${stateOptions('')}</select><span class="chev">${ICON.updown}</span></label>
-        <label class="item"><span class="l">Überstunden bisher</span><input type="text" id="oBal" placeholder="0:00"></label>
+        <label class="item"><span class="l">${tx('name')}</span><input type="text" id="oName" placeholder="${tx('your_name')}" maxlength="40"></label>
+        <label class="item"><span class="l">${tx('hours_day')}</span><input type="time" id="oHours" value="08:00"></label>
+        <label class="item"><span class="l">${tx('vac_year')}</span><input type="number" inputmode="decimal" id="oVac" value="30"></label>
+        <label class="item"><span class="l">${tx('state')}</span><select id="oHol">${stateOptions('')}</select><span class="chev">${ICON.updown}</span></label>
+        <label class="item"><span class="l">${tx('ot_sofar')}</span><input type="text" id="oBal" placeholder="0:00"></label>
       </div>
-      <div class="gh">Arbeitstage</div>
+      <div class="gh">${tx('workdays_l')}</div>
       <div class="days" id="oDays">${ORDER.map(wd => `<button class="dayt ${days.includes(wd) ? 'on' : ''}" data-wd="${wd}">${WD[wd]}</button>`).join('')}</div>
       <div class="err" id="oErr"></div>
-      <button class="btn primary" id="oGo" style="margin-top:30px">Weiter</button>
-      <div class="gf" style="text-align:center;margin-top:12px">Alles bleibt auf deinem Gerät. Du kannst es später jederzeit ändern.</div>`,
+      <button class="btn primary" id="oGo" style="margin-top:30px">${tx('continue')}</button>
+      <div class="gf" style="text-align:center;margin-top:12px">${tx('ob_footer')}</div>`;
+  openSheet({
+    title: '', noDismiss: true, large: true, body: step1(),
     onMount: (sh, o) => {
-      $('#oDays', sh).onclick = ev => {
-        const c = ev.target.closest('[data-wd]'); if (!c) return;
-        const wd = +c.dataset.wd; days = days.includes(wd) ? days.filter(x => x !== wd) : [...days, wd];
-        c.classList.toggle('on', days.includes(wd));
+      const body = $('.sh-body', sh);
+      const cycle = () => {
+        const el = $('#oHello', sh); if (!el) { clearInterval(hiT); return; }
+        el.classList.add('out');
+        setTimeout(() => { hi = (hi + 1) % HELLO.length; if (HELLO[hi] === el.textContent) hi = (hi + 1) % HELLO.length; el.textContent = HELLO[hi]; el.classList.remove('out'); }, 340);
       };
-      $('#oGo', sh).onclick = () => {
-        const bal = parseDur($('#oBal', sh).value);
-        if (bal == null) { $('#oErr', sh).textContent = 'Überstunden bitte so eingeben: 5:24 oder -2:00'; return; }
-        const p = P(), s = p.settings, h = toMin($('#oHours', sh).value) || 480;
-        p.name = $('#oName', sh).value.trim();
-        s.soll = [0, 1, 2, 3, 4, 5, 6].map(wd => days.includes(wd) ? h : 0);
-        s.vacationDays = Math.max(0, parseFloat(String($('#oVac', sh).value).replace(',', '.')) || 0);
-        s.startBalance = bal; s.countFrom = todayStr(); s.holidays = $('#oHol', sh).value;
-        DB.ui.onboarded = true; save(); closeSheet(o); render();
-        toast('Alles bereit');
+      hiT = setInterval(cycle, 2200);
+      const step2Mount = () => {
+        $('#oDays', sh).onclick = ev => {
+          const c = ev.target.closest('[data-wd]'); if (!c) return;
+          const wd = +c.dataset.wd; days = days.includes(wd) ? days.filter(x => x !== wd) : [...days, wd];
+          c.classList.toggle('on', days.includes(wd));
+        };
+        $('#oGo', sh).onclick = () => {
+          const bal = parseDur($('#oBal', sh).value);
+          if (bal == null) { $('#oErr', sh).textContent = tx('ob_err'); return; }
+          const p = P(), s = p.settings, h = toMin($('#oHours', sh).value) || 480;
+          p.name = $('#oName', sh).value.trim();
+          s.soll = [0, 1, 2, 3, 4, 5, 6].map(wd => days.includes(wd) ? h : 0);
+          s.vacationDays = Math.max(0, parseFloat(String($('#oVac', sh).value).replace(',', '.')) || 0);
+          s.startBalance = bal; s.countFrom = todayStr(); s.holidays = $('#oHol', sh).value;
+          DB.ui.onboarded = true; save(); closeSheet(o); render();
+          toast(tx('all_set'));
+        };
       };
+      body.addEventListener('click', ev => {
+        const lg = ev.target.closest('[data-lg]');
+        if (lg) {
+          if (lg.dataset.lg === LANG && DB.lang !== 'auto') return;
+          DB.lang = lg.dataset.lg; save(); applyLang();
+          hi = LI; const el = $('#oHello', sh); if (el) el.textContent = HELLO[hi];
+          clearInterval(hiT); hiT = setInterval(cycle, 2200);
+          $('#oLangs', sh).innerHTML = langRows();
+          $('#oNext', sh).textContent = tx('continue'); $('#oLangP', sh).textContent = tx('choose_lang'); $('#oLangF', sh).textContent = tx('ob_footer');
+          return;
+        }
+        if (ev.target.closest('#oNext')) {
+          clearInterval(hiT);
+          body.classList.add('ob-out');
+          setTimeout(() => {
+            body.innerHTML = step2(); sh.scrollTop = 0;
+            body.classList.remove('ob-out'); body.classList.add('ob-in');
+            step2Mount();
+          }, 220);
+        }
+      });
     },
   });
 }
@@ -1879,7 +2271,56 @@ document.addEventListener('keydown', ev => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { actKey = ''; renderData(); } });
 window.addEventListener('storage', ev => { if (ev.key === STORE_KEY) { DB = load(); IDX = null; actKey = ''; render(); } });
 
+
+/* Tab-Leiste: gedrückt halten und ziehen */
+(function tabLens() {
+  const bar = $('.tabbar .in'); if (!bar || !window.PointerEvent) return;
+  const tabs = $$('.tab', bar);
+  let pid = null, x0 = 0, lastX = 0, holdT = 0, on = false, hov = -1, sup = false, supT = 0;
+  const geo = () => { const r = bar.getBoundingClientRect(); return { r, w: (r.width - 8) / 4 }; };
+  const idxAt = x => { const { r, w } = geo(); return Math.max(0, Math.min(3, Math.floor((x - r.left - 4) / w))); };
+  const place = x => {
+    const { r, w } = geo();
+    bar.style.setProperty('--x', Math.max(-6, Math.min(r.width - 8 - w + 6, x - r.left - 4 - w / 2)) + 'px');
+    const i = idxAt(x);
+    if (i !== hov) { hov = i; tabs.forEach((b, k) => b.classList.toggle('hov', k === i)); }
+  };
+  const start = () => {
+    if (on || pid == null) return;
+    on = true; sup = true; clearTimeout(supT);
+    bar.style.setProperty('--x', TABS.indexOf(curTab) * geo().w + 'px');
+    bar.classList.add('lens');
+    try { bar.setPointerCapture(pid); } catch (e) {}
+    requestAnimationFrame(() => { if (on) place(lastX); });
+  };
+  const finish = cancel => {
+    clearTimeout(holdT); pid = null;
+    if (!on) return;
+    on = false;
+    const i = cancel ? TABS.indexOf(curTab) : idxAt(lastX);
+    bar.classList.remove('lens'); tabs.forEach(b => b.classList.remove('hov')); hov = -1;
+    if (TABS[i] !== curTab) setTab(TABS[i]);
+    supT = setTimeout(() => { sup = false; }, 450);
+  };
+  bar.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pid = e.pointerId; x0 = lastX = e.clientX; on = false;
+    clearTimeout(holdT); holdT = setTimeout(start, 260);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (e.pointerId !== pid) return;
+    lastX = e.clientX;
+    if (!on) { if (Math.abs(lastX - x0) > 12) { clearTimeout(holdT); start(); } return; }
+    place(lastX);
+  });
+  bar.addEventListener('pointerup', e => { if (e.pointerId === pid) finish(false); });
+  bar.addEventListener('pointercancel', e => { if (e.pointerId === pid) finish(true); });
+  bar.addEventListener('click', e => { if (sup) { sup = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  bar.addEventListener('contextmenu', e => e.preventDefault());
+})();
+
 /* ================= Start ================= */
+setupLang();
 render();
 function hideSplash() {
   const sp = $('#splash');
