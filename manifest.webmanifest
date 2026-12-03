@@ -1,7 +1,7 @@
 {
   "name": "Work Time",
   "short_name": "Work Time",
-  "description": "Arbeitszeit stempeln, Überstunden und Urlaub im Blick – kostenlos und offline.",
+  "description": "Arbeitszeit stempeln, Überstunden und Urlaub im Blick – kostenlos und offline. · Clock in, track overtime and vacation – free and offline.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
