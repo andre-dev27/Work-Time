@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2C55"/>
+      <stop offset="1" stop-color="#0D0E1C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="512" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5A4E" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="760" y1="180" x2="230" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC547"/>
+      <stop offset="0.45" stop-color="#FF6B3D"/>
+      <stop offset="1" stop-color="#FF2E7E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="420" fill="url(#glow)"/>
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="76"/>
+  <path d="M512 212 A300 300 0 1 1 212 512" fill="none" stroke="url(#arc)" stroke-width="76" stroke-linecap="round"/>
+  <g stroke="#FFFFFF" stroke-width="62" stroke-linecap="round" fill="none">
+    <line x1="512" y1="512" x2="413" y2="413"/>
+    <line x1="512" y1="512" x2="650" y2="347"/>
+  </g>
+  <circle cx="512" cy="512" r="46" fill="#FFFFFF"/>
+  <circle cx="512" cy="512" r="18" fill="#FF6B3D"/>
+</svg>
