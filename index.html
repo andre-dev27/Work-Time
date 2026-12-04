@@ -370,6 +370,11 @@ button.item:active{background:var(--press);transition:none}
 :root{--sat:calc(env(safe-area-inset-top) + 12px);--lensbg:rgba(255,255,255,.13);--lensshadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.18)}
 [data-theme=light]{--lensbg:rgba(255,255,255,.6);--lensshadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.08)}
 .ob1{padding-top:30px}
+.tlink{display:flex;justify-content:center;flex-wrap:wrap;column-gap:4px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
+.chip{padding:8px 14px;border-radius:999px;background:var(--fill2);color:var(--label);font-size:15px;font-weight:500;letter-spacing:-.24px;transition:transform .25s var(--ease-snappy),background .2s,color .2s}
+.chip:active{transform:scale(.93)}
+.chip.on{background:var(--blue);color:#fff}
 .item.lg{min-height:56px}
 .dayt{font-size:14px;letter-spacing:-.3px;display:grid;place-items:center;padding:0;text-align:center}
 
@@ -742,6 +747,15 @@ const TX = {
 "all_set":["Alles bereit", "All set", "Tout est prêt", "Tutto pronto", "Todo listo", "Alles klaar", "Alt klar", "Tudo pronto", "Gotowe", "Her şey hazır", "Всё готово", "一切就绪"],
 "choose_lang":["Sprache wählen", "Choose Language", "Choisir la langue", "Scegli la lingua", "Elige el idioma", "Kies taal", "Vælg sprog", "Escolha o idioma", "Wybierz język", "Dil seç", "Выбери язык", "选择语言"],
 "device_lang":["Sprache des iPhones", "iPhone language", "Langue de l’iPhone", "Lingua dell’iPhone", "Idioma del iPhone", "Taal van iPhone", "iPhonens sprog", "Idioma do iPhone", "Język iPhone’a", "iPhone dili", "Язык iPhone", "iPhone 语言"],
+"in_time":["Mit Uhrzeit einstempeln", "Clock in at a set time", "Pointer avec une heure", "Timbra con orario", "Fichar con hora", "Inklokken met tijd", "Stempl ind med tidspunkt", "Registrar entrada com horário", "Odbij wejście z godziną", "Saat seçerek giriş yap", "Начать смену с указанием времени", "按指定时间上班打卡"],
+"out_time":["Mit Uhrzeit ausstempeln", "Clock out at a set time", "Pointer le départ avec une heure", "Timbra uscita con orario", "Fichar salida con hora", "Uitklokken met tijd", "Stempl ud med tidspunkt", "Registrar saída com horário", "Odbij wyjście z godziną", "Saat seçerek çıkış yap", "Завершить смену с указанием времени", "按指定时间下班打卡"],
+"arrived":["Gekommen um", "Arrived at", "Arrivé à", "Arrivato alle", "Llegada", "Aangekomen om", "Mødt kl.", "Chegada", "Przyjście", "Geliş saati", "Пришёл в", "到达时间"],
+"left_at":["Gegangen um", "Left at", "Parti à", "Uscito alle", "Salida", "Vertrokken om", "Gået kl.", "Saída", "Wyjście", "Çıkış saati", "Ушёл в", "离开时间"],
+"ago_m":["vor {m} Min.", "{m} min ago", "il y a {m} min", "{m} min fa", "hace {m} min", "{m} min geleden", "{m} min siden", "há {m} min", "{m} min temu", "{m} dk önce", "{m} мин назад", "{m} 分钟前"],
+"now":["Jetzt", "Now", "Maintenant", "Adesso", "Ahora", "Nu", "Nu", "Agora", "Teraz", "Şimdi", "Сейчас", "现在"],
+"in_time_text":["Die Zeit läuft ab dieser Uhrzeit. Liegt sie nach der aktuellen Uhrzeit, zählt sie für gestern (Nachtschicht).", "Your time runs from this moment. A time later than now counts as yesterday (night shift).", "Le temps est compté à partir de cette heure. Une heure postérieure à maintenant compte pour hier (service de nuit).", "Il tempo parte da quest’ora. Un orario successivo ad adesso vale per ieri (turno di notte).", "El tiempo cuenta desde esta hora. Una hora posterior a la actual cuenta como ayer (turno de noche).", "De tijd loopt vanaf dit moment. Een tijd later dan nu telt voor gisteren (nachtdienst).", "Tiden løber fra dette tidspunkt. Et tidspunkt senere end nu tæller som i går (nattevagt).", "O tempo conta a partir deste horário. Um horário depois de agora conta como ontem (turno da noite).", "Czas liczy się od tej godziny. Godzina późniejsza niż teraz liczy się jako wczoraj (nocna zmiana).", "Süre bu saatten itibaren işler. Şu andan sonraki bir saat dün sayılır (gece vardiyası).", "Время идёт с этого момента. Время позже текущего считается вчерашним (ночная смена).", "从该时间开始计时。晚于当前时间则算作昨天（夜班）。"],
+"out_time_text":["Früher gegangen und konntest nicht direkt stempeln? Stell hier die Uhrzeit ein.", "Left earlier and couldn’t clock out right away? Set the time here.", "Parti plus tôt sans pouvoir pointer ? Réglez l’heure ici.", "Sei uscito prima e non hai potuto timbrare? Imposta qui l’orario.", "¿Saliste antes y no pudiste fichar? Ajusta aquí la hora.", "Eerder weggegaan en niet direct uitgeklokt? Stel hier de tijd in.", "Gik du tidligere og kunne ikke stemple ud med det samme? Indstil tidspunktet her.", "Saiu mais cedo e não registrou na hora? Ajuste o horário aqui.", "Wyszedłeś wcześniej i nie odbiłeś od razu? Ustaw tu godzinę.", "Daha erken çıktın ve hemen kaydedemedin mi? Saati buradan ayarla.", "Ушёл раньше и не отметился сразу? Укажи время здесь.", "提前离开但没来得及打卡？在此设置时间。"],
+"err_time_future":["Diese Uhrzeit liegt in der Zukunft.", "This time is in the future.", "Cette heure est dans le futur.", "Quest’orario è nel futuro.", "Esa hora está en el futuro.", "Deze tijd ligt in de toekomst.", "Tidspunktet ligger i fremtiden.", "Esse horário está no futuro.", "Ta godzina jest w przyszłości.", "Bu saat gelecekte.", "Это время в будущем.", "该时间在未来。"],
 "close":["Schließen", "Close", "Fermer", "Chiudi", "Cerrar", "Sluiten", "Luk", "Fechar", "Zamknij", "Kapat", "Закрыть", "关闭"],
 "save":["Sichern", "Save", "Enregistrer", "Salva", "Guardar", "Bewaar", "Gem", "Salvar", "Zapisz", "Kaydet", "Сохранить", "保存"],
 "back":["Zurück", "Back", "Retour", "Indietro", "Atrás", "Terug", "Tilbage", "Voltar", "Wstecz", "Geri", "Назад", "返回"],
@@ -1387,7 +1401,7 @@ function renderTodayLive() {
       : key === 'run'
         ? `<button class="btn secondary" data-act="pause">${ICON.pause}${tx('pause')}</button><button class="btn primary" data-act="out">${tx('clock_out')}</button>`
         : `<button class="btn secondary" data-act="out">${tx('clock_out')}</button><button class="btn primary" data-act="resume">${ICON.play}${tx('resume')}</button>`;
-    $('#tLink').innerHTML = key === 'idle' ? '' : `<button data-act="editClock">${tx('change_start')}</button>`;
+    $('#tLink').innerHTML = key === 'idle' ? `<button data-act="inAt">${tx('in_time')}</button>` : `<button data-act="editClock">${tx('change_start')}</button><button data-act="outAt">${tx('out_time')}</button>`;
   }
   $('#tabLive').hidden = !k;
 }
@@ -1858,18 +1872,23 @@ function tick() {
 }
 
 /* ================= Stempeluhr ================= */
-function stampIn() {
+function stampIn(at) {
   const p = P(); if (p.clock) return;
-  p.clock = { start: new Date().toISOString(), pauses: [] };
+  const d = at instanceof Date ? at : new Date();
+  p.clock = { start: d.toISOString(), pauses: [] };
   save(); render();
-  toast(tx('in_at', { t: hm(new Date()) }));
+  toast(tx('in_at', { t: hm(d) }));
 }
 function pauseStart() { const p = P(); if (!p.clock) return; p.clock.pauses.push({ start: new Date().toISOString(), end: null }); save(); render(); }
 function pauseEnd() { const p = P(); if (!p.clock) return; for (const q of p.clock.pauses) if (!q.end) q.end = new Date().toISOString(); save(); render(); }
-function stampOut() {
+function trimPauses(c, end) {
+  c.pauses = c.pauses.filter(q => +new Date(q.start) < +end);
+  for (const q of c.pauses) if (!q.end || +new Date(q.end) > +end) q.end = end.toISOString();
+}
+function stampOut(at) {
   const p = P(), s = p.settings, c = p.clock; if (!c) return;
-  const now = new Date();
-  for (const q of c.pauses) if (!q.end) q.end = now.toISOString();
+  const now = at instanceof Date ? at : new Date();
+  trimPauses(c, now);
   const k = clockCalc(p, +now), sd = new Date(c.start);
   if (k.grossMin < 1) { p.clock = null; save(); render(); toast(tx('under_min')); return; }
   const e = { id: uid(), date: ymd(sd), type: 'work', start: hm(sd), end: hm(now), pause: null, note: '' };
@@ -1902,6 +1921,64 @@ function editClock() {
           p.clock = null; save(); closeSheet(o); render(); toast(tx('discarded'));
         }
       };
+    },
+  });
+}
+
+function clockAtSheet(isIn) {
+  const p = P(), s = p.settings;
+  if (isIn ? p.clock : !p.clock) return;
+  const now0 = new Date();
+  openSheet({
+    title: tx(isIn ? 'clock_in' : 'clock_out'), save: 'kSave',
+    body: `<div class="group"><label class="item"><span class="l">${tx(isIn ? 'arrived' : 'left_at')}</span><input type="time" id="kTime" value="${hm(now0)}"></label></div>
+      <div class="chips" id="kChips"><button class="chip on" data-m="0">${tx('now')}</button>${[5, 10, 15, 30].map(m => `<button class="chip" data-m="${m}">${tx('ago_m', { m })}</button>`).join('')}</div>
+      <div class="sum"><div class="sum-v rd" id="kSum"></div><div class="sum-s" id="kSub"></div></div>
+      <div class="err" id="kErr"></div>
+      <button class="btn primary" id="kGo" style="margin-top:16px">${isIn ? ICON.play : ''}${tx(isIn ? 'clock_in' : 'clock_out')}</button>
+      <div class="gf" style="text-align:center;margin-top:12px">${tx(isIn ? 'in_time_text' : 'out_time_text')}</div>`,
+    onMount: (sh, o) => {
+      const inp = $('#kTime', sh), err = $('#kErr', sh);
+      const resolve = () => {
+        const v = inp.value; if (!/^\d{1,2}:\d{2}/.test(v)) return null;
+        const [hh, mm] = v.split(':').map(Number), n = new Date();
+        if (isIn) { const d = new Date(n); d.setHours(hh, mm, 0, 0); if (+d > +n + 60e3) d.setDate(d.getDate() - 1); return d; }
+        const st = new Date(p.clock.start), d = new Date(st); d.setHours(hh, mm, 0, 0);
+        if (+d <= +st) d.setDate(d.getDate() + 1);
+        return d;
+      };
+      const update = () => {
+        const d = resolve(), n = Date.now(); err.textContent = '';
+        if (!d) { $('#kSum', sh).textContent = '–'; $('#kSub', sh).textContent = ''; return null; }
+        if (isIn) {
+          $('#kSum', sh).textContent = hm(d);
+          $('#kSub', sh).textContent = `${ymd(d) === todayStr() ? tx('today') : tx('yesterday')} · ${tx('present', { d: fmtDur(Math.max(0, Math.floor((n - d) / 6e4))) })}`;
+        } else {
+          if (+d > n + 60e3) { $('#kSum', sh).textContent = '–'; $('#kSub', sh).textContent = ''; err.textContent = tx('err_time_future'); return null; }
+          const c2 = { start: p.clock.start, pauses: p.clock.pauses.map(q => ({ ...q })) };
+          trimPauses(c2, d);
+          const k = clockCalc({ clock: c2, settings: s }, +d);
+          $('#kSum', sh).innerHTML = `${fmtDur(Math.floor(k.net))}<span style="font-size:17px;color:var(--label2);font-weight:500;letter-spacing:-.4px"> ${tx('h')}</span>`;
+          $('#kSub', sh).textContent = `${hm(new Date(p.clock.start))} – ${hm(d)} · ${tx('break_m', { m: Math.round(k.pauseMin) })}`;
+        }
+        return d;
+      };
+      const chips = $('#kChips', sh);
+      const mark = m => chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.m === String(m)));
+      chips.onclick = ev => {
+        const c = ev.target.closest('[data-m]'); if (!c) return;
+        inp.value = hm(new Date(Date.now() - c.dataset.m * 6e4)); mark(c.dataset.m); update();
+      };
+      inp.addEventListener('input', () => { mark(-1); update(); });
+      inp.addEventListener('change', () => { mark(-1); update(); });
+      const go = () => {
+        const d = update(); if (!d) { if (!err.textContent) err.textContent = tx('err_dt'); return; }
+        closeSheet(o);
+        const fresh = Math.abs(Date.now() - d) < 60e3;
+        if (isIn) stampIn(fresh ? undefined : d); else stampOut(fresh ? undefined : d);
+      };
+      $('#kGo', sh).onclick = go; $('#kSave', sh).onclick = go;
+      update();
     },
   });
 }
@@ -2347,7 +2424,7 @@ function openOnboarding() {
 }
 
 /* ================= Ereignisse ================= */
-const ACT = { in: stampIn, out: stampOut, pause: pauseStart, resume: pauseEnd, editClock, add: () => openEntry({}), export: openExport, profiles: openProfiles, back: popPage, vacPage: openVacationPage };
+const ACT = { in: () => stampIn(), out: () => stampOut(), inAt: () => clockAtSheet(true), outAt: () => clockAtSheet(false), pause: pauseStart, resume: pauseEnd, editClock, add: () => openEntry({}), export: openExport, profiles: openProfiles, back: popPage, vacPage: openVacationPage };
 document.addEventListener('click', ev => {
   const a = ev.target.closest('[data-act]');
   if (a && ACT[a.dataset.act]) { ACT[a.dataset.act](); return; }
