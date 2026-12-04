@@ -370,6 +370,54 @@ button.item:active{background:var(--press);transition:none}
 :root{--sat:calc(env(safe-area-inset-top) + 12px);--lensbg:rgba(255,255,255,.13);--lensshadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.18)}
 [data-theme=light]{--lensbg:rgba(255,255,255,.6);--lensshadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.08)}
 .ob1{padding-top:30px}
+.left{display:grid;grid-template-columns:1fr 1fr;margin:16px auto 0;max-width:440px;background:var(--card);border-radius:22px;overflow:hidden}
+.left[hidden]{display:none}
+.left.one{grid-template-columns:1fr}
+.lf-c{padding:12px 12px 11px;text-align:center;min-width:0}
+.lf-c[hidden]{display:none}
+.lf-c+.lf-c{border-left:.5px solid var(--sep)}
+.lf-v{font-size:28px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lf-v.lfok{color:var(--green)}
+.lf-s{font-size:12px;color:var(--label2);min-height:15px;margin-top:1px;letter-spacing:-.05px}
+
+.obtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:34px;margin:-6px 0 4px}
+.obback{justify-self:start;display:flex;align-items:center;gap:2px;color:var(--blue);font-size:17px;letter-spacing:-.4px;padding:6px 8px 6px 0}
+.obback svg{width:18px;height:18px}
+.obdots{display:flex;gap:7px;align-items:center}
+.obdots i{width:7px;height:7px;border-radius:4px;background:var(--fill);transition:width .45s var(--ease-smooth),background .3s}
+.obdots i.on{width:22px;background:var(--blue)}
+.obdots i.done{background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.obic{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;margin:10px auto 16px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.obic svg{width:34px;height:34px}
+.obskip{display:block;margin:14px auto 0;color:var(--blue);font-size:16px;padding:8px 16px}
+.sh-body.ob-out-back{opacity:0;transform:translateX(24px);transition:opacity .2s ease,transform .22s ease}
+.sh-body.ob-back{animation:obBack .55s var(--ease-smooth) both}
+@keyframes obBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+
+/* Feinschliff */
+.rc{display:inline-block;position:relative}
+.rc .ro{position:absolute;left:0;top:0;animation:rOut .42s var(--ease-smooth) forwards}
+.rc .ri{display:inline-block;animation:rIn .52s var(--ease-smooth) both}
+.rc.dn .ro{animation-name:rOutD}.rc.dn .ri{animation-name:rInD}
+@keyframes rIn{from{opacity:0;transform:translateY(.42em) scale(.92);filter:blur(3px)}}
+@keyframes rOut{to{opacity:0;transform:translateY(-.42em) scale(.92);filter:blur(3px)}}
+@keyframes rInD{from{opacity:0;transform:translateY(-.42em) scale(.92);filter:blur(3px)}}
+@keyframes rOutD{to{opacity:0;transform:translateY(.42em) scale(.92);filter:blur(3px)}}
+.ring{isolation:isolate}
+.ring::before{content:'';position:absolute;inset:4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(10,132,255,.26),rgba(10,132,255,0));opacity:0;transform:scale(.9);transition:opacity .9s ease,transform .9s var(--ease-smooth);pointer-events:none}
+.ring.glow::before{opacity:1;transform:scale(1);animation:breathe 3.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45;transform:scale(1.08)}}
+.ring.pop{animation:ringPop .8s var(--ease-bouncy)}
+@keyframes ringPop{30%{transform:scale(1.045)}}
+.morph{animation:btnIn .6s var(--ease-bouncy) both}
+@keyframes btnIn{from{opacity:0;transform:scale(.86)}}
+#tStatus.swap{animation:swap .5s var(--ease-smooth)}
+@keyframes swap{from{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+.row.flash{animation:flash 1.7s ease-out}
+@keyframes flash{0%,22%{background:rgba(10,132,255,.22)}}
+.appear{animation:appear .45s var(--ease-smooth)}
+@keyframes appear{from{opacity:0;transform:translateY(-8px)}}
+
 .tlink{display:flex;justify-content:center;flex-wrap:wrap;column-gap:4px}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
 .chip{padding:8px 14px;border-radius:999px;background:var(--fill2);color:var(--label);font-size:15px;font-weight:500;letter-spacing:-.24px;transition:transform .25s var(--ease-snappy),background .2s,color .2s}
@@ -446,6 +494,7 @@ button.item:active{background:var(--press);transition:none}
     </div>
     <div class="status" id="tStatus"></div>
     <div class="meta" id="tMeta"></div>
+    <div class="left" id="tLeft" hidden></div>
     <div class="actions" id="tActions"></div>
     <div class="tlink" id="tLink"></div>
     <div class="sh" data-t="this_week">Diese Woche</div>
@@ -642,7 +691,7 @@ const TX = {
 "break_day":["Pause pro Arbeitstag", "Break per workday", "Pause par jour", "Pausa al giorno", "Pausa por día", "Pauze per werkdag", "Pause pr. arbejdsdag", "Pausa por dia", "Przerwa na dzień", "Günlük mola", "Перерыв в день", "每日休息"],
 "fixed_text":["Wird von jedem Arbeitseintrag abgezogen, außer du trägst die Pause selbst ein.", "Deducted from every work entry unless you enter the break yourself.", "Déduite de chaque entrée, sauf si vous saisissez la pause vous-même.", "Detratta da ogni registrazione, a meno che non inserisci tu la pausa.", "Se descuenta de cada registro, salvo que introduzcas la pausa tú mismo.", "Wordt van elke registratie afgetrokken, tenzij je de pauze zelf invoert.", "Trækkes fra hver registrering, medmindre du selv angiver pausen.", "Descontada de cada registro, a menos que você informe a pausa.", "Odejmowana od każdego wpisu, chyba że sam wpiszesz przerwę.", "Molayı kendin girmedikçe her kayıttan düşülür.", "Вычитается из каждой записи, если не указать перерыв вручную.", "每条工作记录都会扣除，除非你手动填写休息。"],
 "none_text":["Es wird nur abgezogen, was du stempelst oder im Eintrag angibst.", "Only breaks you log or enter are deducted.", "Seules les pauses pointées ou saisies sont déduites.", "Vengono detratte solo le pause timbrate o inserite.", "Solo se descuentan las pausas fichadas o introducidas.", "Alleen geklokte of ingevoerde pauzes worden afgetrokken.", "Kun stemplede eller indtastede pauser trækkes fra.", "Só são descontadas pausas registradas ou informadas.", "Odejmowane są tylko odbite lub wpisane przerwy.", "Yalnızca kaydettiğin veya girdiğin molalar düşülür.", "Вычитаются только отмеченные или введённые перерывы.", "仅扣除打卡或填写的休息。"],
-"hol_text":["Gesetzliche Feiertage (Deutschland) sind automatisch frei und werden beim Urlaub übersprungen. Arbeitest du an einem Feiertag, zählt alles als Überstunden.", "Public holidays (Germany) are days off automatically and are skipped for vacation. Work on a holiday counts as overtime.", "Les jours fériés (Allemagne) sont chômés automatiquement et ignorés pour les congés. Le travail un jour férié compte en heures sup.", "I festivi (Germania) sono liberi in automatico e saltati per le ferie. Il lavoro nei festivi conta come straordinario.", "Los festivos (Alemania) son libres automáticamente y se omiten en las vacaciones. Trabajar en festivo cuenta como horas extra.", "Feestdagen (Duitsland) zijn automatisch vrij en worden bij vakantie overgeslagen. Werken op een feestdag telt als overuren.", "Helligdage (Tyskland) er automatisk fri og springes over ved ferie. Arbejde på en helligdag tæller som overarbejde.", "Feriados (Alemanha) são folga automática e ignorados nas férias. Trabalho em feriado conta como hora extra.", "Święta (Niemcy) są automatycznie wolne i pomijane przy urlopie. Praca w święto liczy się jako nadgodziny.", "Resmî tatiller (Almanya) otomatik olarak izinlidir ve izinde atlanır. Tatilde çalışma fazla mesai sayılır.", "Праздники (Германия) автоматически выходные и пропускаются в отпуске. Работа в праздник считается переработкой.", "法定节假日（德国）自动休息，休假时会跳过。节假日工作计为加班。"],
+"hol_text":["Gesetzliche Feiertage sind automatisch frei und werden beim Urlaub übersprungen. Arbeitest du an einem Feiertag, zählt alles als Überstunden.", "Public holidays are days off automatically and are skipped for vacation. Work on a holiday counts as overtime.", "Les jours fériés sont chômés automatiquement et ignorés pour les congés. Le travail un jour férié compte en heures sup.", "I festivi sono liberi in automatico e saltati per le ferie. Il lavoro nei festivi conta come straordinario.", "Los festivos son libres automáticamente y se omiten en las vacaciones. Trabajar en festivo cuenta como horas extra.", "Feestdagen zijn automatisch vrij en worden bij vakantie overgeslagen. Werken op een feestdag telt als overuren.", "Helligdage er automatisk fri og springes over ved ferie. Arbejde på en helligdag tæller som overarbejde.", "Feriados são folga automática e ignorados nas férias. Trabalho em feriado conta como hora extra.", "Święta są automatycznie wolne i pomijane przy urlopie. Praca w święto liczy się jako nadgodziny.", "Resmî tatiller otomatik olarak izinlidir ve izinde atlanır. Tatilde çalışma fazla mesai sayılır.", "Праздники автоматически выходные и пропускаются в отпуске. Работа в праздник считается переработкой.", "法定节假日自动休息，休假时会跳过。节假日工作计为加班。"],
 "start_bal":["Startsaldo", "Starting Balance", "Solde initial", "Saldo iniziale", "Saldo inicial", "Beginsaldo", "Startsaldo", "Saldo inicial", "Saldo początkowe", "Başlangıç bakiyesi", "Начальный баланс", "初始余额"],
 "ot_text1":["Überstunden, die du schon vorher hattest, z. B. aus einer anderen App. Auch negativ möglich, z. B. -2:30.", "Overtime you already had, e.g. from another app. Can be negative, e.g. -2:30.", "Heures sup. déjà acquises, p. ex. d’une autre app. Peut être négatif, p. ex. -2:30.", "Straordinari già accumulati, ad es. da un’altra app. Anche negativi, ad es. -2:30.", "Horas extra que ya tenías, p. ej. de otra app. También negativo, p. ej. -2:30.", "Overuren die je al had, bv. uit een andere app. Ook negatief, bv. -2:30.", "Overarbejde du allerede havde, f.eks. fra en anden app. Kan være negativt, f.eks. -2:30.", "Horas extras que você já tinha, p. ex. de outro app. Pode ser negativo, p. ex. -2:30.", "Nadgodziny, które już masz, np. z innej aplikacji. Może być ujemne, np. -2:30.", "Daha önceki fazla mesain, ör. başka bir uygulamadan. Negatif olabilir, ör. -2:30.", "Переработка, накопленная ранее, например в другом приложении. Может быть отрицательной, например -2:30.", "之前已有的加班，例如来自其他应用。可为负数，例如 -2:30。"],
 "missing_minus":["Tage ohne Eintrag als Minus", "Count days without entry as minus", "Jours sans entrée en négatif", "Giorni senza registrazione in negativo", "Días sin registro en negativo", "Dagen zonder registratie als min", "Dage uden registrering som minus", "Dias sem registro como negativo", "Dni bez wpisu na minus", "Kayıtsız günler eksi", "Дни без записи в минус", "无记录日计为负"],
@@ -756,6 +805,48 @@ const TX = {
 "in_time_text":["Die Zeit läuft ab dieser Uhrzeit. Liegt sie nach der aktuellen Uhrzeit, zählt sie für gestern (Nachtschicht).", "Your time runs from this moment. A time later than now counts as yesterday (night shift).", "Le temps est compté à partir de cette heure. Une heure postérieure à maintenant compte pour hier (service de nuit).", "Il tempo parte da quest’ora. Un orario successivo ad adesso vale per ieri (turno di notte).", "El tiempo cuenta desde esta hora. Una hora posterior a la actual cuenta como ayer (turno de noche).", "De tijd loopt vanaf dit moment. Een tijd later dan nu telt voor gisteren (nachtdienst).", "Tiden løber fra dette tidspunkt. Et tidspunkt senere end nu tæller som i går (nattevagt).", "O tempo conta a partir deste horário. Um horário depois de agora conta como ontem (turno da noite).", "Czas liczy się od tej godziny. Godzina późniejsza niż teraz liczy się jako wczoraj (nocna zmiana).", "Süre bu saatten itibaren işler. Şu andan sonraki bir saat dün sayılır (gece vardiyası).", "Время идёт с этого момента. Время позже текущего считается вчерашним (ночная смена).", "从该时间开始计时。晚于当前时间则算作昨天（夜班）。"],
 "out_time_text":["Früher gegangen und konntest nicht direkt stempeln? Stell hier die Uhrzeit ein.", "Left earlier and couldn’t clock out right away? Set the time here.", "Parti plus tôt sans pouvoir pointer ? Réglez l’heure ici.", "Sei uscito prima e non hai potuto timbrare? Imposta qui l’orario.", "¿Saliste antes y no pudiste fichar? Ajusta aquí la hora.", "Eerder weggegaan en niet direct uitgeklokt? Stel hier de tijd in.", "Gik du tidligere og kunne ikke stemple ud med det samme? Indstil tidspunktet her.", "Saiu mais cedo e não registrou na hora? Ajuste o horário aqui.", "Wyszedłeś wcześniej i nie odbiłeś od razu? Ustaw tu godzinę.", "Daha erken çıktın ve hemen kaydedemedin mi? Saati buradan ayarla.", "Ушёл раньше и не отметился сразу? Укажи время здесь.", "提前离开但没来得及打卡？在此设置时间。"],
 "err_time_future":["Diese Uhrzeit liegt in der Zukunft.", "This time is in the future.", "Cette heure est dans le futur.", "Quest’orario è nel futuro.", "Esa hora está en el futuro.", "Deze tijd ligt in de toekomst.", "Tidspunktet ligger i fremtiden.", "Esse horário está no futuro.", "Ta godzina jest w przyszłości.", "Bu saat gelecekte.", "Это время в будущем.", "该时间在未来。"],
+"school_auto":["Berufsschule", "Vocational School", "École professionnelle", "Scuola professionale", "Escuela profesional", "Beroepsschool", "Erhvervsskole", "Escola técnica", "Szkoła zawodowa", "Meslek okulu", "Учебные дни", "职业学校"],
+"school_toggle":["Schultage automatisch eintragen", "Add school days automatically", "Ajouter les jours d’école automatiquement", "Inserisci i giorni di scuola automaticamente", "Añadir días de escuela automáticamente", "Schooldagen automatisch toevoegen", "Tilføj skoledage automatisk", "Adicionar dias de aula automaticamente", "Dodawaj dni szkoły automatycznie", "Okul günlerini otomatik ekle", "Добавлять учебные дни автоматически", "自动添加上学日"],
+"rhythm":["Rhythmus", "Pattern", "Rythme", "Cadenza", "Ritmo", "Ritme", "Rytme", "Ritmo", "Rytm", "Düzen", "Ритм", "规律"],
+"every_week":["Jede Woche", "Every week", "Chaque semaine", "Ogni settimana", "Cada semana", "Elke week", "Hver uge", "Toda semana", "Co tydzień", "Her hafta", "Каждую неделю", "每周相同"],
+"alternating":["Abwechselnd", "Alternating", "En alternance", "Alternata", "Alterna", "Afwisselend", "Skiftevis", "Alternado", "Naprzemiennie", "Dönüşümlü", "Чередуя", "隔周交替"],
+"school_days":["Schultage", "School days", "Jours d’école", "Giorni di scuola", "Días de escuela", "Schooldagen", "Skoledage", "Dias de aula", "Dni szkoły", "Okul günleri", "Учебные дни", "上学日"],
+"week_a":["Woche A", "Week A", "Semaine A", "Settimana A", "Semana A", "Week A", "Uge A", "Semana A", "Tydzień A", "A haftası", "Неделя А", "A 周"],
+"week_b":["Woche B", "Week B", "Semaine B", "Settimana B", "Semana B", "Week B", "Uge B", "Semana B", "Tydzień B", "B haftası", "Неделя Б", "B 周"],
+"this_week_is":["Diese Woche ({w}) ist", "This week ({w}) is", "Cette semaine ({w}) est", "Questa settimana ({w}) è", "Esta semana ({w}) es", "Deze week ({w}) is", "Denne uge ({w}) er", "Esta semana ({w}) é", "Ten tydzień ({w}) to", "Bu hafta ({w})", "Эта неделя ({w}) —", "本周（{w}）是"],
+"school_text":["An Schultagen ohne anderen Eintrag wird automatisch „Schule“ mit deiner Sollzeit eingetragen. An Feiertagen ist keine Schule. Stempelst du an einem Schultag ein oder trägst etwas anderes ein, zum Beispiel in den Ferien, wird der Schultag ersetzt.", "On school days without another entry, “School” is added automatically with your target hours. There’s no school on public holidays. If you clock in or add something else on a school day, e.g. during school holidays, the school day is replaced.", "Les jours d’école sans autre entrée, « École » est ajouté automatiquement avec votre temps prévu. Pas d’école les jours fériés. Si vous pointez ou ajoutez autre chose un jour d’école, p. ex. pendant les vacances, le jour d’école est remplacé.", "Nei giorni di scuola senza altre registrazioni viene inserito automaticamente «Scuola» con il tuo orario previsto. Nei festivi non c’è scuola. Se timbri o inserisci altro in un giorno di scuola, ad es. durante le vacanze, il giorno di scuola viene sostituito.", "Los días de escuela sin otro registro se añade «Escuela» automáticamente con tu jornada prevista. En festivos no hay escuela. Si fichas o añades otra cosa un día de escuela, p. ej. en vacaciones, se reemplaza el día de escuela.", "Op schooldagen zonder andere registratie wordt automatisch ‘School’ met je werktijd toegevoegd. Op feestdagen is er geen school. Klok je in of voeg je iets anders toe op een schooldag, bv. in de vakantie, dan wordt de schooldag vervangen.", "På skoledage uden anden registrering tilføjes “Skole” automatisk med din normtid. På helligdage er der ingen skole. Stempler du ind eller tilføjer noget andet på en skoledag, f.eks. i ferien, erstattes skoledagen.", "Em dias de aula sem outro registro, “Escola” é adicionado automaticamente com sua jornada prevista. Em feriados não há aula. Se registrar entrada ou adicionar outra coisa num dia de aula, p. ex. nas férias, o dia de aula é substituído.", "W dni szkoły bez innego wpisu automatycznie dodawana jest „Szkoła” z Twoim wymiarem czasu. W święta nie ma szkoły. Jeśli odbijesz wejście lub dodasz coś innego w dzień szkoły, np. w ferie, dzień szkoły zostanie zastąpiony.", "Başka kaydı olmayan okul günlerine hedef sürenle otomatik olarak “Okul” eklenir. Resmî tatillerde okul yoktur. Bir okul gününde giriş yaparsan veya başka bir şey eklersen, ör. tatilde, okul günü değiştirilir.", "В учебные дни без других записей автоматически добавляется «Учёба» с твоей нормой. В праздники учёбы нет. Если в учебный день отметишься или добавишь другую запись, например на каникулах, учебный день будет заменён.", "没有其他记录的上学日会自动添加“学校”，按目标工时计算。节假日不上学。若在上学日打卡或添加其他记录（例如假期中），该上学日会被替换。"],
+"school_removed":["Schultag ersetzt", "School day replaced", "Jour d’école remplacé", "Giorno di scuola sostituito", "Día de escuela reemplazado", "Schooldag vervangen", "Skoledag erstattet", "Dia de aula substituído", "Zastąpiono dzień szkoły", "Okul günü değiştirildi", "Учебный день заменён", "已替换上学日"],
+"off":["Aus", "Off", "Désactivé", "Disattivato", "Desactivado", "Uit", "Fra", "Desativado", "Wył.", "Kapalı", "Выкл.", "关闭"],
+"school_today":["Heute ist Berufsschule", "School day today", "Jour d’école aujourd’hui", "Oggi c’è scuola", "Hoy hay escuela", "Vandaag naar school", "Skoledag i dag", "Hoje tem aula", "Dziś szkoła", "Bugün okul var", "Сегодня учёба", "今天上学"],
+"country":["Land", "Country", "Pays", "Paese", "País", "Land", "Land", "País", "Kraj", "Ülke", "Страна", "国家"],
+"region":["Region", "Region", "Région", "Regione", "Región", "Regio", "Region", "Região", "Region", "Bölge", "Регион", "地区"],
+"nat_only":["Nur landesweite Feiertage", "Nationwide holidays only", "Jours fériés nationaux uniquement", "Solo festività nazionali", "Solo festivos nacionales", "Alleen landelijke feestdagen", "Kun landsdækkende helligdage", "Apenas feriados nacionais", "Tylko święta ogólnokrajowe", "Yalnızca ulusal tatiller", "Только общенациональные праздники", "仅全国性节假日"],
+"hol_regional":["Regionale und örtliche Feiertage sind nicht enthalten. Trag sie bei Bedarf als „Feiertag“ ein.", "Regional and local holidays aren’t included. Add them as “Holiday” if needed.", "Les jours fériés régionaux et locaux ne sont pas inclus. Ajoutez-les comme « Jour férié » si besoin.", "Le festività regionali e locali non sono incluse. Aggiungile come «Festivo» se serve.", "No se incluyen los festivos autonómicos y locales. Añádelos como «Festivo» si hace falta.", "Regionale en lokale feestdagen zijn niet inbegrepen. Voeg ze zo nodig toe als ‘Feestdag’.", "Regionale og lokale helligdage er ikke med. Tilføj dem som “Helligdag” efter behov.", "Feriados estaduais e municipais não estão incluídos. Adicione-os como “Feriado” se precisar.", "Święta regionalne i lokalne nie są uwzględnione. W razie potrzeby dodaj je jako „Święto”.", "Bölgesel ve yerel tatiller dahil değildir. Gerekirse “Resmî tatil” olarak ekle.", "Региональные и местные праздники не учитываются. При необходимости добавь их как «Праздник».", "不包含地区和地方节假日。如有需要，请以“节假日”添加。"],
+"substitute":["Ersatztag", "substitute day", "report", "giorno sostitutivo", "trasladado", "vervangende dag", "erstatningsdag", "dia transferido", "dzień zastępczy", "telafi", "перенос", "补休"],
+"role_apprentice":["Azubi", "Apprentice", "Apprenti(e)", "Apprendista", "Aprendiz", "Leerling (BBL)", "Lærling", "Aprendiz", "Uczeń zawodu", "Çırak", "Ученик", "学徒"],
+"role_fulltime":["Angestellt (Vollzeit)", "Employee (full-time)", "Salarié(e) (temps plein)", "Dipendente (tempo pieno)", "Empleado (jornada completa)", "Werknemer (fulltime)", "Ansat (fuld tid)", "Funcionário (tempo integral)", "Pracownik (pełny etat)", "Çalışan (tam zamanlı)", "Сотрудник (полный день)", "员工（全职）"],
+"role_parttime":["Teilzeit", "Part-time", "Temps partiel", "Tempo parziale", "Jornada parcial", "Parttime", "Deltid", "Meio período", "Niepełny etat", "Yarı zamanlı", "Неполный день", "兼职"],
+"role_minijob":["Minijob / Aushilfe", "Side job / temp", "Job d’appoint", "Lavoro occasionale", "Trabajo temporal", "Bijbaan", "Fritidsjob", "Trabalho temporário", "Praca dorywcza", "Ek iş", "Подработка", "临时工"],
+"role_student":["Werkstudent/in", "Working student", "Étudiant(e) salarié(e)", "Studente lavoratore", "Estudiante trabajador", "Werkstudent", "Studiejob", "Estudante trabalhador", "Student pracujący", "Çalışan öğrenci", "Работающий студент", "在职学生"],
+"role_self":["Selbstständig", "Self-employed", "Indépendant(e)", "Lavoratore autonomo", "Autónomo", "Zelfstandige", "Selvstændig", "Autônomo", "Samozatrudniony", "Serbest çalışan", "Самозанятый", "自由职业"],
+"about_you":["Über dich", "About you", "À propos de vous", "Su di te", "Sobre ti", "Over jou", "Om dig", "Sobre você", "O tobie", "Hakkında", "О тебе", "关于你"],
+"who_are_you":["Was machst du?", "What do you do?", "Que faites-vous ?", "Cosa fai?", "¿A qué te dedicas?", "Wat doe je?", "Hvad laver du?", "O que você faz?", "Czym się zajmujesz?", "Ne iş yapıyorsun?", "Чем ты занимаешься?", "你的工作类型"],
+"job":["Beruf", "Job title", "Métier", "Professione", "Profesión", "Beroep", "Erhverv", "Profissão", "Zawód", "Meslek", "Профессия", "职业"],
+"job_ph":["z. B. Elektroniker", "e.g. electrician", "p. ex. électricien", "ad es. elettricista", "p. ej. electricista", "bv. elektricien", "f.eks. elektriker", "p. ex. eletricista", "np. elektryk", "ör. elektrikçi", "напр. электрик", "例如：电工"],
+"role_text":["Als Azubi kannst du gleich danach deine Berufsschultage einstellen.", "As an apprentice you can set up your school days next.", "En apprentissage, vous pourrez ensuite régler vos jours d’école.", "Se sei apprendista puoi impostare subito dopo i giorni di scuola.", "Si eres aprendiz, a continuación podrás configurar tus días de escuela.", "Als leerling kun je daarna je schooldagen instellen.", "Som lærling kan du derefter indstille dine skoledage.", "Como aprendiz, você pode configurar seus dias de aula em seguida.", "Jako uczeń zawodu ustawisz zaraz potem swoje dni szkoły.", "Çıraksan hemen ardından okul günlerini ayarlayabilirsin.", "Если ты ученик, дальше можно настроить учебные дни.", "如果你是学徒，接下来可以设置上学日。"],
+"where_work":["Wo arbeitest du?", "Where do you work?", "Où travaillez-vous ?", "Dove lavori?", "¿Dónde trabajas?", "Waar werk je?", "Hvor arbejder du?", "Onde você trabalha?", "Gdzie pracujesz?", "Nerede çalışıyorsun?", "Где ты работаешь?", "你在哪里工作？"],
+"where_text":["Damit Feiertage automatisch frei sind.", "So public holidays are automatically days off.", "Pour que les jours fériés soient automatiquement chômés.", "Così i festivi sono automaticamente liberi.", "Para que los festivos sean libres automáticamente.", "Zodat feestdagen automatisch vrij zijn.", "Så helligdage automatisk er fri.", "Para que os feriados sejam folga automaticamente.", "Aby święta były automatycznie wolne.", "Resmî tatiller otomatik olarak izinli olsun diye.", "Чтобы праздники автоматически были выходными.", "这样节假日会自动休息。"],
+"your_time":["Deine Arbeitszeit", "Your working hours", "Vos horaires", "Il tuo orario", "Tu horario", "Je werktijden", "Din arbejdstid", "Sua jornada", "Twój czas pracy", "Çalışma süren", "Твоё рабочее время", "你的工时"],
+"school_q":["An welchen Tagen hast du Schule?", "Which days do you have school?", "Quels jours avez-vous école ?", "In quali giorni hai scuola?", "¿Qué días tienes escuela?", "Op welke dagen heb je school?", "Hvilke dage har du skole?", "Em quais dias você tem aula?", "W które dni masz szkołę?", "Hangi günler okulun var?", "В какие дни у тебя учёба?", "你哪几天上学？"],
+"skip":["Überspringen", "Skip", "Passer", "Salta", "Omitir", "Overslaan", "Spring over", "Pular", "Pomiń", "Atla", "Пропустить", "跳过"],
+"role":["Tätigkeit", "Role", "Statut", "Ruolo", "Situación", "Functie", "Rolle", "Função", "Rola", "Durum", "Статус", "身份"],
+"left_lbl":["Noch", "Left", "Restant", "Mancano", "Faltan", "Nog", "Tilbage", "Faltam", "Zostało", "Kalan", "Осталось", "还剩"],
+"paused_lc":["pausiert", "paused", "en pause", "in pausa", "en pausa", "gepauzeerd", "på pause", "pausado", "wstrzymano", "duraklatıldı", "на паузе", "已暂停"],
+"ot_lbl":["Überstunden heute", "Overtime today", "Heures sup. aujourd’hui", "Straordinari oggi", "Horas extra hoy", "Overuren vandaag", "Overarbejde i dag", "Horas extras hoje", "Nadgodziny dziś", "Bugünkü fazla mesai", "Переработка сегодня", "今日加班"],
+"reached_at":["Soll erreicht um", "Target reached at", "Objectif atteint à", "Obiettivo raggiunto alle", "Objetivo cumplido a las", "Doel bereikt om", "Mål nået kl.", "Meta atingida às", "Cel osiągnięty o", "Hedefe ulaşma saati", "Норма выполнена в", "达标时间"],
+"incl_break":["inkl. {m} Min. Pause", "incl. {m} min break", "dont {m} min de pause", "incl. {m} min di pausa", "incl. {m} min de pausa", "incl. {m} min pauze", "inkl. {m} min pause", "incl. {m} min de pausa", "w tym {m} min przerwy", "{m} dk mola dahil", "вкл. перерыв {m} мин", "含 {m} 分钟休息"],
+"update_ready":["Neue Version geladen", "New version available", "Nouvelle version disponible", "Nuova versione disponibile", "Nueva versión disponible", "Nieuwe versie beschikbaar", "Ny version klar", "Nova versão disponível", "Nowa wersja gotowa", "Yeni sürüm hazır", "Доступна новая версия", "新版本已就绪"],
+"reload":["Neu laden", "Reload", "Recharger", "Ricarica", "Recargar", "Herladen", "Genindlæs", "Recarregar", "Odśwież", "Yenile", "Обновить", "重新加载"],
 "close":["Schließen", "Close", "Fermer", "Chiudi", "Cerrar", "Sluiten", "Luk", "Fechar", "Zamknij", "Kapat", "Закрыть", "关闭"],
 "save":["Sichern", "Save", "Enregistrer", "Salva", "Guardar", "Bewaar", "Gem", "Salvar", "Zapisz", "Kaydet", "Сохранить", "保存"],
 "back":["Zurück", "Back", "Retour", "Indietro", "Atrás", "Terug", "Tilbage", "Voltar", "Wstecz", "Geri", "Назад", "返回"],
@@ -780,7 +871,11 @@ const HOLX = {
 "Allerheiligen":["All Saints’ Day", "Toussaint", "Ognissanti", "Todos los Santos", "Allerheiligen", "Allehelgensdag", "Todos os Santos", "Wszystkich Świętych", "Azizler Günü", "День всех святых", "诸圣节"],
 "Buß- und Bettag":["Day of Repentance", "Jour de pénitence", "Giorno di penitenza", "Día de Penitencia", "Boete- en Biddag", "Bods- og bededag", "Dia de Penitência", "Dzień Pokuty", "Tövbe ve Dua Günü", "День покаяния", "忏悔祈祷日"],
 "1. Weihnachtstag":["Christmas Day", "Noël", "Natale", "Navidad", "Eerste Kerstdag", "Juledag", "Natal", "Boże Narodzenie", "Noel", "Рождество", "圣诞节"],
-"2. Weihnachtstag":["Boxing Day", "Saint-Étienne", "Santo Stefano", "San Esteban", "Tweede Kerstdag", "2. juledag", "Santo Estêvão", "Drugi dzień Świąt", "Noel’in 2. günü", "Второй день Рождества", "节礼日"]
+"2. Weihnachtstag":["Boxing Day", "Saint-Étienne", "Santo Stefano", "San Esteban", "Tweede Kerstdag", "2. juledag", "Santo Estêvão", "Drugi dzień Świąt", "Noel’in 2. günü", "Второй день Рождества", "节礼日"],
+"Mariä Empfängnis":["Immaculate Conception", "Immaculée Conception", "Immacolata Concezione", "Inmaculada Concepción", "Onbevlekte Ontvangenis", "Marias undfangelse", "Imaculada Conceição", "Niepokalane Poczęcie", "Kusursuz Gebelik", "Непорочное зачатие", "圣母无原罪瞻礼"],
+"Gründonnerstag":["Maundy Thursday", "Jeudi saint", "Giovedì santo", "Jueves Santo", "Witte Donderdag", "Skærtorsdag", "Quinta-feira Santa", "Wielki Czwartek", "Kutsal Perşembe", "Великий четверг", "濯足节"],
+"Heiligabend":["Christmas Eve", "Veille de Noël", "Vigilia di Natale", "Nochebuena", "Kerstavond", "Juleaften", "Véspera de Natal", "Wigilia", "Noel Arifesi", "Сочельник", "平安夜"],
+"Allerseelen":["All Souls’ Day", "Jour des morts", "Commemorazione dei defunti", "Día de los Difuntos", "Allerzielen", "Allesjælesdag", "Finados", "Zaduszki", "Ölüler Günü", "День поминовения усопших", "万灵节"]
 };
 
 let LANG = 'de', LI = 0, LOCALE = 'de-DE', DEC = ',';
@@ -849,6 +944,7 @@ const TYPES = {
 const S = (d, w = 2.2, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const F = d => `<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
 const ICON = {
+  grad: F('<path d="M12 4 1.5 9 12 14l8.5-4v5.2h2V9L12 4z"/><path d="M5.8 12.4v3.5c0 1.7 2.8 3.3 6.2 3.3s6.2-1.6 6.2-3.3v-3.5L12 15.3l-6.2-2.9z"/>'),
   globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>', 2),
   play: F('<path d="M7.5 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.4 0-1.8L9.1 3.7c-.7-.4-1.6.1-1.6.9z"/>'),
   pause: F('<rect x="6" y="4.5" width="4.4" height="15" rx="1.3"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.3"/>'),
@@ -934,35 +1030,183 @@ function easter(y) {
   return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
 }
 const HOL = {};
-function holidayMap(year, st) {
-  const key = st + year;
-  if (HOL[key]) return HOL[key];
-  const m = new Map(), E = easter(year);
-  const fix = (mo, d, name, states) => { if (!states || states.includes(st)) m.set(`${year}-${pad(mo)}-${pad(d)}`, name); };
-  const rel = (off, name, states) => { if (!states || states.includes(st)) { const d = new Date(E); d.setDate(d.getDate() + off); m.set(ymd(d), name); } };
-  fix(1, 1, 'Neujahr');
-  fix(1, 6, 'Heilige Drei Könige', ['BW', 'BY', 'ST']);
-  fix(3, 8, 'Frauentag', ['BE', 'MV']);
-  rel(-2, 'Karfreitag');
-  rel(0, 'Ostersonntag', ['BB']);
-  rel(1, 'Ostermontag');
-  fix(5, 1, 'Tag der Arbeit');
-  rel(39, 'Christi Himmelfahrt');
-  rel(49, 'Pfingstsonntag', ['BB']);
-  rel(50, 'Pfingstmontag');
-  rel(60, 'Fronleichnam', ['BW', 'BY', 'HE', 'NW', 'RP', 'SL']);
-  fix(8, 15, 'Mariä Himmelfahrt', ['BY', 'SL']);
-  fix(9, 20, 'Weltkindertag', ['TH']);
-  fix(10, 3, 'Tag der Deutschen Einheit');
-  fix(10, 31, 'Reformationstag', ['BB', 'HB', 'HH', 'MV', 'NI', 'SN', 'ST', 'SH', 'TH']);
-  fix(11, 1, 'Allerheiligen', ['BW', 'BY', 'NW', 'RP', 'SL']);
-  if (st === 'SN') { const d = new Date(year, 10, 22); while (d.getDay() !== 3) d.setDate(d.getDate() - 1); m.set(ymd(d), 'Buß- und Bettag'); }
-  fix(12, 25, '1. Weihnachtstag');
-  fix(12, 26, '2. Weihnachtstag');
-  return (HOL[key] = m);
+const SUB = '\u0001';
+const COUNTRIES = ['DE', 'AT', 'CH', 'GB', 'IE', 'US', 'FR', 'BE', 'NL', 'IT', 'ES', 'PT', 'BR', 'DK', 'PL', 'TR', 'RU'];
+const C_EN = { DE: 'Germany', AT: 'Austria', CH: 'Switzerland', GB: 'United Kingdom', IE: 'Ireland', US: 'United States', FR: 'France', BE: 'Belgium', NL: 'Netherlands', IT: 'Italy', ES: 'Spain', PT: 'Portugal', BR: 'Brazil', DK: 'Denmark', PL: 'Poland', TR: 'Türkiye', RU: 'Russia' };
+const REGIONS = {
+  DE: { all: true, list: Object.entries(STATES).map(([k, v]) => [k, v, k]) },
+  GB: { def: 'ENG', list: [['ENG', 'England & Wales'], ['SCT', 'Scotland'], ['NIR', 'Northern Ireland']] },
+  FR: { all: true, list: [['AM', 'Alsace-Moselle']] },
+};
+let CN = null, CNL = '';
+function countryName(c) {
+  try { if (!CN || CNL !== LOCALE) { CN = new Intl.DisplayNames([LOCALE], { type: 'region' }); CNL = LOCALE; } return CN.of(c) || C_EN[c]; } catch (e) { return C_EN[c] || c; }
 }
-const holName = (date, st) => { const n = st && STATES[st] ? holidayMap(+date.slice(0, 4), st).get(date) : null; return n ? hx(n) : null; };
-const stateOptions = sel => `<option value="">${tx('none')}</option>` + Object.entries(STATES).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
+const flag = c => String.fromCodePoint(...[...c].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
+function holLabel(key) {
+  if (!key) return tx('none');
+  const [c, r] = key.split('-'), R = REGIONS[c], reg = r && R ? R.list.find(x => x[0] === r) : null;
+  return `${flag(c)} ${reg ? (reg[2] || reg[1]) : countryName(c)}`;
+}
+function countryOrder() {
+  const top = ['DE', 'AT', 'CH'];
+  return top.concat(COUNTRIES.filter(c => !top.includes(c)).sort((a, b) => countryName(a).localeCompare(countryName(b), LOCALE)));
+}
+function guessCountry() {
+  for (const l of navLangs()) {
+    const reg = l.replace('_', '-').split('-').slice(1).find(x => /^[A-Za-z]{2}$/.test(x));
+    if (reg && COUNTRIES.includes(reg.toUpperCase())) { const c = reg.toUpperCase(); return REGIONS[c] && REGIONS[c].def ? `${c}-${REGIONS[c].def}` : c; }
+  }
+  return { de: 'DE', fr: 'FR', it: 'IT', es: 'ES', nl: 'NL', da: 'DK', pl: 'PL', tr: 'TR', ru: 'RU', pt: 'PT' }[LANG] || '';
+}
+function holOptions(sel) {
+  const o = (v, l) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${esc(l)}</option>`;
+  let h = o('', tx('none'));
+  for (const c of countryOrder()) {
+    const R = REGIONS[c], nm = `${flag(c)} ${countryName(c)}`;
+    if (!R) { h += o(c, nm); continue; }
+    h += `<optgroup label="${esc(nm)}">${R.all ? o(c, tx('nat_only')) : ''}${R.list.map(([r, l]) => o(`${c}-${r}`, l)).join('')}</optgroup>`;
+  }
+  return h;
+}
+let ISL = undefined;
+function islamicDays(year) {
+  if (ISL === undefined) { try { ISL = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric' }); if (!/islamic/.test(ISL.resolvedOptions().calendar)) ISL = null; } catch (e) { ISL = null; } }
+  const out = [];
+  if (!ISL) return out;
+  for (let d = new Date(year, 0, 1); d.getFullYear() === year; d.setDate(d.getDate() + 1)) {
+    const p = {}; for (const x of ISL.formatToParts(d)) p[x.type] = x.value;
+    out.push([ymd(d), +p.month, +p.day]);
+  }
+  return out;
+}
+function holidayMap(year, key) {
+  const ck = key + year;
+  if (HOL[ck]) return HOL[ck];
+  const m = new Map(), E = easter(year), [c, st] = key.split('-'), subs = [];
+  const D = (mo, d) => new Date(year, mo - 1, d);
+  const add = (d, name) => { if (!m.has(ymd(d))) m.set(ymd(d), name); };
+  const fix = (mo, d, name, states) => { if (!states || states.includes(st)) add(D(mo, d), name); };
+  const rel = (off, name, states) => { if (!states || states.includes(st)) { const d = new Date(E); d.setDate(d.getDate() + off); add(d, name); } };
+  const nth = (mo, wd, n, name) => { const d = D(mo, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); add(d, name); };
+  const last = (mo, wd, name) => { const d = new Date(year, mo, 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); add(d, name); };
+  const sub = (mo, d, name) => { fix(mo, d, name); subs.push([D(mo, d), name]); };
+  const obs = (mo, d, name) => { const x = D(mo, d); add(x, name); if (x.getDay() === 6) { x.setDate(x.getDate() - 1); add(x, name + SUB); } else if (x.getDay() === 0) { x.setDate(x.getDate() + 1); add(x, name + SUB); } };
+  if (c === 'DE') {
+    fix(1, 1, 'Neujahr');
+    fix(1, 6, 'Heilige Drei Könige', ['BW', 'BY', 'ST']);
+    fix(3, 8, 'Frauentag', ['BE', 'MV']);
+    rel(-2, 'Karfreitag');
+    rel(0, 'Ostersonntag', ['BB']);
+    rel(1, 'Ostermontag');
+    fix(5, 1, 'Tag der Arbeit');
+    rel(39, 'Christi Himmelfahrt');
+    rel(49, 'Pfingstsonntag', ['BB']);
+    rel(50, 'Pfingstmontag');
+    rel(60, 'Fronleichnam', ['BW', 'BY', 'HE', 'NW', 'RP', 'SL']);
+    fix(8, 15, 'Mariä Himmelfahrt', ['BY', 'SL']);
+    fix(9, 20, 'Weltkindertag', ['TH']);
+    fix(10, 3, 'Tag der Deutschen Einheit');
+    fix(10, 31, 'Reformationstag', ['BB', 'HB', 'HH', 'MV', 'NI', 'SN', 'ST', 'SH', 'TH']);
+    fix(11, 1, 'Allerheiligen', ['BW', 'BY', 'NW', 'RP', 'SL']);
+    if (st === 'SN') { const d = new Date(year, 10, 22); while (d.getDay() !== 3) d.setDate(d.getDate() - 1); add(d, 'Buß- und Bettag'); }
+    fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'AT') {
+    fix(1, 1, 'Neujahr'); fix(1, 6, 'Heilige Drei Könige'); rel(1, 'Ostermontag'); fix(5, 1, 'Tag der Arbeit');
+    rel(39, 'Christi Himmelfahrt'); rel(50, 'Pfingstmontag'); rel(60, 'Fronleichnam'); fix(8, 15, 'Mariä Himmelfahrt');
+    fix(10, 26, 'Nationalfeiertag'); fix(11, 1, 'Allerheiligen'); fix(12, 8, 'Mariä Empfängnis'); fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'CH') {
+    fix(1, 1, 'Neujahr'); fix(1, 2, 'Berchtoldstag'); rel(-2, 'Karfreitag'); rel(1, 'Ostermontag'); rel(39, 'Christi Himmelfahrt');
+    rel(50, 'Pfingstmontag'); fix(8, 1, 'Bundesfeier'); fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'GB') {
+    const r = st || 'ENG';
+    sub(1, 1, 'New Year’s Day');
+    if (r === 'SCT') sub(1, 2, '2nd January');
+    if (r === 'NIR') sub(3, 17, 'St Patrick’s Day');
+    rel(-2, 'Karfreitag');
+    if (r !== 'SCT') rel(1, 'Ostermontag');
+    nth(5, 1, 1, 'Early May bank holiday'); last(5, 1, 'Spring bank holiday');
+    if (r === 'NIR') sub(7, 12, 'Battle of the Boyne');
+    if (r === 'SCT') nth(8, 1, 1, 'Summer bank holiday'); else last(8, 1, 'Summer bank holiday');
+    if (r === 'SCT') sub(11, 30, 'St Andrew’s Day');
+    sub(12, 25, '1. Weihnachtstag'); sub(12, 26, '2. Weihnachtstag');
+  } else if (c === 'IE') {
+    sub(1, 1, 'New Year’s Day');
+    if (D(2, 1).getDay() === 5) fix(2, 1, 'St Brigid’s Day'); else nth(2, 1, 1, 'St Brigid’s Day');
+    sub(3, 17, 'St Patrick’s Day'); rel(1, 'Ostermontag');
+    nth(5, 1, 1, 'May bank holiday'); nth(6, 1, 1, 'June bank holiday'); nth(8, 1, 1, 'August bank holiday'); last(10, 1, 'October bank holiday');
+    sub(12, 25, '1. Weihnachtstag'); sub(12, 26, '2. Weihnachtstag');
+  } else if (c === 'US') {
+    obs(1, 1, 'New Year’s Day');
+    if (new Date(year + 1, 0, 1).getDay() === 6) add(D(12, 31), 'New Year’s Day' + SUB);
+    nth(1, 1, 3, 'Martin Luther King Jr. Day'); nth(2, 1, 3, 'Presidents’ Day'); last(5, 1, 'Memorial Day');
+    obs(6, 19, 'Juneteenth'); obs(7, 4, 'Independence Day'); nth(9, 1, 1, 'Labor Day'); nth(10, 1, 2, 'Columbus Day');
+    obs(11, 11, 'Veterans Day'); nth(11, 4, 4, 'Thanksgiving'); obs(12, 25, '1. Weihnachtstag');
+  } else if (c === 'FR') {
+    fix(1, 1, 'Neujahr'); if (st === 'AM') rel(-2, 'Karfreitag'); rel(1, 'Ostermontag'); fix(5, 1, 'Tag der Arbeit'); fix(5, 8, 'Victoire 1945');
+    rel(39, 'Christi Himmelfahrt'); rel(50, 'Pfingstmontag'); fix(7, 14, 'Fête nationale'); fix(8, 15, 'Mariä Himmelfahrt');
+    fix(11, 1, 'Allerheiligen'); fix(11, 11, 'Armistice 1918'); fix(12, 25, '1. Weihnachtstag'); if (st === 'AM') fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'BE') {
+    fix(1, 1, 'Neujahr'); rel(1, 'Ostermontag'); fix(5, 1, 'Tag der Arbeit'); rel(39, 'Christi Himmelfahrt'); rel(50, 'Pfingstmontag');
+    fix(7, 21, 'Fête nationale / Nationale feestdag'); fix(8, 15, 'Mariä Himmelfahrt'); fix(11, 1, 'Allerheiligen'); fix(11, 11, 'Armistice / Wapenstilstand'); fix(12, 25, '1. Weihnachtstag');
+  } else if (c === 'NL') {
+    fix(1, 1, 'Neujahr'); rel(0, 'Ostersonntag'); rel(1, 'Ostermontag');
+    fix(4, D(4, 27).getDay() === 0 ? 26 : 27, 'Koningsdag');
+    if (year % 5 === 0) fix(5, 5, 'Bevrijdingsdag');
+    rel(39, 'Christi Himmelfahrt'); rel(49, 'Pfingstsonntag'); rel(50, 'Pfingstmontag'); fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'IT') {
+    fix(1, 1, 'Neujahr'); fix(1, 6, 'Heilige Drei Könige'); rel(0, 'Ostersonntag'); rel(1, 'Ostermontag'); fix(4, 25, 'Festa della Liberazione'); fix(5, 1, 'Tag der Arbeit');
+    fix(6, 2, 'Festa della Repubblica'); fix(8, 15, 'Mariä Himmelfahrt'); if (year >= 2026) fix(10, 4, 'San Francesco d’Assisi');
+    fix(11, 1, 'Allerheiligen'); fix(12, 8, 'Mariä Empfängnis'); fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'ES') {
+    fix(1, 1, 'Neujahr'); fix(1, 6, 'Heilige Drei Könige'); rel(-2, 'Karfreitag'); fix(5, 1, 'Tag der Arbeit'); fix(8, 15, 'Mariä Himmelfahrt');
+    fix(10, 12, 'Fiesta Nacional de España'); fix(11, 1, 'Allerheiligen'); fix(12, 6, 'Día de la Constitución'); fix(12, 8, 'Mariä Empfängnis'); fix(12, 25, '1. Weihnachtstag');
+  } else if (c === 'PT') {
+    fix(1, 1, 'Neujahr'); rel(-2, 'Karfreitag'); rel(0, 'Ostersonntag'); fix(4, 25, 'Dia da Liberdade'); fix(5, 1, 'Tag der Arbeit'); rel(60, 'Fronleichnam');
+    fix(6, 10, 'Dia de Portugal'); fix(8, 15, 'Mariä Himmelfahrt'); fix(10, 5, 'Implantação da República'); fix(11, 1, 'Allerheiligen');
+    fix(12, 1, 'Restauração da Independência'); fix(12, 8, 'Mariä Empfängnis'); fix(12, 25, '1. Weihnachtstag');
+  } else if (c === 'BR') {
+    fix(1, 1, 'Neujahr'); rel(-2, 'Karfreitag'); fix(4, 21, 'Tiradentes'); fix(5, 1, 'Tag der Arbeit'); fix(9, 7, 'Independência do Brasil');
+    fix(10, 12, 'Nossa Senhora Aparecida'); fix(11, 2, 'Allerseelen'); fix(11, 15, 'Proclamação da República');
+    if (year >= 2024) fix(11, 20, 'Dia da Consciência Negra'); fix(12, 25, '1. Weihnachtstag');
+  } else if (c === 'DK') {
+    fix(1, 1, 'Neujahr'); rel(-3, 'Gründonnerstag'); rel(-2, 'Karfreitag'); rel(0, 'Ostersonntag'); rel(1, 'Ostermontag');
+    if (year < 2024) rel(26, 'Store bededag');
+    rel(39, 'Christi Himmelfahrt'); rel(49, 'Pfingstsonntag'); rel(50, 'Pfingstmontag'); fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'PL') {
+    fix(1, 1, 'Neujahr'); fix(1, 6, 'Heilige Drei Könige'); rel(0, 'Ostersonntag'); rel(1, 'Ostermontag'); fix(5, 1, 'Tag der Arbeit');
+    fix(5, 3, 'Święto Konstytucji 3 Maja'); rel(49, 'Pfingstsonntag'); rel(60, 'Fronleichnam'); fix(8, 15, 'Mariä Himmelfahrt');
+    fix(11, 1, 'Allerheiligen'); fix(11, 11, 'Święto Niepodległości'); if (year >= 2025) fix(12, 24, 'Heiligabend');
+    fix(12, 25, '1. Weihnachtstag'); fix(12, 26, '2. Weihnachtstag');
+  } else if (c === 'TR') {
+    fix(1, 1, 'Neujahr'); fix(4, 23, 'Ulusal Egemenlik ve Çocuk Bayramı'); fix(5, 1, 'Tag der Arbeit'); fix(5, 19, 'Gençlik ve Spor Bayramı');
+    fix(7, 15, 'Demokrasi ve Millî Birlik Günü'); fix(8, 30, 'Zafer Bayramı'); fix(10, 29, 'Cumhuriyet Bayramı');
+    for (const [ds, mo, d] of islamicDays(year)) {
+      if (mo === 10 && d <= 3) m.set(ds, 'Ramazan Bayramı');
+      if (mo === 12 && d >= 10 && d <= 13) m.set(ds, 'Kurban Bayramı');
+    }
+  } else if (c === 'RU') {
+    for (const d of [1, 2, 3, 4, 5, 6, 8]) fix(1, d, 'Новогодние каникулы');
+    fix(1, 7, 'Рождество Христово');
+    sub(2, 23, 'День защитника Отечества'); sub(3, 8, 'Frauentag'); sub(5, 1, 'Tag der Arbeit'); sub(5, 9, 'День Победы');
+    sub(6, 12, 'День России'); sub(11, 4, 'День народного единства');
+  }
+  for (const [d0, name] of subs) {
+    if (d0.getDay() !== 0 && d0.getDay() !== 6) continue;
+    const d = new Date(d0);
+    do d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6 || m.has(ymd(d)));
+    m.set(ymd(d), name + SUB);
+  }
+  return (HOL[ck] = m);
+}
+const holName = (date, key) => {
+  if (!key || !COUNTRIES.includes(key.split('-')[0])) return null;
+  const raw = holidayMap(+date.slice(0, 4), key).get(date);
+  if (!raw) return null;
+  const [n, sb] = raw.split(SUB);
+  return hx(n) + (sb != null ? ` (${tx('substitute')})` : '');
+};
+const stateOptions = sel => holOptions(sel);
 
 /* ================= Daten ================= */
 function defaultSettings() {
@@ -977,6 +1221,8 @@ function defaultSettings() {
     countMissing: false,
     countFrom: todayStr(),
     holidays: '',
+    holv: 2,
+    school: { on: false, mode: 'weekly', a: [], b: [], anchor: '', from: '', last: '', skip: [] },
   };
 }
 const newProfile = name => ({ id: uid(), name: name || '', settings: defaultSettings(), entries: [], clock: null });
@@ -995,10 +1241,13 @@ function migrate(d) {
     p.name = p.name ?? '';
     p.entries = Array.isArray(p.entries) ? p.entries.filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && TYPES[e.type]) : [];
     for (const e of p.entries) { e.id = e.id || uid(); e.start = e.start || null; e.end = e.end || null; if (e.pause === undefined || e.pause === '') e.pause = null; }
+    const holv = p.settings && p.settings.holv;
     p.settings = Object.assign(defaultSettings(), p.settings || {});
+    if (!holv) { if (STATES[p.settings.holidays]) p.settings.holidays = 'DE-' + p.settings.holidays; p.settings.holv = 2; }
     if (!Array.isArray(p.settings.soll) || p.settings.soll.length !== 7) p.settings.soll = defaultSettings().soll;
     if (!Array.isArray(p.settings.pauseRules) || p.settings.pauseRules.length < 2) p.settings.pauseRules = defaultSettings().pauseRules;
     p.settings.vacationCarry = p.settings.vacationCarry || {};
+    p.settings.school = Object.assign(defaultSettings().school, p.settings.school || {});
     if (p.clock && !p.clock.start) p.clock = null;
     if (p.clock) p.clock.pauses = p.clock.pauses || [];
   }
@@ -1115,6 +1364,27 @@ function reachAt(p) {
 const diffCls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : 'zero';
 const later = (fn, ms = 160) => setTimeout(fn, ms);
 const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function roll(el, text, dir) {
+  if (el._t === text) return;
+  const old = el._t; el._t = text;
+  if (reduceMotion || old == null || old.length !== text.length) { el.textContent = text; return; }
+  if (el.children.length !== old.length) el.innerHTML = [...old].map(c => `<span class="rc">${c}</span>`).join('');
+  const dn = dir ? dir === 'down' : +text.replace(/\D/g, '') < +old.replace(/\D/g, '');
+  [...text].forEach((c, i) => {
+    if (old[i] === c) return;
+    const cell = el.children[i];
+    cell.className = 'rc' + (dn ? ' dn' : '');
+    cell.innerHTML = `<span class="ro">${old[i]}</span><span class="ri">${c}</span>`;
+    clearTimeout(cell._tm); cell._tm = setTimeout(() => { cell.textContent = c; cell.className = 'rc'; }, 560);
+  });
+}
+function flashOn(date, id) {
+  if (reduceMotion) return;
+  later(() => {
+    const sel = [`#pLog .row[data-date="${date}"]`]; if (id) sel.push(`#tEntries [data-id="${id}"]`);
+    $$(sel.join(',')).forEach(r => { r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); });
+  }, 380);
+}
 function countTo(el, to, sign = false, dur = 800) {
   if (!el) return;
   const from = el._v ?? 0; el._v = to;
@@ -1372,11 +1642,17 @@ function renderTodayLive() {
   ring.classList.toggle('idle', !k && !list.length);
   ring.classList.toggle('paused', !!(k && k.pauseOpen));
   const sec = Math.floor(net * 60);
-  $('#tNet').innerHTML = `${Math.floor(sec / 3600)}:${pad(Math.floor(sec % 3600 / 60))}${k && !k.pauseOpen ? `<small>${pad(sec % 60)}</small>` : ''}`;
+  const tn = $('#tNet');
+  if (!tn._m) { tn.innerHTML = '<span></span><small hidden></small>'; tn._m = tn.firstChild; tn._s = tn.lastChild; }
+  roll(tn._m, `${Math.floor(sec / 3600)}:${pad(Math.floor(sec % 3600 / 60))}`);
+  const showS = !!(k && !k.pauseOpen); tn._s.hidden = !showS;
+  if (showS) roll(tn._s, pad(sec % 60), 'up'); else tn._s._t = null;
+  ring.classList.toggle('glow', showS);
   $('#tSoll').textContent = soll ? tx('of_h', { d: fmtDur(soll) }) : (hol || tx('free_day'));
   let st = '', meta = '';
   if (!k) {
     if (!list.length) st = soll ? tx('not_in') : hol ? tx('hol_enjoy', { h: hol }) : tx('day_off');
+    else if (list.every(e => e.type === 'school' && !isTimed(e))) st = tx('school_today');
     else { const d = Math.round(net) - soll; st = d >= 0 ? tx('ot_today', { d: `<span class="ok">${fmtDur(d, true)}</span>` }) : tx('left_soll', { d: `<b>${fmtDur(-d)}</b>` }); }
   } else if (k.pauseOpen) {
     st = `<span class="pz">${tx('pause')} · ${hms(k.pauseMs)}</span>`;
@@ -1384,26 +1660,62 @@ function renderTodayLive() {
   } else {
     const r = reachAt(p);
     st = tx('in_since', { t: `<b>${hm(k.start)}</b>` });
-    if (r === 'done' || (typeof r === 'number' && r <= Date.now())) st += ` · <span class="ok">${tx('reached')}</span>`;
-    else if (typeof r === 'number') st += ' · ' + tx('finish_at', { t: `<b>${hm(r)}</b>` });
     const parts = [];
     if (k.pauseMin >= .5) parts.push(tx('pause_m', { m: Math.round(k.pauseMin) }) + (k.recMin < k.pauseMin - .5 ? ' ' + tx('auto_p') : ''));
     if (k.net > 600) parts.push(`<span class="w">${tx('over10')}</span>`);
     meta = parts.join(' · ');
   }
-  $('#tStatus').innerHTML = st;
+  const tst = $('#tStatus'), stk = st.replace(/<[^>]+>|[\d:+\-−]/g, '');
+  tst.innerHTML = st;
+  if (tst._k !== stk) { if (tst._k != null && !reduceMotion) { tst.classList.remove('swap'); void tst.offsetWidth; tst.classList.add('swap'); } tst._k = stk; }
   $('#tMeta').innerHTML = meta;
+  renderLeft(p, k, net, soll);
   const key = !k ? 'idle' : k.pauseOpen ? 'pause' : 'run';
   if (key !== actKey) {
+    const prevKey = actKey;
     actKey = key;
     $('#tActions').innerHTML = key === 'idle'
       ? `<button class="btn primary" data-act="in">${ICON.play}${tx('clock_in')}</button>`
       : key === 'run'
         ? `<button class="btn secondary" data-act="pause">${ICON.pause}${tx('pause')}</button><button class="btn primary" data-act="out">${tx('clock_out')}</button>`
         : `<button class="btn secondary" data-act="out">${tx('clock_out')}</button><button class="btn primary" data-act="resume">${ICON.play}${tx('resume')}</button>`;
+    later(() => {
+      if (!prevKey || reduceMotion) return;
+      $$('#tActions .btn, #tLink button').forEach((b, i) => { b.style.animationDelay = i * 45 + 'ms'; b.classList.add('morph'); });
+      if (prevKey === 'idle' || key === 'idle') { ring.classList.remove('pop'); void ring.offsetWidth; ring.classList.add('pop'); }
+    }, 0);
     $('#tLink').innerHTML = key === 'idle' ? `<button data-act="inAt">${tx('in_time')}</button>` : `<button data-act="editClock">${tx('change_start')}</button><button data-act="outAt">${tx('out_time')}</button>`;
   }
   $('#tabLive').hidden = !k;
+}
+function renderLeft(p, k, net, soll) {
+  const lf = $('#tLeft');
+  if (!k) { lf.hidden = true; return; }
+  if (lf.hidden) {
+    lf.hidden = false;
+    if (!reduceMotion) { lf.classList.remove('appear'); void lf.offsetWidth; lf.classList.add('appear'); }
+  }
+  if (!lf._b) {
+    lf.innerHTML = '<div class="lf-c"><div class="cap"></div><div class="lf-v rd"></div><div class="lf-s"></div></div><div class="lf-c"><div class="cap"></div><div class="lf-v rd"></div><div class="lf-s"></div></div>';
+    lf._b = [...lf.querySelectorAll('.lf-c')].map(c => ({ c: c.children[0], v: c.children[1], s: c.children[2], el: c }));
+  }
+  const [L, Rt] = lf._b, now = Date.now(), r = reachAt(p);
+  const hmsL = ms => { const t = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(t / 3600)}:${pad(Math.floor(t % 3600 / 60))}:${pad(t % 60)}`; };
+  const reached = !soll || r === 'done' || r == null || r <= now;
+  lf.classList.toggle('one', !soll);
+  Rt.el.hidden = !soll;
+  if (!reached) {
+    const leftMs = r - now, extra = Math.round(leftMs / 6e4 - (soll - net));
+    L.c.textContent = tx('left_lbl') + (k.pauseOpen ? ' · ' + tx('paused_lc') : '');
+    L.v.classList.remove('lfok'); roll(L.v, hmsL(leftMs), 'down');
+    L.s.textContent = extra >= 1 ? tx('incl_break', { m: extra }) : '';
+    Rt.c.textContent = tx('finish'); roll(Rt.v, hm(r)); Rt.s.textContent = '';
+  } else {
+    L.c.textContent = tx('ot_lbl');
+    L.v.classList.add('lfok'); roll(L.v, '+' + hmsL(Math.max(0, net - soll) * 6e4), 'up');
+    L.s.textContent = k.pauseOpen ? tx('paused_lc') : '';
+    Rt.c.textContent = tx('reached_at'); roll(Rt.v, typeof r === 'number' ? hm(r) : '✓'); Rt.s.textContent = '';
+  }
 }
 function renderWeek(anim) {
   const p = P(), s = p.settings, today = todayStr(), ws = weekStart(today);
@@ -1714,11 +2026,12 @@ function renderSettings() {
   const week = s.soll.reduce((a, x) => a + (+x || 0), 0);
   $('#pSet .pc').innerHTML = `
     <div class="lt"><h1>${tx('settings')}</h1></div>
-    <div class="group" style="margin-top:14px"><button class="item me" data-act="profiles"><span class="mono">${monogram()}</span><span class="l"><b>${esc(p.name || tx('your_name'))}</b><small>${DB.profiles.length > 1 ? tx('profiles_n', { n: DB.profiles.length }) : tx('profile')} · ${tx('entries_n', { n: p.entries.length })}</small></span>${chev}</button></div>
+    <div class="group" style="margin-top:14px"><button class="item me" data-act="profiles"><span class="mono">${monogram()}</span><span class="l"><b>${esc(p.name || tx('your_name'))}</b><small>${p.job ? esc(p.job) : p.role ? tx('role_' + p.role) : DB.profiles.length > 1 ? tx('profiles_n', { n: DB.profiles.length }) : tx('profile')} · ${tx('entries_n', { n: p.entries.length })}</small></span>${chev}</button></div>
     <div class="group ics mt">
       <button class="item" data-push="soll">${tile('var(--blue)', ICON.clock)}<span class="l">${tx('target_time')}</span><span class="v">${fmtDur(week)} ${tx('h')}</span>${chev}</button>
       <button class="item" data-push="pause">${tile('var(--orange)', ICON.cup)}<span class="l">${tx('breaks')}</span><span class="v">${PAUSE_LABEL[s.pauseMode]}</span>${chev}</button>
-      <button class="item" data-push="hol">${tile('var(--red)', ICON.cal)}<span class="l">${tx('holidays')}</span><span class="v">${s.holidays || tx('none')}</span>${chev}</button>
+      <button class="item" data-push="hol">${tile('var(--red)', ICON.cal)}<span class="l">${tx('holidays')}</span><span class="v">${esc(holLabel(s.holidays))}</span>${chev}</button>
+      <button class="item" data-push="school">${tile('var(--indigo)', ICON.grad)}<span class="l">${tx('school_auto')}</span><span class="v">${esc(schoolLabel(s))}</span>${chev}</button>
     </div>
     <div class="group ics mt">
       <button class="item" data-push="ot">${tile('var(--green)', ICON.plusminus)}<span class="l">${tx('overtime')}</span><span class="v">${fmtDur(s.startBalance, true)}</span>${chev}</button>
@@ -1787,10 +2100,38 @@ const PUSH = {
   },
   hol() {
     const s = P().settings;
-    const body = () => `<div class="group">${[['', tx('none')]].concat(Object.entries(STATES)).map(([k, v]) => `<button class="item" data-st="${k}"><span class="l">${v}</span><span class="ck">${s.holidays === k ? ICON.check : ''}</span></button>`).join('')}</div><div class="gf">${tx('hol_text')}</div>`;
+    const row = (attr, v, l, on) => `<button class="item" ${attr}="${v}"><span class="l">${esc(l)}</span><span class="ck">${on ? ICON.check : ''}</span></button>`;
+    const body = () => {
+      const [c, r] = (s.holidays || '').split('-'), R = REGIONS[c];
+      let h = `<div class="group"><button class="item" data-cpick><span class="l">${tx('country')}</span><span class="v">${c ? esc(`${flag(c)} ${countryName(c)}`) : tx('none')}</span>${chev}</button></div>`;
+      if (R) h += `<div class="gh">${tx('region')}</div><div class="group">${R.all ? row('data-hr', '', tx('nat_only'), !r) : ''}${R.list.map(([k, l]) => row('data-hr', k, l, (r || R.def) === k)).join('')}</div>`;
+      return h + `<div class="gf">${tx('hol_text')}${c && !(c === 'DE' && r) ? ' ' + tx('hol_regional') : ''}</div>`;
+    };
     pushPage({
       title: tx('holidays'), html: body(), onPop: renderSettings,
-      onMount: pg => pg.addEventListener('click', ev => { const b = ev.target.closest('[data-st]'); if (!b) return; s.holidays = b.dataset.st; commitSet(); $$('.ck', pg).forEach(c => c.innerHTML = ''); $('.ck', b).innerHTML = ICON.check; }),
+      onMount: pg => {
+        const refresh = () => { $('.pc', pg).innerHTML = body(); };
+        pg.addEventListener('click', ev => {
+          if (ev.target.closest('[data-cpick]')) {
+            const c0 = (s.holidays || '').split('-')[0];
+            pushPage({
+              title: tx('country'), onPop: refresh,
+              html: `<div class="group">${row('data-hc', '', tx('none'), !c0)}${countryOrder().map(k => row('data-hc', k, `${flag(k)}  ${countryName(k)}`, c0 === k)).join('')}</div>`,
+              onMount: pg2 => pg2.addEventListener('click', e2 => {
+                const a = e2.target.closest('[data-hc]'); if (!a) return;
+                const k = a.dataset.hc, R = REGIONS[k];
+                if (k !== c0) { s.holidays = k && R && R.def ? `${k}-${R.def}` : k; commitSet(); }
+                $$('.ck', pg2).forEach(x => { x.innerHTML = ''; }); $('.ck', a).innerHTML = ICON.check;
+                later(popPage, 220);
+              }),
+            });
+            return;
+          }
+          const b = ev.target.closest('[data-hr]'); if (!b) return;
+          const c = (s.holidays || '').split('-')[0];
+          s.holidays = b.dataset.hr ? `${c}-${b.dataset.hr}` : c; commitSet(); refresh();
+        });
+      },
     });
   },
   ot() {
@@ -1819,6 +2160,58 @@ const PUSH = {
     pushPage({
       title: tx('appearance'), html: body(), onPop: renderSettings,
       onMount: pg => pg.addEventListener('click', ev => { const b = ev.target.closest('[data-th]'); if (!b) return; DB.theme = b.dataset.th; save(); applyTheme(); $('.pc', pg).innerHTML = body(); }),
+    });
+  },
+  school() {
+    const s = P().settings, sc = s.school;
+    const chips = key => `<div class="days" data-set="${key}">${[1, 2, 3, 4, 5, 6].map(wd => `<button class="dayt ${sc[key].includes(wd) ? 'on' : ''}" data-wd="${wd}">${WD[wd]}</button>`).join('')}</div>`;
+    const seg = (id, items, cur) => `<div class="seg" id="${id}" style="--n:2;--i:${items.findIndex(x => x[0] === cur)}"><span class="seg-th"></span>${items.map(([v, l]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    const body = () => {
+      let h = `<div class="group"><div class="item"><span class="l">${tx('school_toggle')}</span><input type="checkbox" class="switch" id="scOn" ${sc.on ? 'checked' : ''}></div></div>`;
+      if (sc.on) {
+        const ab = sc.mode === 'ab', isA = schoolDays(sc, todayStr()) === sc.a;
+        h += `<div class="gh">${tx('rhythm')}</div>${seg('scMode', [['weekly', tx('every_week')], ['ab', tx('alternating')]], sc.mode)}
+          <div class="gh">${ab ? tx('week_a') : tx('school_days')}</div>${chips('a')}`;
+        if (ab) h += `<div class="gh">${tx('week_b')}</div>${chips('b')}
+          <div class="gh">${tx('this_week_is', { w: `${tx('cw')} ${isoWeek(todayStr())}` })}</div>${seg('scAB', [['a', tx('week_a')], ['b', tx('week_b')]], isA ? 'a' : 'b')}`;
+        h += `<div class="group mt"><label class="item"><span class="l">${tx('from')}</span><input type="date" id="scFrom" value="${sc.from}"></label></div>`;
+      }
+      return h + `<div class="gf">${tx('school_text')}</div>`;
+    };
+    const changed = () => {
+      const p = P();
+      if (sc.on) p.entries = p.entries.filter(e => !e.auto || isSchoolDay(e.date, s));
+      sc.last = sc.from ? addDays(sc.from, -1) : ''; commitSet();
+    };
+    pushPage({
+      title: tx('school_auto'), html: body(), onPop: renderSettings,
+      onMount: pg => {
+        const re = () => { $('.pc', pg).innerHTML = body(); };
+        pg.addEventListener('change', ev => {
+          if (ev.target.id === 'scOn') {
+            sc.on = ev.target.checked;
+            if (sc.on) { sc.from = sc.from || todayStr(); if (!sc.anchor) sc.anchor = weekStart(todayStr()); if (!sc.a.length) sc.a = [1]; }
+            changed(); re(); return;
+          }
+          if (ev.target.id === 'scFrom' && ev.target.value) { sc.from = ev.target.value; changed(); }
+        });
+        pg.addEventListener('click', ev => {
+          const dt = ev.target.closest('[data-wd]'), set = dt && dt.closest('[data-set]');
+          if (set) {
+            const arr = sc[set.dataset.set], wd = +dt.dataset.wd, i = arr.indexOf(wd);
+            if (i >= 0) arr.splice(i, 1); else arr.push(wd);
+            dt.classList.toggle('on', i < 0); changed(); return;
+          }
+          const b = ev.target.closest('.seg [data-v]'); if (!b || b.classList.contains('on')) return;
+          const sg = b.parentElement;
+          if (sg.id === 'scMode') { sc.mode = b.dataset.v; if (!sc.anchor) sc.anchor = weekStart(todayStr()); if (sc.mode === 'ab' && !sc.b.length) sc.b = sc.a.slice(); }
+          if (sg.id === 'scAB') sc.anchor = b.dataset.v === 'a' ? weekStart(todayStr()) : addDays(weekStart(todayStr()), -7);
+          sg.style.setProperty('--i', [...sg.querySelectorAll('[data-v]')].indexOf(b));
+          sg.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b));
+          changed();
+          if (sg.id === 'scMode') later(re, 260);
+        });
+      },
     });
   },
   lang() {
@@ -1850,8 +2243,41 @@ $('#pSet').addEventListener('click', async ev => {
 });
 
 /* ================= Gesamt-Rendering ================= */
+function schoolDays(sc, date) {
+  if (sc.mode !== 'ab') return sc.a;
+  const wk = Math.round((parseYmd(weekStart(date)) - parseYmd(sc.anchor || weekStart(date))) / 6048e5);
+  return ((wk % 2) + 2) % 2 ? sc.b : sc.a;
+}
+function isSchoolDay(date, s) {
+  const sc = s.school;
+  if (!sc || !sc.on || !sc.from || date < sc.from || holName(date, s.holidays)) return false;
+  return schoolDays(sc, date).includes(parseYmd(date).getDay());
+}
+function autoSchool(p) {
+  const s = p.settings, sc = s.school, today = todayStr();
+  if (!sc || !sc.on || !sc.from) return;
+  let d = sc.last && sc.last >= sc.from ? addDays(sc.last, 1) : sc.from;
+  if (d > today) return;
+  const ix = idx(), run = p.clock ? clockDate(p) : null;
+  for (let i = 0; d <= today && i < 800; d = addDays(d, 1), i++) {
+    if (isSchoolDay(d, s) && !(ix.get(d) || []).length && d !== run && !sc.skip.includes(d))
+      p.entries.push({ id: uid(), date: d, type: 'school', start: null, end: null, pause: null, note: '', auto: true });
+  }
+  sc.last = today; save();
+}
+function dropAutoSchool(p, date) {
+  const rm = p.entries.filter(e => e.auto && e.date === date);
+  if (rm.length) p.entries = p.entries.filter(e => !(e.auto && e.date === date));
+  return rm;
+}
+function schoolLabel(s) {
+  const sc = s.school; if (!sc.on) return tx('off');
+  const names = a => ORDER.filter(w => a.includes(w)).map(w => WD[w]).join(', ') || '–';
+  return sc.mode === 'ab' ? `${names(sc.a)} / ${names(sc.b)}` : names(sc.a);
+}
 function renderData() {
   lastDay = todayStr();
+  autoSchool(P());
   applyTheme();
   renderTodayLive(); renderTodayStatic(false);
   if (curTab === 'log') renderLog();
@@ -1876,8 +2302,10 @@ function stampIn(at) {
   const p = P(); if (p.clock) return;
   const d = at instanceof Date ? at : new Date();
   p.clock = { start: d.toISOString(), pauses: [] };
+  const rm = dropAutoSchool(p, ymd(d));
   save(); render();
-  toast(tx('in_at', { t: hm(d) }));
+  if (rm.length) toast(`${tx('in_at', { t: hm(d) })} · ${tx('school_removed')}`, { label: tx('undo'), fn: () => { p.entries.push(...rm); save(); render(); } });
+  else toast(tx('in_at', { t: hm(d) }));
 }
 function pauseStart() { const p = P(); if (!p.clock) return; p.clock.pauses.push({ start: new Date().toISOString(), end: null }); save(); render(); }
 function pauseEnd() { const p = P(); if (!p.clock) return; for (const q of p.clock.pauses) if (!q.end) q.end = new Date().toISOString(); save(); render(); }
@@ -1894,7 +2322,7 @@ function stampOut(at) {
   const e = { id: uid(), date: ymd(sd), type: 'work', start: hm(sd), end: hm(now), pause: null, note: '' };
   const rec = Math.round(k.recMin);
   if (rec > 0) e.pause = Math.round(clockPause(grossOf(e), rec, s));
-  p.entries.push(e); p.clock = null; save(); render();
+  p.entries.push(e); p.clock = null; save(); render(); flashOn(e.date, e.id);
   if (k.grossMin > 16 * 60) { openEntry({ id: e.id, warn: tx('long_shift') }); return; }
   toast(tx('out_toast', { d: fmtDur(creditOf(e, s)) }), { label: tx('edit'), fn: () => openEntry({ id: e.id }) });
 }
@@ -2029,15 +2457,20 @@ function openEntry(o = {}) {
           note: g('eNote').value.trim(), half: type === 'vacation' && g('eHalf').checked,
         };
       };
+      const t0 = Date.now();
+      const vis = (el, on) => {
+        if (el.hidden === !on) return; el.hidden = !on;
+        if (on && !reduceMotion && Date.now() - t0 > 350) { el.classList.remove('appear'); void el.offsetWidth; el.classList.add('appear'); }
+      };
       const upd = () => {
         const t = TYPES[type], timed = timedNow();
         g('eTypeV').innerHTML = `<span class="dot" style="background:${t.color}"></span>${t.label}`;
-        g('eToRow').hidden = !!ed || !t.range;
-        g('eWTRow').hidden = t.timed !== 'opt';
-        g('eStartRow').hidden = g('eEndRow').hidden = !timed;
-        g('ePauseGroup').hidden = !timed;
-        g('ePauseRow').hidden = g('eAuto').checked;
-        g('eHalfGroup').hidden = type !== 'vacation';
+        vis(g('eToRow'), !ed && !!t.range);
+        vis(g('eWTRow'), t.timed === 'opt');
+        vis(g('eStartRow'), timed); vis(g('eEndRow'), timed);
+        vis(g('ePauseGroup'), timed);
+        vis(g('ePauseRow'), !g('eAuto').checked);
+        vis(g('eHalfGroup'), type === 'vacation');
         const e = collect();
         g('eAutoVal').textContent = s.pauseMode === 'none' ? tx('none_set') : tx('min_n', { m: autoPause(grossOf(e), s) });
         const sum = g('eSum');
@@ -2074,26 +2507,27 @@ function openEntry(o = {}) {
           if (!e.start || !e.end) { err.textContent = tx('err_se'); return; }
           if (!grossOf(e)) { err.textContent = tx('end_after') + '.'; return; }
         }
-        if (ed) { Object.assign(ed, e); done(tx('saved')); return; }
+        if (ed) { Object.assign(ed, e); delete ed.auto; flashOn(ed.date, ed.id); done(tx('saved')); return; }
         const to = g('eTo').value;
         if (t.range && to && to > e.date) {
           let n = 0;
           for (let d = e.date; d <= to && n < 400; d = addDays(d, 1)) {
             if (sollOf(d, s) <= 0) continue;
-            if ((idx().get(d) || []).some(x => x.type === type)) continue;
-            p.entries.push({ ...e, id: uid(), date: d }); n++;
+            if ((idx().get(d) || []).some(x => x.type === type && !x.auto)) continue;
+            dropAutoSchool(p, d); p.entries.push({ ...e, id: uid(), date: d }); n++;
           }
           if (!n) { err.textContent = tx('err_range'); return; }
-          done(tx('range_added', { t: t.label, d: daysTxt(n) }));
+          flashOn(e.date); done(tx('range_added', { t: t.label, d: daysTxt(n) }));
           return;
         }
-        p.entries.push({ ...e, id: uid() });
+        const ne = { ...e, id: uid() }; dropAutoSchool(p, e.date); p.entries.push(ne); flashOn(ne.date, ne.id);
         done(tx('entry_saved'));
       };
       if (ed) {
         g('eDel').onclick = async () => {
           if (!await confirmBox('', tx('del_entry'))) return;
           const i = p.entries.indexOf(ed); if (i >= 0) p.entries.splice(i, 1);
+          if (ed.auto && !s.school.skip.includes(ed.date)) { s.school.skip.push(ed.date); if (s.school.skip.length > 400) s.school.skip.shift(); }
           save(); closeSheet(so); render(); if (o.after) o.after();
           toast(tx('entry_deleted'), { label: tx('undo'), fn: () => { p.entries.push(ed); save(); render(); if (o.after) o.after(); } });
         };
@@ -2323,7 +2757,9 @@ function openProfiles() {
       <div class="gh">${tx('new_profile')}</div>
       <div class="group"><div class="item"><input type="text" class="full" id="pNew" placeholder="${tx('profile_ph')}"><button class="link" id="pAdd" style="font-weight:600">${tx('add')}</button></div></div>
       <div class="gf">${tx('profiles_text')}</div>
-      <div class="group mt"><label class="item"><span class="l">${tx('your_name')}</span><input type="text" id="pName" value="${esc(P().name)}" placeholder="${tx('name')}"></label></div>`,
+      <div class="group mt"><label class="item"><span class="l">${tx('your_name')}</span><input type="text" id="pName" value="${esc(P().name)}" placeholder="${tx('name')}"></label>
+        <label class="item"><span class="l">${tx('job')}</span><input type="text" id="pJob" value="${esc(P().job || '')}" placeholder="${tx('job_ph')}" maxlength="60"></label>
+        <label class="item"><span class="l">${tx('role')}</span><select id="pRole"><option value="">–</option>${ROLES.map(r => `<option value="${r}" ${P().role === r ? 'selected' : ''}>${tx('role_' + r)}</option>`).join('')}</select><span class="chev">${ICON.updown}</span></label></div>`,
     onMount: (sh, o) => {
       sh.addEventListener('click', async ev => {
         const sw = ev.target.closest('[data-p]');
@@ -2338,6 +2774,8 @@ function openProfiles() {
         }
       });
       $('#pName', sh).oninput = ev => { P().name = ev.target.value.trim(); save(); renderData(); };
+      $('#pJob', sh).oninput = ev => { P().job = ev.target.value.trim(); save(); renderData(); };
+      $('#pRole', sh).onchange = ev => { P().role = ev.target.value; save(); renderData(); };
       $('#pAdd', sh).onclick = () => {
         const name = $('#pNew', sh).value.trim();
         if (!name) { $('#pNew', sh).focus(); return; }
@@ -2350,74 +2788,144 @@ function openProfiles() {
 }
 
 /* ================= Willkommen ================= */
+const ROLES = ['apprentice', 'fulltime', 'parttime', 'minijob', 'student', 'self'];
 function openOnboarding() {
-  let days = [1, 2, 3, 4, 5], hi = LI, hiT = 0;
+  let hi = LI, hiT = 0, cur = 0, hoursTouched = false;
+  const st = { hol: guessCountry(), name: '', job: '', role: '', hours: '08:00', vac: '30', bal: '', days: [1, 2, 3, 4, 5], sm: 'weekly', a: [1], b: [1], thisA: true };
+  const steps = () => ['lang', 'where', 'about', 'time'].concat(st.role === 'apprentice' ? ['school'] : []);
+  const isLast = () => cur === steps().length - 1;
+  const nextBtn = () => `<button class="btn primary" id="${isLast() ? 'oGo' : 'oNext'}" style="margin-top:26px">${tx('continue')}</button>`;
+  const top = () => `<div class="obtop">${cur ? `<button class="obback" id="oBack">${ICON.chevL}<span>${tx('back')}</span></button>` : '<span></span>'}<div class="obdots">${steps().map((_, k) => `<i class="${k === cur ? 'on' : k < cur ? 'done' : ''}"></i>`).join('')}</div><span></span></div>`;
+  const icon = (bg, ic) => `<div class="obic" style="background:${bg}">${ic}</div>`;
   const langRows = () => LANGS.map(([c, n]) => { const l = langLocal(c); return `<button class="item lg" data-lg="${c}"><span class="l">${esc(n)}${l && l !== n ? `<small>${esc(l)}</small>` : ''}</span><span class="ck">${c === LANG ? ICON.check : ''}</span></button>`; }).join('');
-  const step1 = () => `<div class="ob ob1"><div class="hello" id="oHello">${HELLO[hi]}</div><p id="oLangP">${tx('choose_lang')}</p></div>
-      <div class="group" id="oLangs">${langRows()}</div>
-      <button class="btn primary" id="oNext" style="margin-top:26px">${tx('continue')}</button>
-      <div class="gf" style="text-align:center;margin-top:12px" id="oLangF">${tx('ob_footer')}</div>`;
-  const step2 = () => `<div class="ob">${logoSvg()}<h3>${tx('welcome')}</h3><p>${tx('welcome_text')}</p></div>
+  const countryOpts = () => `<option value="">${tx('none')}</option>` + countryOrder().map(c => `<option value="${c}" ${st.hol.split('-')[0] === c ? 'selected' : ''}>${esc(`${flag(c)} ${countryName(c)}`)}</option>`).join('');
+  const regionOpts = () => {
+    const [c, r] = st.hol.split('-'), R = REGIONS[c]; if (!R) return '';
+    return (R.all ? `<option value="" ${!r ? 'selected' : ''}>${tx('nat_only')}</option>` : '') + R.list.map(([k, l]) => `<option value="${k}" ${(r || R.def) === k ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  };
+  const seg = (id, items, v) => `<div class="seg" id="${id}" style="--n:2;--i:${items.findIndex(x => x[0] === v)}"><span class="seg-th"></span>${items.map(([k, l]) => `<button data-v="${k}" class="${k === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const chips = key => `<div class="days" data-set="${key}">${[1, 2, 3, 4, 5, 6].map(wd => `<button class="dayt ${st[key].includes(wd) ? 'on' : ''}" data-wd="${wd}">${WD[wd]}</button>`).join('')}</div>`;
+  const VIEW = {
+    lang: () => `<div class="ob ob1"><div class="hello" id="oHello">${HELLO[hi]}</div><p id="oLangP">${tx('choose_lang')}</p></div>
+      <div class="group" id="oLangs">${langRows()}</div>${nextBtn()}
+      <div class="gf" style="text-align:center;margin-top:12px">${tx('ob_footer')}</div>`,
+    where: () => `<div class="ob">${icon('var(--blue)', ICON.globe)}<h3>${tx('where_work')}</h3><p>${tx('where_text')}</p></div>
       <div class="group">
-        <label class="item"><span class="l">${tx('name')}</span><input type="text" id="oName" placeholder="${tx('your_name')}" maxlength="40"></label>
-        <label class="item"><span class="l">${tx('hours_day')}</span><input type="time" id="oHours" value="08:00"></label>
-        <label class="item"><span class="l">${tx('vac_year')}</span><input type="number" inputmode="decimal" id="oVac" value="30"></label>
-        <label class="item"><span class="l">${tx('state')}</span><select id="oHol">${stateOptions('')}</select><span class="chev">${ICON.updown}</span></label>
-        <label class="item"><span class="l">${tx('ot_sofar')}</span><input type="text" id="oBal" placeholder="0:00"></label>
+        <label class="item"><span class="l">${tx('country')}</span><select id="oC">${countryOpts()}</select><span class="chev">${ICON.updown}</span></label>
+        <label class="item" id="oRegRow" ${REGIONS[st.hol.split('-')[0]] ? '' : 'hidden'}><span class="l">${tx('region')}</span><select id="oR">${regionOpts()}</select><span class="chev">${ICON.updown}</span></label>
+      </div>
+      <div class="gf">${tx('hol_text')}</div>${nextBtn()}`,
+    about: () => `<div class="ob">${icon('var(--indigo)', ICON.personFill)}<h3>${tx('about_you')}</h3></div>
+      <div class="group">
+        <label class="item"><span class="l">${tx('name')}</span><input type="text" id="oName" placeholder="${tx('your_name')}" maxlength="40" value="${esc(st.name)}"></label>
+        <label class="item"><span class="l">${tx('job')}</span><input type="text" id="oJob" placeholder="${tx('job_ph')}" maxlength="60" value="${esc(st.job)}"></label>
+      </div>
+      <div class="gh">${tx('who_are_you')}</div>
+      <div class="group" id="oRoles">${ROLES.map(r => `<button class="item" data-role="${r}"><span class="l">${tx('role_' + r)}</span><span class="ck">${st.role === r ? ICON.check : ''}</span></button>`).join('')}</div>
+      <div class="gf">${tx('role_text')}</div>${nextBtn()}`,
+    time: () => `<div class="ob">${icon('var(--orange)', ICON.clock)}<h3>${tx('your_time')}</h3></div>
+      <div class="group">
+        <label class="item"><span class="l">${tx('hours_day')}</span><input type="time" id="oHours" value="${st.hours}"></label>
+        <label class="item"><span class="l">${tx('vac_year')}</span><input type="number" inputmode="decimal" id="oVac" value="${esc(st.vac)}"></label>
+        <label class="item"><span class="l">${tx('ot_sofar')}</span><input type="text" id="oBal" placeholder="0:00" value="${esc(st.bal)}"></label>
       </div>
       <div class="gh">${tx('workdays_l')}</div>
-      <div class="days" id="oDays">${ORDER.map(wd => `<button class="dayt ${days.includes(wd) ? 'on' : ''}" data-wd="${wd}">${WD[wd]}</button>`).join('')}</div>
-      <div class="err" id="oErr"></div>
-      <button class="btn primary" id="oGo" style="margin-top:30px">${tx('continue')}</button>
-      <div class="gf" style="text-align:center;margin-top:12px">${tx('ob_footer')}</div>`;
+      <div class="days" id="oDays">${ORDER.map(wd => `<button class="dayt ${st.days.includes(wd) ? 'on' : ''}" data-wd="${wd}">${WD[wd]}</button>`).join('')}</div>
+      <div class="err" id="oErr"></div>${nextBtn()}`,
+    school: () => {
+      const ab = st.sm === 'ab';
+      return `<div class="ob">${icon('var(--indigo)', ICON.grad)}<h3>${tx('school_auto')}</h3><p>${tx('school_q')}</p></div>
+        <div class="gh">${tx('rhythm')}</div>${seg('oSm', [['weekly', tx('every_week')], ['ab', tx('alternating')]], st.sm)}
+        <div class="gh">${ab ? tx('week_a') : tx('school_days')}</div>${chips('a')}
+        ${ab ? `<div class="gh">${tx('week_b')}</div>${chips('b')}<div class="gh">${tx('this_week_is', { w: `${tx('cw')} ${isoWeek(todayStr())}` })}</div>${seg('oAB', [['a', tx('week_a')], ['b', tx('week_b')]], st.thisA ? 'a' : 'b')}` : ''}
+        <div class="gf">${tx('school_text')}</div>${nextBtn()}
+        <button class="obskip" id="oSkip">${tx('skip')}</button>`;
+    },
+  };
   openSheet({
-    title: '', noDismiss: true, large: true, body: step1(),
+    title: '', noDismiss: true, large: true, body: top() + VIEW.lang(),
     onMount: (sh, o) => {
       const body = $('.sh-body', sh);
       const cycle = () => {
-        const el = $('#oHello', sh); if (!el) { clearInterval(hiT); return; }
+        const el = $('#oHello', sh); if (!el) { clearInterval(hiT); hiT = 0; return; }
         el.classList.add('out');
         setTimeout(() => { hi = (hi + 1) % HELLO.length; if (HELLO[hi] === el.textContent) hi = (hi + 1) % HELLO.length; el.textContent = HELLO[hi]; el.classList.remove('out'); }, 340);
       };
-      hiT = setInterval(cycle, 2200);
-      const step2Mount = () => {
-        $('#oDays', sh).onclick = ev => {
-          const c = ev.target.closest('[data-wd]'); if (!c) return;
-          const wd = +c.dataset.wd; days = days.includes(wd) ? days.filter(x => x !== wd) : [...days, wd];
-          c.classList.toggle('on', days.includes(wd));
-        };
-        $('#oGo', sh).onclick = () => {
-          const bal = parseDur($('#oBal', sh).value);
-          if (bal == null) { $('#oErr', sh).textContent = tx('ob_err'); return; }
-          const p = P(), s = p.settings, h = toMin($('#oHours', sh).value) || 480;
-          p.name = $('#oName', sh).value.trim();
-          s.soll = [0, 1, 2, 3, 4, 5, 6].map(wd => days.includes(wd) ? h : 0);
-          s.vacationDays = Math.max(0, parseFloat(String($('#oVac', sh).value).replace(',', '.')) || 0);
-          s.startBalance = bal; s.countFrom = todayStr(); s.holidays = $('#oHol', sh).value;
-          DB.ui.onboarded = true; save(); closeSheet(o); render();
-          toast(tx('all_set'));
-        };
+      const startHello = () => { clearInterval(hiT); hiT = setInterval(cycle, 2200); };
+      const paint = () => { body.innerHTML = top() + VIEW[steps()[cur]](); if (steps()[cur] === 'lang') startHello(); };
+      const collect = () => {
+        const v = id => { const el = $('#' + id, sh); return el ? el.value : null; };
+        if (v('oName') != null) { st.name = v('oName').trim(); st.job = v('oJob').trim(); }
+        if (v('oHours') != null) { st.hours = v('oHours') || st.hours; st.vac = v('oVac'); st.bal = v('oBal'); }
       };
+      const go = dir => {
+        collect(); clearInterval(hiT); hiT = 0;
+        body.classList.remove('ob-in', 'ob-back');
+        body.classList.add(dir > 0 ? 'ob-out' : 'ob-out-back');
+        setTimeout(() => {
+          cur += dir; paint(); sh.scrollTop = 0;
+          body.classList.remove('ob-out', 'ob-out-back'); void body.offsetWidth;
+          body.classList.add(dir > 0 ? 'ob-in' : 'ob-back');
+        }, 200);
+      };
+      const finish = withSchool => {
+        collect();
+        const bal = parseDur(st.bal);
+        if (bal == null) { if (steps()[cur] !== 'time') { cur = steps().indexOf('time'); paint(); } $('#oErr', sh).textContent = tx('ob_err'); return; }
+        const p = P(), s = p.settings, h = toMin(st.hours) || 480, today = todayStr();
+        p.name = st.name; p.job = st.job; p.role = st.role;
+        s.soll = [0, 1, 2, 3, 4, 5, 6].map(wd => st.days.includes(wd) ? h : 0);
+        s.vacationDays = Math.max(0, parseFloat(String(st.vac).replace(',', '.')) || 0);
+        s.startBalance = bal; s.countFrom = today; s.holidays = st.hol; s.holv = 2;
+        if (withSchool && st.role === 'apprentice' && st.a.length) {
+          const ws = weekStart(today);
+          s.school = Object.assign(s.school || {}, { on: true, mode: st.sm, a: st.a.slice(), b: st.b.slice(), anchor: st.thisA ? ws : addDays(ws, -7), from: today, last: '', skip: [] });
+        }
+        DB.ui.onboarded = true; save(); closeSheet(o); render();
+        toast(tx('all_set'));
+      };
+      startHello();
       body.addEventListener('click', ev => {
-        const lg = ev.target.closest('[data-lg]');
+        const t = ev.target;
+        const lg = t.closest('[data-lg]');
         if (lg) {
           if (lg.dataset.lg === LANG && DB.lang !== 'auto') return;
           DB.lang = lg.dataset.lg; save(); applyLang();
           hi = LI; const el = $('#oHello', sh); if (el) el.textContent = HELLO[hi];
-          clearInterval(hiT); hiT = setInterval(cycle, 2200);
+          startHello();
           $('#oLangs', sh).innerHTML = langRows();
-          $('#oNext', sh).textContent = tx('continue'); $('#oLangP', sh).textContent = tx('choose_lang'); $('#oLangF', sh).textContent = tx('ob_footer');
+          $('#oNext', sh).textContent = tx('continue'); $('#oLangP', sh).textContent = tx('choose_lang');
           return;
         }
-        if (ev.target.closest('#oNext')) {
-          clearInterval(hiT);
-          body.classList.add('ob-out');
-          setTimeout(() => {
-            body.innerHTML = step2(); sh.scrollTop = 0;
-            body.classList.remove('ob-out'); body.classList.add('ob-in');
-            step2Mount();
-          }, 220);
+        if (t.closest('#oNext')) { go(1); return; }
+        if (t.closest('#oBack')) { go(-1); return; }
+        if (t.closest('#oGo')) { finish(true); return; }
+        if (t.closest('#oSkip')) { finish(false); return; }
+        const r = t.closest('[data-role]');
+        if (r) {
+          st.role = st.role === r.dataset.role ? '' : r.dataset.role;
+          if (!hoursTouched) st.hours = st.role === 'parttime' ? '04:00' : '08:00';
+          $$('#oRoles .ck', sh).forEach(x => { x.innerHTML = ''; }); if (st.role) $('.ck', r).innerHTML = ICON.check;
+          $('.obdots', sh).outerHTML = top().match(/<div class="obdots">.*?<\/div>/)[0];
+          return;
         }
+        const dt = t.closest('#oDays [data-wd]');
+        if (dt) { const wd = +dt.dataset.wd; st.days = st.days.includes(wd) ? st.days.filter(x => x !== wd) : [...st.days, wd]; dt.classList.toggle('on', st.days.includes(wd)); return; }
+        const sc = t.closest('[data-set] [data-wd]');
+        if (sc) { const key = sc.closest('[data-set]').dataset.set, wd = +sc.dataset.wd, arr = st[key], i = arr.indexOf(wd); if (i >= 0) arr.splice(i, 1); else arr.push(wd); sc.classList.toggle('on', i < 0); return; }
+        const sv = t.closest('.seg [data-v]');
+        if (sv && !sv.classList.contains('on')) {
+          const sg = sv.parentElement;
+          sg.style.setProperty('--i', [...sg.querySelectorAll('[data-v]')].indexOf(sv));
+          sg.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === sv));
+          if (sg.id === 'oSm') { st.sm = sv.dataset.v; later(paint, 240); }
+          if (sg.id === 'oAB') st.thisA = sv.dataset.v === 'a';
+        }
+      });
+      body.addEventListener('change', ev => {
+        if (ev.target.id === 'oC') { const c = ev.target.value, R = REGIONS[c]; st.hol = c && R && R.def ? `${c}-${R.def}` : c; $('#oR', sh).innerHTML = regionOpts(); $('#oRegRow', sh).hidden = !R; }
+        if (ev.target.id === 'oR') { const c = st.hol.split('-')[0]; st.hol = ev.target.value ? `${c}-${ev.target.value}` : c; }
+        if (ev.target.id === 'oHours') hoursTouched = true;
       });
     },
   });
@@ -2526,6 +3034,7 @@ window.addEventListener('storage', ev => { if (ev.key === STORE_KEY) { DB = load
 })();
 
 /* ================= Start ================= */
+window.WT = { holidayMap: (y, k) => holidayMap(y, k), holName: (d, k) => holName(d, k) };
 setupLang();
 render();
 function hideSplash() {
@@ -2543,7 +3052,10 @@ $('#splash').addEventListener('click', hideSplash);
 setTimeout(hideSplash, Math.max(0, SPLASH_MS - (performance.now() - T0)));
 setInterval(tick, 1000);
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'worktime-update') toast(tx('update_ready'), { label: tx('reload'), fn: () => location.reload() });
+  });
 }
 window.WorkTime = { get data() { return DB; }, version: VERSION };
 })();
